@@ -202,6 +202,20 @@ The book closes the chapter by naming scaling as an iterative process. Pushing p
 | Message queue | Tight coupling between producer and consumer | Queue itself needs monitoring; backlog growth signals under-provisioned workers |
 | Sharding | Database size and write throughput | Resharding cost, celebrity/hotspot problem, lost cross-shard joins |
 
+## Explain it simply (the Feynman test)
+
+Imagine one lemonade stand on a street corner. One kid takes orders, makes the lemonade, and hands it over. That works fine until a hundred people show up at once and the line goes around the block.
+
+So you get a friend to help. Now you need a "traffic director" standing at the front, pointing each new customer to whichever kid is free right now. That director is the load balancer. If one kid needs a bathroom break, the director just stops sending customers to that spot until they are back.
+
+Making the lemonade is the easy part. Keeping track of who ordered what, and who already paid, is the hard part, because that information has to be the same no matter which kid is helping you. So you write everything in one shared notebook (the database) instead of each kid remembering orders in their own head. If a hundred people ask "is my order ready yet?" every ten seconds, the notebook-checking alone becomes the bottleneck. So you post a big chalkboard out front with the ten most popular combos already written up (the cache): "ready to grab, no need to ask." Only the unusual orders still need someone to go check the notebook.
+
+As the stand gets famous, people in a town across the country want lemonade too, and waiting for a truck to drive it there takes too long. So you open an identical stand over there instead, with its own notebook that copies from the first one overnight (the multi-data-center, data-replication idea).
+
+Finally, when one single notebook gets too fat to flip through fast, you split it alphabetically into four thinner notebooks, A-F, G-M, N-S, T-Z (sharding). Each kid who needs "Smith's order" knows to grab the N-S notebook, instead of every kid searching through one giant book for every single order.
+
+Nothing here needed a computer-science term to make sense: a helper, a director, a shared notebook, a chalkboard of favorites, a second stand, and splitting one fat notebook into thinner ones. That is this entire chapter.
+
 ## First-principles breakdown
 
 Strip away the book's own sequencing and one claim sits underneath this whole chapter: redundancy and decoupling cost throughput and complexity, but buy availability and independent scalability, and at sufficient load this trade always pays for itself. Every technique in the chapter — the load balancer, replication, caching, statelessness, multi-region, queues, sharding — is a specific instance of removing a single point of failure, or breaking a tight coupling between two components so each fails or scales on its own schedule.
@@ -216,7 +230,7 @@ One place this chapter's advice quietly stops working: sharding assumes a key th
 
 ## Visual representation
 
-See the full staged build-out in [[Chapter 1 - Scaling Journey Architecture]]: single server, load balancer and replication, cache and CDN, stateless tier, multi-data-center, message queue, and sharding, each as its own diagram, plus one composite diagram of the final architecture.
+See the full staged build-out in [[Chapter 1 - Scaling Journey Architecture]]: single server, load balancer and replication, cache and CDN, stateless tier, multi-data-center, message queue, and sharding, each as its own diagram paired with the book's own original figure, plus one composite diagram of the final architecture.
 
 ```mermaid
 flowchart LR
@@ -231,7 +245,31 @@ flowchart LR
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 1 - Scaling Journey Architecture]] in `Claude Notes/Books/System Design Interview/Examples/`, a full set of Mermaid diagrams reproducing every stage of the book's own scaling progression, plus a composite final-architecture diagram. This reproduces the book's own worked example, not a new scenario, and it is built as a reusable template: later "design X" chapters link back to it and copy the relevant stage instead of re-deriving an architecture from nothing.
+Built: [[Chapter 1 - Scaling Journey Architecture]] in `Claude Notes/Books/System Design Interview/Examples/`, a full set of Mermaid diagrams reproducing every stage of the book's own scaling progression, each paired with the book's own original figure extracted from the EPUB (now stored in `Claude Notes/Books/System Design Interview/Images/`), plus a composite final-architecture diagram. This reproduces the book's own worked example, not a new scenario, and it is built as a reusable template: later "design X" chapters link back to it and copy the relevant stage instead of re-deriving an architecture from nothing.
+
+## Real-world implementation guide
+
+Two tracks, since this chapter supports both a hands-on project and interview rehearsal.
+
+**If you build a small personal project with this chapter's ideas:**
+
+1. Stand up the simplest possible version first: one server, one process, no load balancer. Confirm it genuinely works before adding anything.
+2. Add a cache (even an in-memory dictionary, or Redis if you want it to persist across restarts) only once you can point to a specific slow, repeated query it would remove.
+3. Add a second server and a load balancer only once you can articulate, out loud, what single point of failure you are actually removing. If you cannot name it, you do not need it yet.
+4. Move session state into a shared store (Redis, or a database table) before you ever run two instances of your app at once, not after you discover sessions breaking in production.
+5. Skip multi-data-center and sharding entirely for a personal project. They solve problems at a scale a side project almost never reaches; implementing them anyway is cargo-culting, not learning.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Set a timer for 3 minutes and narrate this chapter's eight techniques from memory, in order, out loud, as if a camera were on you. Notice exactly where you hesitate; that is the spot to restudy.
+2. Practice justifying each addition with "because," not just naming it: "I add a load balancer because the web tier is currently a single point of failure," not just "I'd add a load balancer here."
+3. Pick one unfamiliar product (not one this book covers) and sketch this chapter's progression against it from scratch, narrating out loud, timing yourself against Chapter 3's 10-15 minute budget for the high-level design step.
+4. Rehearse the one-sentence version of the celebrity/hotspot problem and its fix; it is the single most interview-reusable idea in this chapter, and interviewers like candidates who can produce it unprompted.
+
+**This week's checklist:**
+- [ ] Narrate the eight-stage progression from memory, timed, at least once.
+- [ ] If building a project: get a single-server version running before adding anything else.
+- [ ] Write, in one sentence each, why you would add a load balancer, a cache, and statelessness to a system you are not currently building.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -245,10 +283,17 @@ Built: [[Chapter 1 - Scaling Journey Architecture]] in `Claude Notes/Books/Syste
 
 If you build this out as a learning vault rather than a production system, the highest-leverage move treats this chapter's eight techniques as a checklist to apply to any future "design X" problem — including the ones later in this book — before reaching for anything more exotic. When you reach Chapter 5 (consistent hashing) and Chapter 6 (key-value store), this chapter's sharding and replication sections reappear in more depth. Re-read the sharding and replication sections above once you finish those chapters, to notice what they add.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the chapter's real text, figures, and reference list from the source EPUB rather than from memory.
 - [x] Built a reusable architecture-diagram template for the rest of the book.
+- [x] Extracted and embedded the book's own original figures alongside the Mermaid recreations.
 - [ ] When you reach Chapter 5 (consistent hashing), revisit the "resharding data" problem above and compare the modulo-hash approach here against consistent hashing's fix.
 - [ ] When you reach Chapter 6 (key-value store), revisit the replication and sharding sections above; that chapter composes both into one system.
 - [ ] Decide, for your own future system-design practice notes, whether to keep diagram style consistent with [[Chapter 1 - Scaling Journey Architecture]] for every subsequent chapter.
@@ -257,6 +302,13 @@ If you build this out as a learning vault rather than a production system, the h
 
 - Do you want a single running glossary note across all system-design chapters (load balancer, SPOF, sharding key, and so on), or should each term stay defined locally in the chapter where it first appears?
 - Should the eventual static-site publication (GitHub Pages or similar) expose the worked-example diagrams as their own pages, or keep them nested under each chapter?
+
+## Practice
+
+- Exercises: [[Chapter 1 - Exercises]] · Answers: [[Chapter 1 - Exercises - Answers]]
+- Quiz: [[Chapter 1 - Quiz]] · Answers: [[Chapter 1 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 1 - First-Principles Assignments]] · Answers: [[Chapter 1 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch1` — see [[System Design Interview - Flashcards]]
 
 ## Video
 
@@ -298,3 +350,6 @@ If you build this out as a learning vault rather than a production system, the h
 - Next: [[Chapter 2 - Back-of-the-Envelope Estimation]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 1 - Scaling Journey Architecture]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

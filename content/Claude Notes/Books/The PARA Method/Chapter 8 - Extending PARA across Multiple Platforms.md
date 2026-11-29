@@ -33,7 +33,7 @@ Chapters 6–7 nailed down what counts as a Project, Area, or Resource; this cha
 > [!quote] The resilience payoff, from personal experience
 > "I was once working on a major consulting project for a large telecommunications company, when without warning the project management platform we were using stopped working... While the rest of my team was in disarray, I was able to pivot to a new platform within minutes because my projects and areas already existed independently of any particular software program."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 ### The problem: a different system per tool
 Forte opens by naming a failure pattern he sees even in highly organized people: a different organizing scheme in every single place information lives — the to-do list organized one way, the computer another way, cloud storage a third way, the notes app a fourth. Each scheme might make sense in isolation, but every organizational system carries **overhead** (cognitive effort to maintain and use it), and the overhead compounds across tools into "a crushing mental load that not even the world's smartest people can withstand."
@@ -96,6 +96,15 @@ He generalizes the lesson: productivity software changes constantly — features
 1. Create a folder only when you have content for it.
 2. A category doesn't need to exist on every platform — only extend it where it actually helps move a Project forward.
 
+## Explain it simply (the Feynman test)
+Imagine you have toys in your bedroom, your backpack, and your grandma's house. If you organize your bedroom toys by color, your backpack toys by size, and grandma's toys alphabetically, you will spend all your brain-energy just remembering which rule applies where — before you even get to play. That is what Forte says most organized adults accidentally do with their apps.
+
+PARA says: pick ONE simple rule — Projects (things you're doing right now), Areas (things you look after), Resources (things you might want someday), Archive (things you're done with) — and use that exact same rule everywhere you keep stuff: your notes app, your computer folders, your shared drive. Same four box names, same spelling, every single place.
+
+The "only build what you need" rule is like labeling an empty shoebox "rocks I haven't found yet" and putting it on your shelf — it just takes up space and looks like something is supposed to be there when nothing is. Only make the box once you actually have a rock to put in it.
+
+And the big grown-up reason this matters: if one of your toy-boxes (say, an app) suddenly disappears — the company shuts it down, or changes the rules — you don't lose your whole system, because your "Projects," "Areas," "Resources," and "Archive" ideas live in your head and on paper, not inside that one disappearing box. You just get a new box and use the same labels again.
+
 ## First-principles breakdown
 Forte's central claim: identical structure across tools reduces cognitive load and de-risks platform dependency. Decomposed:
 
@@ -132,6 +141,19 @@ Important framing up front: your current setup is a **single-person, single-vaul
 - **Where this chapter's advice *would* kick in**: [[Gloss Local]] is explicitly described as spanning a Mac hub plus Windows and phone clients — if that project ever needs a cross-device task list (e.g. tracking build/sync bugs across machines) or cloud-synced config/backup folders (it already uses Drive for backups per your project description), this chapter says: replicate "Gloss Local" as the exact folder/project name there too, rather than letting the to-do app or Drive invent its own organizational scheme. Today, Drive backups for Gloss Local are presumably just backup files, not yet a parallel PARA structure — worth deciding if/when that becomes worth doing (see open question below).
 - **Password-manager carve-out**: if Gloss Local's setup ever involves API keys, device credentials, or similar sensitive config, this chapter's explicit advice is to keep that out of the vault's PARA structure entirely and in a dedicated encrypted password manager — not something to fold into `01-Projects/Gloss Local` even though it's project-related.
 
+## Real-world implementation guide
+This chapter is more "understand and decide" than "do a multi-step build" for your current single-vault setup, so the sequence below is short and mostly about auditing what already exists rather than constructing something new:
+
+1. **Audit for premature empty folders.** Check Google Drive, any to-do app, or other platform you touch for Gloss Local or Second Brain Build-Out, and delete any folder that was created "just in case" but has nothing in it — per Rule 1, a folder should exist only once it holds content.
+2. **Write down your own placement rules, once, as a reference note.** Create a short note (or extend `[[Where Does This Go - Quick Reference]]` if it exists) that states, in your own words, which kind of item goes where across the tools you actually use today — Obsidian vault, Drive backups for Gloss Local, any calendar or to-do tool — so future-you doesn't have to re-derive the rule from this chapter again.
+3. **Flag the password-manager carve-out explicitly.** If Gloss Local's setup ever touches API keys, device credentials, or similar sensitive config, note in its Project Overview that these belong in an encrypted password manager, not in `01-Projects/Gloss Local`.
+4. **Set a trigger for when to extend PARA to a second platform.** Rather than deciding now, write the *condition* that would make a second platform (shared task list, cloud-synced docs) worth creating for Gloss Local — e.g. "a second person starts contributing" — so the decision is made calmly in advance rather than reactively.
+
+Checklist for this week:
+- [ ] Check Drive and any other tool for empty "just in case" PARA folders and delete them
+- [ ] Note the password-manager carve-out in Gloss Local's Project Overview if it isn't already there
+- [ ] Write (or extend) a one-page personal placement-rules reference note
+
 ## What the book doesn't tell you — community perspective
 - Several summaries of this chapter converge on a clarifying nuance the book itself under-emphasizes: **you do not need to perfectly sync folders across all platforms at all times** — fix misalignments opportunistically rather than maintaining a rigid parallel structure everywhere, since some platforms will always end up with empty or partial folders no matter how disciplined you are ([Eric Sandroni's book summary](https://ericsandroni.com/book-summary-the-para-method-by-tiago-forte/)).
 - A more critical community take notes the obvious tension the chapter doesn't fully resolve: reproducing structure across apps is itself a form of overhead, and a well-run implementation should map *only the active work that actually crosses platforms*, rather than building parallel folder trees everywhere "just in case" — effectively a sharper version of the book's own "only build what you need" rule ([Thomas Frank's PARA Method summary](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-book-notes/)).
@@ -139,6 +161,9 @@ Important framing up front: your current setup is a **single-person, single-vaul
 
 ## Deeper commentary — how this applies to your setup specifically
 Because [[Gloss Local]] is deliberately local-first and no-subscription (Ollama + SQLite + Drive backups, rather than a SaaS tool that could vanish or change pricing overnight), it already embodies the *resilience* half of this chapter's argument at the application layer — the whole point of Gloss Local as a project is to not be dependent on a subscription platform. The open question this chapter raises for your *organizational* layer, not the app itself: as Gloss Local grows across Mac/Windows/phone, will you need any cross-device task tracking or shared reference material beyond what a single Obsidian vault on one machine can hold? If yes, this chapter's advice is specific — pick the right tool for that *kind* of content (task → to-do app, bug notes → notetaking app, binaries/backups → file system/Drive), and replicate the "Gloss Local" project name exactly, rather than inventing per-tool naming. If no (if the Mac-hub vault stays the single source of truth), then nothing in this chapter requires action yet, and that's a fine, deliberate state to stay in rather than a gap to fill.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] Confirm there's no premature empty-folder structure anywhere outside Obsidian (e.g. in Google Drive, an unused to-do app) that should be deleted per Rule 1
@@ -150,18 +175,16 @@ Because [[Gloss Local]] is deliberately local-first and no-subscription (Ollama 
 - Is a single Obsidian vault on the Mac hub genuinely sufficient as Gloss Local scales across Windows/phone clients, or will a second platform (shared task list, shared docs) eventually be needed?
 - Should Gloss Local's Drive backups ever get a lightweight PARA-mirroring folder structure, or is "just backups, no organization" fine indefinitely since nothing is actively being *found* there, only restored?
 
-## Video
-> [!info] Video
-> No video genuinely dedicated to this specific chapter's cross-platform topic was found and verified — Tiago Forte's dedicated talks tend to cover the four categories broadly (see Chapters 6–7's video) rather than the platform-extension mechanics specifically. Omitting this section's link rather than forcing an unrelated video.
+## Practice
+- Exercises: [[Chapter 8 - Exercises]] · Answers: [[Chapter 8 - Exercises - Answers]]
+- Quiz: [[Chapter 8 - Quiz]] · Answers: [[Chapter 8 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 8 - First-Principles Assignments]] · Answers: [[Chapter 8 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch8` — see [[The PARA Method - Flashcards]]
 
 ## Sources (external, beyond the book)
 - [Book Summary: The PARA Method by Tiago Forte — Eric Sandroni](https://ericsandroni.com/book-summary-the-para-method-by-tiago-forte/)
 - [The PARA Method by Tiago Forte — Summary and Book Notes — Thomas Frank](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-book-notes/)
 - [Why PARA Is the Key to the AI Era — Forte Labs](https://fortelabs.com/blog/why-para-is-the-key-to-the-ai-era/)
-
-## Footnotes
-[^10]: If you use a cloud productivity suite, such as Microsoft 365 (formerly Office 365) or Google Workspace (formerly Google Suite), your cloud storage drive comes integrated with a full suite of productivity apps (word processing, spreadsheets, slides). In most cases, everything you create or upload to such a drive can be organized using PARA in the cloud.
-[^11]: Tasks are usually part of Projects, but sometimes a task "free-floats" within an Area without belonging to any particular Project — e.g. "Correct typo on website" stands alone as part of a "Website" Area.
 
 ## Claude's pick — what I'd flag as most important
 1. **Replicate the organizing scheme, not the folder structure everywhere.** The chapter's real nuance — don't create matching empty folders on every platform — is easy to miss if you only remember "make PARA everywhere."
@@ -173,3 +196,6 @@ Because [[Gloss Local]] is deliberately local-first and no-subscription (Ollama 
 - Next: [[Chapter 9 - Keep Information Flowing]]
 - MOC: [[The PARA Method - MOC]]
 - Related project: [[Gloss Local]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

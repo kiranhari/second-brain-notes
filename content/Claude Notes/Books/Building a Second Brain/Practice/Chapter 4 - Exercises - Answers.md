@@ -1,0 +1,21 @@
+Unit note: [[Chapter 4 - Capture - Keep What Resonates]]
+
+# Chapter 4 — Exercises — Answers
+
+**1. The real-time capture decision sequence.**
+First, notice the felt reaction while reading — a flicker of interest, surprise, or usefulness (resonance, the chapter's primary signal). If nothing registers, let it pass regardless of how "good" the article seems abstractly. If something does register, don't save the whole article — apply the Curator's Perspective and ask which single passage or handful of lines actually carries that spark. Then run it past the four criteria as a sanity check, not the primary filter: does it inspire, is it useful, is it personal, is it surprising? Finally, capture only that fragment, with source metadata and a one-line note on why you saved it, and route it into your one central notes app rather than leaving it in the article's original location.
+
+**2. A two-week resonance-vs-criteria experiment.**
+For two weeks, every time you capture something, write down (a) whether it resonated on a gut level and (b) which of the four criteria it satisfied, before thinking too hard about either. At the end, compare: do the two nearly always point the same direction, or are there clusters of items where your gut said yes but none of the four criteria technically applied (or vice versa)? Items where they diverge are the most valuable data — they tell you whether your intuition is actually calibrated to the four criteria (the chapter's implicit assumption) or is a separate, possibly noisier, signal.
+
+**3. Tracing a tweet through the capture pipeline.**
+You see a tweet that makes you pause — note that paused-reaction as the resonance signal. Extract only the tweet's text (or a screenshot of it), not a thread of fifty replies. Record the author, the date, and a link back to the original post (source metadata). Add one line: why did this stop your scroll — which of the four criteria does it hit (inspiring? useful? personal? surprising?). Save all of this into your single central notes app, not left sitting in a "likes" or bookmarks tab inside the social app itself, which the chapter frames as the common mistake (knowledge scattered across many tools instead of one place).
+
+**4. Six months of "is it useful?" only.**
+Their collection would likely skew toward practical reference material — stats, templates, how-tos — but would be thin on anything that inspires, is deeply personal, or genuinely surprises them. The system would function well as a reference library but poorly as a "knowledge garden" in Forte's sense: it would lack the emotionally resonant and confirmation-bias-challenging material that fuels creative work and a distinct point of view (superpower #4 from Chapter 3). It's a collection optimized for utility, missing the raw material for originality.
+
+**5. Three open-ended favorite problems (example answers).**
+"What makes a piece of writing easy to pick back up after a week away from it?" — open-ended because there's no single correct answer, and new information (a UX pattern, a teacher's technique) can always add a new angle. "Why do some ideas stick in memory and others vanish within a day?" — open-ended because it spans psychology, design, and personal experience, with no fixed destination. "What's the smallest version of a habit that still counts as 'doing the thing'?" — open-ended because it invites an ever-growing collection of examples (minimum viable habits) rather than a yes/no resolution. Each avoids the disguised-yes/no trap (e.g., "should I use Notion or Obsidian?") by asking about a pattern or mechanism rather than a single decision.
+
+**6. Why notes apps are the wrong tool — sensitive information.**
+The chapter's own stated reasoning is that notes apps are built to optimize for accessibility (fast capture, easy search, frictionless retrieval, often synced to the cloud) — exactly the opposite of what sensitive information (tax records, passwords, health records) needs, which is restricted access and strong security. Putting a password in a notes app doesn't just risk inconvenience, it inherits the app's entire design philosophy of "make this easy to find and open," which is precisely the wrong property for something that should be hard for anyone but you to access.

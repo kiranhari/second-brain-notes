@@ -33,7 +33,7 @@ Chapter 8 established *where* information lives across platforms; this chapter a
 > [!quote] The one thing to never do
 > "The only action I recommend avoiding at all costs is duplication: you never want to have two versions of a file or document, because then you never know which one is the most current."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 ### The question everyone asks, and the surprising answer
 Forte opens with the question he says people most commonly ask once they start using PARA: "What do I have to do to keep this system going?" His answer: not much, by design. He's explicit that PARA has almost no formatting rules — information can be text, images, PDFs, audio/video, slides, GIFs, or anything else; there are no required naming conventions beyond a straightforward descriptive title; and there are no rules about internal subfolder organization (sorting chronologically is optional and the computer can handle it automatically). The one real job left: **keep the information moving.**
@@ -92,6 +92,13 @@ Forte closes by connecting the mechanical habit to a bigger payoff: "the purpose
 
 **Four mechanisms for re-association**: move single item · move whole folder · link (keep original in place) · tag (associate without moving). **Avoid**: duplication, always.
 
+## Explain it simply (the Feynman test)
+Think of your stuff like water instead of like a filing cabinet. A filing cabinet says every paper has exactly one drawer it belongs in, forever. But PARA is more like a pond connected to a stream — water (your notes and files) is supposed to keep moving to wherever it's needed right now.
+
+Here's the story version: you read something interesting about being a good team captain, but you're not a captain yet, so you put it in a "maybe later" box (Resources). A year later, you ARE made captain — so you grab that note out of the "maybe later" box and put it in your "stuff I use every day as captain" box (Areas). Later you get promoted to coach of the whole league and need to teach other captains — so that note moves again, into your "big project: run a training camp" box (Projects). When the training camp is over and you're not coaching anymore, you don't throw the note away — you put it in your "keep but not using right now" box (Archive), in case you ever need it again.
+
+Nothing gets thrown out. Things just move to whichever box matches what you're doing *right now*. And the one rule you never break: never make two copies of the same note sitting in two boxes — you'd never know which one is the real, up-to-date one.
+
 ## First-principles breakdown
 Forte's central claim: a personal organization system should be dynamic (information migrates as your relationship to it changes) rather than static (one permanently correct location per item, à la Dewey Decimal). Decomposed:
 
@@ -134,6 +141,20 @@ This chapter's flow logic maps directly onto plausible future moves in `/Users/k
 - **Project → Archive, concrete and foreseeable**: "Second Brain Build-Out" (this very book-notes project) archives the moment all planned chapters and guides are finished, per the book's own logic — not deleted, just moved to `04-Archive/`, with the durable, still-useful output (the actual chapter notes) staying live in `Claude Notes/Books/` rather than being archived along with the Project wrapper itself. This is worth deciding explicitly: does "archiving the project" mean moving the whole `Claude Notes/Books/The PARA Method/` folder, or just a tracking/status note while the content notes stay put? The chapter's own "don't delete, just relocate" principle applies either way.
 - **Anti-duplication check**: worth confirming now, while the vault is still small, that no chapter note or project file exists in two places (e.g. a note drafted once in `00-Inbox/` and never cleaned up after being copied elsewhere) — exactly the failure mode this chapter calls out as the one thing to avoid "at all costs."
 
+## Real-world implementation guide
+This chapter is mostly "understand and apply opportunistically" rather than a one-time build, so the sequence below is about setting up the habit and making one concrete decision in advance:
+
+1. **Decide the Project → Area archival mechanism for Gloss Local now, before it's needed.** Per the Deeper commentary below, choose explicitly: when Gloss Local becomes "stable and just running," will you physically move `01-Projects/Gloss Local` into a new Area, or just flip a `status` field and leave the folder where it structurally makes sense?
+2. **Decide the same question for Second Brain Build-Out.** When all planned chapters are done, does the whole `Claude Notes/Books/The PARA Method/` folder move to `04-Archive/`, or does only a tracking note move while the content notes stay live as durable reference material?
+3. **Run a one-time duplicate check.** While the vault is still small, scan for any note that accidentally exists in two places (e.g. drafted in `00-Inbox/` and never cleaned up after being copied elsewhere) — the one failure mode this chapter says to avoid "at all costs."
+4. **Add the six flow patterns as a literal weekly-review checklist.** At each periodic review, ask: has anything in Resources become actionable? Has anything in Areas spun off a Project? Has anything gone stale and earned a trip to Archive?
+5. **Decide your default re-association mechanism.** Given Obsidian's native linking and tagging, choose whether "move the folder" (the book's literal default) or "link/tag in place" (cheaper, no churn) is your house rule, reserving physical moves for genuine category changes.
+
+Checklist for this week:
+- [ ] Write down the Project → Area/Archive mechanism decision for Gloss Local and Second Brain Build-Out
+- [ ] Do a one-time duplicate scan across the vault
+- [ ] Add the six flow-pattern questions to your weekly/periodic review template
+
 ## What the book doesn't tell you — community perspective
 - Several independent summaries converge on a critique this chapter doesn't raise about itself: **PARA's relevance is increasingly debated against the rise of AI-powered search and embeddings.** The argument is that organizational frameworks like PARA matter less over time as search and AI get better at surfacing the right information regardless of where it's filed — i.e., hierarchical, manually-maintained "flow" between folders may be partially obsoleted by vector-similarity retrieval that doesn't care about folder location at all ([summarized across PARA Method book-summary sites](https://cdn.bookey.app/files/pdf/book/en/the-para-method.pdf)).
 - The chapter's "four mechanisms" (move/move folder/link/tag) map directly onto a broader debate in the PKM community about **folders vs. links as the primary organizing primitive** — tools like Obsidian are explicitly built to make linking and tagging cheap and foldering optional, which is a more flexible version of exactly what this chapter recommends as *one of four* options, not the default. Community PKM guides tend to treat linking/tagging as the primary mechanism and physical moving as the exception, inverting the book's implied emphasis on "my preferred method is to move things wholesale."
@@ -141,6 +162,9 @@ This chapter's flow logic maps directly onto plausible future moves in `/Users/k
 
 ## Deeper commentary — how this applies to your setup specifically
 This chapter's biggest practical implication for your setup is about **tooling fit, not philosophy**: because you're using Obsidian rather than a flat folder-based tool, you have a cheaper option than Forte's book emphasizes — instead of always moving a note between `01-Projects`, `02-Areas`, and `03-Resources` as its relevance shifts, you can often **link or tag** it from its new context while leaving it physically in place, avoiding unnecessary churn. That matters directly for Gloss Local's eventual Project → Area transition and for whatever Second Brain Build-Out's archival plan ends up being — worth deciding, per the open question above, whether "moving" a finished project really means relocating files or just updating status/frontmatter and adding a cross-link from `04-Archive/`. Given this vault already uses frontmatter (`status: done`, `tags`) consistently (per the Chapter 2 *Obsidian Second Brain* notes), a lightweight convention — flip a `status` field and leave the file where it structurally makes sense — may suit your actual workflow better than Forte's literal "move the folder" default, without abandoning the chapter's underlying principle that non-actionable material shouldn't keep cluttering an active Projects list.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] Decide, before Gloss Local finishes, whether its "archival"/Area-transition will mean physically moving files, relinking, or a frontmatter status flip — so the mechanism doesn't need to be invented under time pressure later
@@ -152,15 +176,14 @@ This chapter's biggest practical implication for your setup is about **tooling f
 - Given Obsidian's native linking/tagging, do you want to adopt Forte's literal "move the folder" as your default re-sorting mechanism, or formalize linking/tagging as your primary method and reserve physical moves for genuine category changes?
 - Should "archived" in your vault mean "moved to `04-Archive/`" or "tagged/status-flagged but left in place" — and should that answer differ between Projects (temporary, by definition) and Areas/Resources (longer-lived, more likely to resurface)?
 
-## Video
-> [!info] Video
-> No single video was found that specifically and verifiably covers this chapter's "keep information flowing" theme as its own topic (distinct from the general PARA overview videos already linked in Chapters 6–7) — omitting this section rather than forcing a loosely-related link.
+## Practice
+- Exercises: [[Chapter 9 - Exercises]] · Answers: [[Chapter 9 - Exercises - Answers]]
+- Quiz: [[Chapter 9 - Quiz]] · Answers: [[Chapter 9 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 9 - First-Principles Assignments]] · Answers: [[Chapter 9 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch9` — see [[The PARA Method - Flashcards]]
 
 ## Sources (external, beyond the book)
 - [The PARA Method PDF summary — Bookey](https://cdn.bookey.app/files/pdf/book/en/the-para-method.pdf)
-
-## Footnotes
-[^12]: Most digital notetaking apps and file storage platforms offer the ability to create "links." You can use that feature to create links between documents on the same platform, or even between documents located on different platforms.
 
 ## Claude's pick — what I'd flag as most important
 1. **"There is no correct place" is the single most freeing idea in this chapter** — it directly licenses re-sorting something later instead of agonizing over getting the folder "right" the first time, which should reduce the exact kind of PARA-placement anxiety the Chapter 6/7 community research describes.
@@ -172,3 +195,6 @@ This chapter's biggest practical implication for your setup is about **tooling f
 - Next: [[Chapter 10 - Using PARA with a Team]]
 - MOC: [[The PARA Method - MOC]]
 - Cross-reference: [[Chapter 5 - How to Maintain Your PARA System]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

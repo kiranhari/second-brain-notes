@@ -90,6 +90,16 @@ Forte's closing argument, via the Vico epigraph: reading about an idea isn't the
 
 **Rebuilt in plain terms:** this chapter's actual mechanism is "lower the activation energy of starting work by pre-assembling partial components," combined with "treat finding those components as a solvable-but-not-perfectly-solvable problem, so use several overlapping retrieval strategies rather than betting on one." Both halves are sound engineering advice independent of whether you buy into "Second Brain" as a concept — they're closer to standard software-engineering wisdom (modularity, redundant indexes) applied to personal knowledge work.
 
+## Explain it simply (the Feynman test)
+
+Picture a chef who, instead of cooking every dish from raw ingredients every single night, keeps a fridge full of pre-made sauces, chopped vegetables, and cooked grains from earlier in the week. When a customer orders something, the chef isn't starting from zero — they're assembling already-prepped pieces into tonight's dish. An **Intermediate Packet** (IP) is just one of those pre-made pieces, but for your ideas instead of your dinner: a half-finished outline, a saved quote, a leftover slide from an old presentation, a paragraph you wrote for a different project that never got used. None of it was wasted — it's sitting in the fridge, ready to be reused.
+
+Most of us treat our own past work like a restaurant that burns the kitchen down after every meal: once the project ships, the notes, drafts, and leftover ideas get thrown away, and the next project starts from an empty kitchen again. Express is the simple argument that you should keep the fridge stocked instead.
+
+The "four ways to find things" idea is just like looking for your keys in your house: sometimes you remember exactly where you left them (that's **search** — you know what you're looking for); sometimes you wander room to room and spot them because you recognize the room, not the keys (that's **browsing**); sometimes you've got a sticky note on the fridge listing "things near the door" that happens to include your keys (that's a **tag** — a cross-cutting label that ignores where something physically sits); and sometimes you stumble on them while looking for something else entirely (that's **serendipity**).
+
+"Kitbashing" is just Lego for grown-ups: instead of molding a brand-new plastic piece for every model you build, you raid the bins of old kits and combine parts that already exist. Nobody thinks this is cheating — it's how model builders, and (the chapter argues) basically every creative person, actually work. The "lone genius inventing from nothing" is a myth; everyone is remixing parts that came from somewhere.
+
 ## Visual representation
 
 ```mermaid
@@ -114,6 +124,9 @@ This chapter is more about retrieval habits than new folder structure (PARA alre
 ## Deeper commentary — how this applies to your setup specifically
 The Intermediate Packets framing is directly applicable to how [[Project Overview|Gloss Local]] annotations should be designed to be used, not just stored: an annotation (a cited answer to a selected passage) is itself an IP — a small, reusable unit that should be assemblable into something larger (an essay, a book review, a research summary) later, not a dead-end artifact. The four retrieval methods are also a useful checklist for Gloss Local's eventual UX: does it support search (presumably, via SQLite), browsing (by book? by date?), tags, and does its data model leave room for the kind of serendipitous cross-book connection this chapter values (e.g., surfacing an old annotation from a different book while reading a new one)? Worth treating as a product-design checklist, not just book-notes trivia.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] When creating anything substantial in this vault or in Gloss Local's own development, consciously ask "which of this already exists as an IP I can reuse?" before starting from scratch — the chapter's own "80% done" framing is a genuinely useful gut-check before committing to a new piece of work.
 - [ ] Apply the "share work in small pieces for feedback" principle literally to Gloss Local's own development — showing a partial feature for feedback early is the direct parallel to Forte's "share Intermediate Packets, not finished opuses."
@@ -121,6 +134,12 @@ The Intermediate Packets framing is directly applicable to how [[Project Overvie
 
 ## Questions / things to decide for your own vault
 - Does this vault need a lightweight tagging convention yet, or is folder-based browsing plus Obsidian's native search already sufficient? Worth revisiting only once a genuine cross-project need for tags actually arises, per this chapter's own advice.
+
+## Practice
+- Exercises: [[Chapter 7 - Exercises]] · Answers: [[Chapter 7 - Exercises - Answers]]
+- Quiz: [[Chapter 7 - Quiz]] · Answers: [[Chapter 7 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 7 - First-Principles Assignments]] · Answers: [[Chapter 7 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch7` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Adam Savage — "Inside Adam Savage's Cave: Model Making for Movies" (Adam Savage's Tested, YouTube)](https://www.youtube.com/watch?v=vKRG6amACEE) — the book's own cited source (endnote 7) for the kitbashing discussion in this chapter.

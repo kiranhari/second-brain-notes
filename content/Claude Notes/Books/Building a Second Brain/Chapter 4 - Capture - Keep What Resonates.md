@@ -95,6 +95,14 @@ Forte closes with a deliberately low-pressure prompt: capture is meant to feel e
 
 **Rebuilt in plain terms:** the mechanism actually being described is a two-stage filter — a slow-changing personal relevance filter (favorite problems) combined with a fast, per-item gut-check (resonance/criteria) — applied to small fragments rather than whole documents. That's a sound design in principle (narrow inputs, cheap per-item decisions, durable high-level filter), but its real-world success hinges entirely on whether the person applying it can tell genuine resonance apart from novelty-seeking or completionist impulse — something the chapter asserts can be trained, but doesn't offer a way to verify for any individual reader.
 
+## Explain it simply (the Feynman test)
+
+Picture walking through a farmers' market. You don't buy one of everything on every table — you'd end up with a fridge full of rotting produce you never cook. Instead you taste a sample here, smell a melon there, and only put in your basket the things that actually make you say "oh, I want that." That's **Capture**: don't try to save everything you read or watch; only grab the small bits that genuinely grab you first ("resonance") — a feeling in your gut, like a flutter of excitement or surprise, not a checklist you fill out.
+
+A **"favorite problem"** is just a short list of questions you're personally obsessed with, like a kid who's always asking "but why do birds fly in a V shape?" Keeping that list handy means that whenever you come across a fact or story, you can quickly check "does this help answer one of my pet questions?" — and if yes, it's worth grabbing.
+
+And "take only the fragment, not the whole thing" is like photographing just the recipe card you need from a cookbook, instead of photocopying the entire book. You get the useful part without the burden of hauling around pages you'll never read again. The chapter's one big warning: saving an entire article because "it looked good" just means a future, busier version of you has to do all the reading you're avoiding right now — it feels productive but it's actually procrastination wearing a disguise.
+
 ## Visual representation
 
 ```mermaid
@@ -123,6 +131,9 @@ This chapter is the most directly actionable one yet for [[Project Overview|Glos
 
 The Favorite Problems exercise is worth doing for real, not just reading about — it's now built as a live file in this vault (linked above) seeded with a Gloss Local-relevant question, specifically so future reading/annotation decisions (in Gloss Local or elsewhere) have a concrete filter to test against, rather than relying on resonance alone.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [x] Built a real Favorite Problems list in the vault (`03-Resources/Obsidian and PKM/Favorite Problems.md`) — edit it further with your own questions when you have a moment.
 - [x] Built a demo capture note showing the full recommended pattern (`Claude Notes/Books/Building a Second Brain/Examples/Example - Capture Note (Highlight).md`).
@@ -131,6 +142,12 @@ The Favorite Problems exercise is worth doing for real, not just reading about �
 
 ## Questions / things to decide for your own vault
 - Do you want a single running "capture inbox" note/folder in this vault for stray resonant ideas that don't fit an existing book-note or project yet? (This is effectively what `00-Inbox/` is already for — worth confirming it's actually being used this way.)
+
+## Practice
+- Exercises: [[Chapter 4 - Exercises]] · Answers: [[Chapter 4 - Exercises - Answers]]
+- Quiz: [[Chapter 4 - Quiz]] · Answers: [[Chapter 4 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 4 - First-Principles Assignments]] · Answers: [[Chapter 4 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch4` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Taylor Swift being a songwriting genius for 13 minutes (YouTube)](https://www.youtube.com/watch?v=bLHQatwwyWA) — the book's own cited source (endnote 2) for the Taylor Swift capture-habit story told in this chapter.

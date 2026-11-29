@@ -1,0 +1,18 @@
+Unit note: [[Chapter 12 - The Three Core Habits of Organization]]
+
+# Chapter 12 — Exercises — Answers
+
+**1. Project vs. Resource test under Habit #1**
+Run the article through Habit #1's filter: "what will help me move this forward?" Pick up the Gloss Local project note and ask whether this specific article contains something that advances a concrete next step on that project right now — a design decision, a technical approach, a bug fix idea. If yes, it goes in `01-Projects/Gloss Local/`. If the article is merely topically related to reading apps or PKM in general, with no direct bearing on a current Gloss Local task, it belongs in `03-Resources/Obsidian and PKM` instead. The test is never "is this interesting" or "is this related" — it is "does a live project need this to move forward."
+
+**2. A one-week just-in-time experiment**
+Current habit (implicit): items may get pre-sorted into folders as they arrive, "just in case" they're useful later. The experiment: for one week, leave every new Inbox item untouched unless a specific, currently-active project or area genuinely needs it today. At the end of the week, review what's still sitting in the Inbox. Evidence the experiment worked: nothing you actually needed during the week was hard to find (search sufficed), and you spent measurably less time sorting. Evidence it failed: you repeatedly couldn't find something you needed, or anxiety about the unsorted pile outweighed the time saved — in which case Habit #2's bet on good retrieval isn't holding for your current tools.
+
+**3. Tracing one idea through all three habits**
+It lands in `00-Inbox/` or directly in `03-Resources/` with no further structure (Habit #3 — no premature tagging or templating). It stays there, doing nothing, until a project emerges that needs it — at which point Habit #2 triggers: you move it (or copy a reference to it) into the relevant project folder, organizing it only as much as that project actually requires. Habit #1 governs whether it moves at all: it only crosses into a Project folder once it demonstrably helps move a concrete outcome forward. Until then, it sits in the "informal" layer of the system, available for search, not actively organized.
+
+**4. Why Habit #3 doesn't transfer cleanly to teams**
+The chapter's text is explicit that PARA's informality works because the system is tuned to one person's own memory of where things loosely are. A shared team wiki has no single memory to rely on — every collaborator needs to locate things independently, without the benefit of having personally decided where the "messy sandbox" items live. Without some shared convention (naming rules, a minimal index, agreed-upon categories), an informal team wiki degrades into something nobody can navigate, which is precisely the failure mode Chapter 10 ("Using PARA with a Team") would need to address separately. The fix isn't abandoning informality entirely, but adding a thin layer of shared structure — just enough that a stranger to the system can still find things, which a single user's own intuition doesn't need.
+
+**5. A rule to catch over-organizing before it happens**
+One workable rule: before creating any new subfolder, tag taxonomy, or template, ask explicitly "does this solve a retrieval problem I have had today, or am I anticipating a problem I might have someday?" If the answer is the latter, don't create it — wait until the problem actually occurs. This operationalizes Habit #2 and Habit #3 together as a single gate you can apply in the moment, rather than noticing after the fact (during a review) that unnecessary structure has already accumulated.

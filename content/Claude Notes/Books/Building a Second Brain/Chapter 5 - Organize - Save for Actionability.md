@@ -94,6 +94,16 @@ Organizing order when placing any note: Project → Area → Resource → Archiv
 
 **Rebuilt in plain terms:** PARA's real contribution isn't the four category names — it's the single underlying rule "sort by actionability, re-sort whenever that changes, and don't let sorting become its own project." That rule is sound and well-motivated. The four-category taxonomy is a reasonable default implementation of that rule, but the Projects/Areas boundary is the weakest joint in the design, and it's worth expecting — and not over-worrying about — real ambiguity there in practice, per the tie-breaker guidance already built into this vault's existing PARA reference (linked below).
 
+## Explain it simply (the Feynman test)
+
+Think about your kitchen. You don't store food by what it's made of (all red things together, all round things together) — you store it by how you're about to use it: something cooking right now sits on the stove, everyday staples live in the fridge, backup supplies sit in the pantry, and stuff you're not using at all gets pushed to the back of the freezer. **PARA** just applies that same everyday logic to notes and files instead of groceries:
+- **Projects** (the stove) — things you're actively cooking right now, with a clear "it's done when..." moment, like finishing a work presentation.
+- **Areas** (the fridge) — things you check on regularly forever, with no finish line, like "staying healthy" or "paying the bills."
+- **Resources** (the pantry) — things you're interested in but not using yet, like a cookbook of recipes you might try someday.
+- **Archives** (the freezer) — things you're done with but don't want to throw away, like last year's finished project notes.
+
+The one-sentence test for where anything goes: "which pot on my stove does this belong next to right now?" — not "what category does this belong to in some universal sense." A note about resilience research doesn't go in a "Psychology" folder just because it's about psychology — it goes wherever you're actually using it, the same way you wouldn't store milk next to flour just because they're both found in a grocery store's "ingredients" aisle; you'd put the milk in the fridge because that's where it's actually used.
+
 ## Visual representation
 
 ```mermaid
@@ -125,6 +135,9 @@ This chapter is a good moment to note explicitly: your vault's existing `01-Proj
 
 One thing worth watching as Gloss Local itself matures: its own data (annotations, cited answers) will eventually need its own internal "actionability" logic — a parallel to PARA, but for reading material rather than general notes. Worth keeping this chapter's core rule in mind if that's ever designed: organize annotations by what you're currently using them for (a specific project, a specific ongoing interest), not by which book they came from — the same mistake the kitchen analogy warns against (grouping by source/type instead of by use).
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [x] Confirmed this vault's existing PARA folders already satisfy this chapter's worked example — no new structure needed.
 - [ ] Next time something feels ambiguous between Project and Area in this vault, use the existing tie-breaker table in [[Where Does This Go - Quick Reference]] rather than treating the ambiguity as a system failure.
@@ -132,6 +145,12 @@ One thing worth watching as Gloss Local itself matures: its own data (annotation
 
 ## Questions / things to decide for your own vault
 - None new — this chapter's structural question was already resolved by the existing vault layout.
+
+## Practice
+- Exercises: [[Chapter 5 - Exercises]] · Answers: [[Chapter 5 - Exercises - Answers]]
+- Quiz: [[Chapter 5 - Quiz]] · Answers: [[Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] · Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch5` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Tiago Forte — The PARA Method: Simplify, Organize, and Master Your Digital Life | Talks at Google (YouTube)](https://www.youtube.com/watch?v=UrmUYWOOyFg) — Forte's own official talk on PARA, directly covering this chapter's content from the primary source.

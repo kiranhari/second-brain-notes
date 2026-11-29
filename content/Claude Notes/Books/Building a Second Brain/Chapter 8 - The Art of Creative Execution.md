@@ -79,6 +79,16 @@ Forte's practical close: pick one uncertain/challenging project, build an Archip
 
 **Rebuilt in plain terms:** the three techniques aren't really about "creativity" in the abstract — they're three different ways of reducing the number of decisions you have to make simultaneously at any one moment (separate selecting from ordering; separate stopping from re-starting; separate "what's possible" from "what's happening in this version"). That's a general cognitive-load-reduction principle, and it's the same underlying move as Intermediate Packets (Ch.7) and Progressive Summarization (Ch.6) — this chapter is really showing three more applications of one consistent strategy running through the whole book: don't make any single moment do too much cognitive work at once.
 
+## Explain it simply (the Feynman test)
+
+Think about cleaning a messy room. There are two totally different jobs: first you pull everything out of the closet and spread it on the floor (that's **divergence** — looking at everything, not deciding anything yet), then you decide what goes back in, what goes in a donation pile, and what goes in the trash (that's **convergence** — committing, cutting, deciding). Most people are fine at the first job and get stuck on the second — it's much easier to pull more stuff out than to actually decide what to keep. This chapter is entirely about tricks for getting unstuck at the "deciding" step, since that's the step almost everyone dreads.
+
+**Archipelago of Ideas**: imagine you have to write a school report and you're staring at a blank page — terrifying. Now imagine instead you first stick ten relevant sticky notes (quotes, facts, photos) all over your desk, with no pressure to arrange them yet. Once they're all out, the actual writing becomes "which order do these go in," which is a much smaller, easier problem than "what do I even say." The sticky notes are "islands"; writing the report is just building bridges between them.
+
+**Hemingway Bridge**: imagine you're reading a long book and you stop for the night in the middle of an exciting chapter, not at the end of one — you do that on purpose, because it makes it way easier to pick the book back up tomorrow; you already remember what's about to happen. Applied to your own work: never stop a work session feeling "finished and empty." Stop a few minutes early and jot down "here's exactly what I was about to do next," so future-you doesn't have to cold-start.
+
+**Dial Down the Scope**: imagine you're packing for a trip and the suitcase won't zip. You don't cancel the trip — you take out the extra pair of shoes. Same idea for a project: if it's not coming together by the deadline, don't abandon it — cut the hardest or least essential part, ship the smaller version, and keep the cut part in a "maybe next time" pile instead of throwing it away.
+
 ## Visual representation
 
 ```mermaid
@@ -113,6 +123,9 @@ All three techniques map directly onto how to actually build [[Project Overview|
 
 Dial Down the Scope is arguably the most directly relevant idea in this whole book for Gloss Local specifically: the project already shows signs of healthy scope discipline (LlamaParse and painted covers explicitly removed, per project memory) — this chapter gives a name and a repeatable process for that instinct, and a reminder to actually *save* anything cut (a "someday/maybe" note) rather than just dropping it.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] Next time you sit down to work on Gloss Local, end the session with an explicit Hemingway Bridge note (next steps, open questions, what you expect to test next) rather than just stopping.
 - [ ] Before the next non-trivial Gloss Local design decision, build a quick Archipelago of Ideas note (gather relevant past notes/constraints first, sequence them second) rather than deciding from a blank page.
@@ -120,6 +133,12 @@ Dial Down the Scope is arguably the most directly relevant idea in this whole bo
 
 ## Questions / things to decide for your own vault
 - Would a dedicated "Hemingway Bridge" note template (date, next steps, open questions, intention) be useful as a lightweight addition to `05-Templates/`? Worth considering if this habit sticks after a few uses.
+
+## Practice
+- Exercises: [[Chapter 8 - Exercises]] · Answers: [[Chapter 8 - Exercises - Answers]]
+- Quiz: [[Chapter 8 - Quiz]] · Answers: [[Chapter 8 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 8 - First-Principles Assignments]] · Answers: [[Chapter 8 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch8` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 No credible, clearly-relevant video found specifically for this chapter's three named techniques (Archipelago of Ideas, Hemingway Bridge, Dial Down the Scope) — most search results were text summaries rather than video content, and a Design Thinking explainer video would address only the chapter's borrowed background concept, not Forte's own specific techniques. Omitting this section rather than including a loosely-related link.

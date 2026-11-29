@@ -7,6 +7,16 @@ tags: [moc, book-notes, system-design]
 
 *System Design Interview: An Insider's Guide, Second Edition* by Alex Xu. Complete: Chapters 1-16.
 
+> [!note] Format upgrade in progress
+> Chapter 1 has been upgraded to the current book-to-obsidian-notes format: a Feynman-style "Explain it simply" section, a real-world implementation guide, an "in your own words" recall prompt, original book figures embedded alongside the Mermaid diagrams, and full Practice artifacts (exercises, a tiered quiz, first-principles assignments, each with separate answer files) plus entries in the book-wide [[System Design Interview - Cheat Sheet|Cheat Sheet]], [[System Design Interview - Flashcards|Flashcards]] deck, and [[System Design Interview - Links|Links]] note. Chapters 2-16 still use the original (also high-quality, still fully "bible"-complete) format and have not yet been upgraded.
+
+## Study and practice artifacts
+
+- [[System Design Interview - Cheat Sheet]] — one dense reference page of every term/technique, built incrementally per chapter.
+- [[System Design Interview - Flashcards]] — one running spaced-repetition deck (Obsidian Spaced Repetition plugin syntax), tagged per chapter.
+- [[System Design Interview - Links]] — every external link used across the book's notes, de-duplicated, one running list.
+- `Practice/` folder — per-chapter exercises, a tiered (Medium/Hard/Very Hard) multiple-choice quiz, and first-principles assignments, each with a separate, spoiler-free answers file. Currently built for Chapter 1 only.
+
 ## Chapters
 
 1. [[Chapter 1 - Scale From Zero to Millions of Users]] — the baseline architecture (load balancer, replication, cache, CDN, stateless tier, multi-data-center, queue, sharding) every later chapter assumes.

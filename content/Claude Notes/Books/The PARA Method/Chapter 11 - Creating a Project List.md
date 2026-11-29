@@ -30,9 +30,9 @@ Part II and Part III of the book spent ten chapters explaining how to sort and m
 > [!quote] The real payoff of doing the exercise
 > "Often, my coaching clients' takeaway from performing this exercise is that they are trying to do too much. Seeing the range of their existing commitments all in one place, they realize that they don't need another productivity app or technique—they need to say no to things that don't matter."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
-Forte frames this chapter as exactly what he'd do first if hired as a productivity coach — before any other PARA work, the first few sessions would go into formulating a Project List, because "that list is the lynchpin of your productive life, and we can't do much else without it." He notes the whole exercise typically takes five to ten minutes and produces ten to twenty projects, which is precisely why it belongs in software rather than memory — "we want to use a software program to keep track of them—not our brains!"
+Forte frames this chapter as exactly what he'd do first if hired as a productivity coach — before any other PARA work, the first few sessions would go into formulating a Project List, because "that list is the lynchpin of your productive life, and we can't do much else without it." He notes up front that the exercise itself is adapted from David Allen's *Getting Things Done* — the book that "redefined 'personal productivity'" and served as a launchpad for his own work — so the five steps below are Forte's PARA-flavored version of Allen's project-list concept, not an original invention. He notes the whole exercise typically takes five to ten minutes and produces ten to twenty projects, which is precisely why it belongs in software rather than memory — "we want to use a software program to keep track of them—not our brains!"
 
 **Step #1 — List Your Current Projects.** Set a timer for five minutes (enough for a first pass) and write down anything that comes to mind in response to a specific set of prompts, work or personal:
 - What's currently worrying you?
@@ -91,6 +91,15 @@ Decomposed into more basic truths:
 
 **What's empirically grounded vs. asserted:** the working-memory limitation (point 1) is well-established; the specific "10-20 items, 5-10 minutes" numbers are Forte's own coaching-derived heuristic, not a measured finding — useful as a sanity check, not a hard law. The "dreams vs. hobbies vs. projects" framing is a clean conceptual device but is Forte's own vocabulary, not a validated psychological taxonomy.
 
+## Explain it simply (the Feynman test)
+Imagine you dump every single toy, chore, and wish you have onto your bed so you can see all of it at once — instead of some being under the bed, some in your head, and some on a sticky note you lost. That's Step 1: just get it all out where you can see it.
+
+Then for each thing, you ask two questions: "What does 'done' look like?" (that's the goal) and "By when do I want it done?" (that's the deadline). A pile of toys with no "what does finished look like" isn't really a project — it's just a wish, what Forte calls a "dream." And something you spend tons of time on with no clear finish line is a "hobby" — totally fine, just not a project.
+
+Then you sort the pile: which few things matter most *this week*? Those go on top. You're not trying to do all twenty things this week — just a handful near the top.
+
+The best part: once you can see your whole pile at once, it's way easier to say "no, I don't have room for that" to a new request — because you can actually see, in one place, how full your plate already is.
+
 **A hidden boundary condition the book doesn't flag:** the exercise assumes you're honest with yourself in Step 1 and Step 5 — if you list what you wish you were doing rather than what you're actually doing, the whole diagnostic value of Step 5 evaporates, because the gap it's designed to expose (stated priority vs. actual commitment) only shows up if the list reflects reality rather than aspiration. This is exactly the same warning Chapter 15 makes explicit later ("set up PARA to resemble the life you actually have"), suggesting Forte himself treats this as a known failure mode worth repeating at the very end of the book.
 
 ## Visual representation
@@ -120,6 +129,20 @@ Running the actual five-step exercise against the vault's two live Projects:
 
 The new `Project List.md` includes a **review log** table so future weekly reviews leave a trail, rather than silently overwriting the previous week's snapshot — a small addition beyond the book's own instructions, done because this vault already favors dated logs elsewhere (daily notes, periodic notes).
 
+## Real-world implementation guide
+This chapter calls for a concrete artifact, and one already exists in the vault ([[01-Projects/Project List]]) — so the sequence below is about operating that artifact going forward, not building it from scratch:
+
+1. **Run the full five-step exercise once, start to finish, against everything in your life** — not just `01-Projects/` — to catch anything that should be a Project but is currently sitting unexamined in `02-Areas/` or `00-Inbox/`.
+2. **Decide harder "by…" dates for Gloss Local and Second Brain Build-Out**, or explicitly confirm the condition-based finish lines ("once stable," "once all chapters are done") are good enough for now — per the Deeper commentary below, open-ended conditions drift more easily than calendar dates.
+3. **Attach the weekly Project List review to an existing periodic note** in `07-Periodic-Notes/` rather than treating it as a new, separate habit to remember — the community research above shows standalone review habits are the ones that get abandoned.
+4. **Run Step 5's "dreams vs. hobbies" check** every time a new idea feels like it should go into `01-Projects/`, to confirm it actually has both a goal and a timeframe before it earns a Project folder.
+5. **Revisit the "10-to-15 rule"** from the community research the next time the list grows past a handful of items, as an honesty check against accidentally padding the list with dreams or hobbies mislabeled as Projects.
+
+Checklist for this week:
+- [ ] Run the five-step exercise against your whole vault, not just `01-Projects/`
+- [ ] Decide and record harder deadlines (or explicitly confirm condition-based ones) for both live Projects
+- [ ] Attach the Project List review to an existing periodic note template
+
 ## What the book doesn't tell you — community perspective
 - **Forte's own stricter rule of thumb, stated elsewhere, is tighter than this chapter's "10-20":** in follow-up content he's publicly pushed a "10-to-15 rule" and has said "a project list of 30 is a list of lies" — most people, once they're honest, actually have 5-15 real active projects, not the 10-20 this chapter's exercise produces on a first pass ([Forte Labs / LinkedIn — "The 10-to-15 rule (PARA Method)"](https://www.linkedin.com/posts/tiagoforte_the-10-to-15-rule-para-method-part-2-activity-7087854061445644289-Vvzj)).
 - **GTD practitioners note the weekly review — the exact ritual this chapter recommends — is the single hardest habit to sustain.** David Allen himself calls the Weekly Review the "Master Key to GTD" and also its most commonly skipped step; multiple sources report that even dedicated practitioners struggle with the cadence, and skipped reviews cause the list to go stale and break trust in the system ([Plan With AI — The Complete Guide to Weekly Review Systems](https://planwith.ai/blog/complete-guide-weekly-review-systems)).
@@ -132,6 +155,9 @@ With only two live Projects (Gloss Local and Second Brain Build-Out), this vault
 
 The weekly-review adherence research above is also directly relevant: this vault already has `06-Daily-Notes/` and `07-Periodic-Notes/` set up, which is exactly the kind of existing scaffolding the research suggests matters — a review habit is more likely to stick when it's attached to an existing ritual (a periodic note you already open) rather than a brand-new standalone habit you have to remember to start from scratch.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
+
 ## Practical / actionable takeaways
 - [ ] Open [[01-Projects/Project List]] at your next weekly review and fill in the "Prioritization for this week" section honestly, rather than leaving it as a one-time artifact
 - [ ] Decide whether Gloss Local and Second Brain Build-Out need harder "by…" dates, or whether the condition-based finish lines are good enough for now
@@ -141,6 +167,12 @@ The weekly-review adherence research above is also directly relevant: this vault
 ## Questions / things to decide for your own vault
 - Is two Projects genuinely the right number for you right now, or is something that should be a Project currently hiding inside `02-Areas/` or `00-Inbox/` unexamined?
 - Do you want the weekly Project List review to be its own periodic-note template, or just a recurring checklist item inside your existing weekly note?
+
+## Practice
+- Exercises: [[Chapter 11 - Exercises]] · Answers: [[Chapter 11 - Exercises - Answers]]
+- Quiz: [[Chapter 11 - Quiz]] · Answers: [[Chapter 11 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 11 - First-Principles Assignments]] · Answers: [[Chapter 11 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch11` — see [[The PARA Method - Flashcards]]
 
 ## Video
 - [Too Many Projects? The 10-to-15 Rule Will Save You! — Tiago Forte (YouTube)](https://www.youtube.com/watch?v=anexySaCsgU) — Forte's own follow-up content specifically on keeping a Project List honest and appropriately sized, directly extending this chapter's Step 5.
@@ -152,11 +184,6 @@ The weekly-review adherence research above is also directly relevant: this vault
 - [How to Build a Weekly Review Habit That Actually Sticks — Calendar](https://www.calendar.com/blog/weekly-review-habit-actually-sticks/)
 - [Managing personal projects: From GTD to PARA — Diana Oehrli](https://dianaoehrli.substack.com/p/managing-personal-projects-from-gtd)
 
-## Footnotes
-The chapter has exactly one endnote in the extraction:
-
-[^13]: "The exercise in this chapter was adapted from David Allen's book *Getting Things Done*, which redefined 'personal productivity' and served as a launchpad for my own work." This is attached to the chapter's opening line about saving the reader the expense of hiring a coach — Forte is explicit that the five-step exercise itself is an adaptation of Allen's GTD project-list concept, not an original invention.
-
 ## Claude's pick — what I'd flag as most important
 1. The definition that matters most in this whole chapter is the simplest one: **a project needs both a goal and a deadline/timeframe** — missing either one is the single fastest diagnostic for "this isn't actually a project yet," more useful day-to-day than any of the five steps around it.
 2. Step 5's "dreams vs. hobbies" distinction is quietly the most emotionally honest moment in the book so far — it gives you permission to have unstructured interests without guilt, while still being clear-eyed about what's actually a commitment.
@@ -167,3 +194,6 @@ The chapter has exactly one endnote in the extraction:
 - Next: [[Chapter 12 - The Three Core Habits of Organization]]
 - MOC: [[The PARA Method - MOC]]
 - New artifact: [[01-Projects/Project List]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

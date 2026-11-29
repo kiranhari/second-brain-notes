@@ -83,6 +83,18 @@ Rule of thumb: each layer ≤ 10-20% of the volume of the layer before it. Never
 
 **Rebuilt in plain terms:** Progressive Summarization is really a progressive-disclosure interface applied to a text note — each layer is a coarser index into the layer below it, built lazily (only when you're about to need it) rather than eagerly (at capture time). Its entire value proposition rests on two things actually holding in practice: that you genuinely revisit notes at variable urgency, and that the underlying organization (PARA) already makes the right raw note findable in the first place. Skip either precondition, and the layering itself adds cost without the compounding benefit it's designed to produce.
 
+## Explain it simply (the Feynman test)
+
+Imagine you've been taking notes your whole life in one giant notebook, and it's now so thick you can never find anything in it again. Progressive Summarization is just a trick for making old notes faster to skim later, without ever throwing anything away.
+
+Here's the everyday version: think of a highlighter the way you used one in school, except instead of highlighting once, you highlight the same page four separate times, each time with a different color, each time picking fewer words than the pass before. First pass (yellow): you circle the paragraph that actually matters out of the whole page — you ignore the rest. Second pass (green): out of that paragraph, you underline the one or two sentences that really carry it. Third pass (pink): out of those sentences, you star just the single most important phrase. You only ever do the pink pass on the rare page you keep coming back to — most pages never need it. Nothing you highlighted earlier gets erased; the colors just stack on top of each other, so you can always see the full page if you need the detail again.
+
+Why bother? Because six months from now, when you're in a hurry, you don't want to re-read the whole page — you want to glance at it and get the gist in five seconds. That's exactly like a map app: zoomed all the way out you see "this is Boston," zoomed in you see individual streets. Same map, same data, different level of detail depending on what you need right now.
+
+The "forgetting" language in the chapter sounds backwards at first — isn't the point of notes to remember more? But think of it like decluttering a messy desk: you're not throwing the papers in the trash, you're just moving the unimportant ones to the bottom of the pile so the important ones are on top where you'll actually see them. The information's still there if you dig; you've just made the good stuff easier to spot.
+
+And the timing matters too: you only do this highlighting-within-highlighting when you're actually about to use the note for something — like only ironing the shirt you're about to wear, not ironing your entire closet "just in case." Do it preemptively on everything and you'll burn out long before it ever pays off.
+
 ## Visual representation
 
 ```mermaid
@@ -107,6 +119,9 @@ Progressive Summarization is a strong direct model for a feature [[Project Overv
 
 The "distill only when you're about to use it" principle is also a useful design constraint: Gloss Local doesn't need to force users to process every annotation immediately — it's consistent with this chapter's guidance to let that happen lazily, triggered by actual reuse, rather than as upfront overhead at capture time.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [x] Built a real four-layer Progressive Summarization demo in this vault (linked above) to make the abstract technique concrete.
 - [ ] Next time you're about to use a captured note for something specific (writing, a call, a decision), apply the layering live rather than pre-distilling notes you haven't yet decided to use.
@@ -115,6 +130,12 @@ The "distill only when you're about to use it" principle is also a useful design
 
 ## Questions / things to decide for your own vault
 - Should existing notes in this vault (e.g., earlier chapter notes) ever get a "Layer 4" executive-summary treatment, or is the MOC (built at the end, Chapter-by-chapter index) already serving that role at the book level? Worth revisiting once the MOC is built.
+
+## Practice
+- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
+- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch6` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Francis Coppola's Notebook (2001 short documentary, YouTube)](https://www.youtube.com/watch?v=awce_j2myQw) — the book's own cited source (endnote 3) for Coppola's prompt-book process described in this chapter.

@@ -86,6 +86,15 @@ Forte closes by placing his project inside a lineage of twentieth-century schola
 
 **Rebuilt in plain terms:** strip away the branding and historical flourish, and Chapter 2's real claim is: *habitually writing down thoughts as discrete, retrievable units, in a medium that's actually fast to search, reduces the attention cost of holding unfinished thinking in your head.* That's a narrower, more defensible claim than "Second Brain," and it predicts exactly where the system will fail: if the capture step isn't genuinely low-friction, or the resulting notes aren't actually faster to search than re-deriving the thought from scratch, the mechanism doesn't fire — no matter how good the historical pedigree of commonplace books is.
 
+## Explain it simply (the Feynman test)
+A "Second Brain" sounds futuristic, but it is really just a diary that is easy to search, applied to work and ideas instead of just feelings. People have kept notebooks like this for centuries (Leonardo da Vinci did it); the only thing that changed is that today the notebook can be typed into a phone, backed up automatically, and found again in two seconds by typing a word into a search box. That's the entire "digital commonplace book" idea in one sentence.
+
+A "knowledge building block" is just a fancy name for one saved thought, written in your own words, that stands on its own but can also be combined with other saved thoughts later. Think of LEGO bricks: one brick by itself is a complete little object, but the real value shows up when you snap several bricks together into something bigger, like a report, a speech, or a plan. You do not rebuild the brick every time, you just reuse it.
+
+School notes versus work notes: in school, you were told exactly what to write down because you knew exactly what the test would cover, and you threw the notes out after the exam. At work (or in life), nobody tells you in advance which note will matter, or when, or how — the "test" could show up in a meeting six months from now. So the old habit (write it, memorize it, discard it) stops working, and you need notes built to be found and reused indefinitely instead.
+
+The "two Nina stories" are a simple before/after comparison: one version of a person has every stray idea evaporate the moment it appears (so every day starts from zero), and the other version catches those same stray ideas in a quick note throughout the day, so by the time a meeting or decision arrives, half the thinking is already done. Nothing about her intelligence changed between the two stories — only whether her ideas were captured somewhere findable.
+
 ## Visual representation
 
 ```mermaid
@@ -112,6 +121,9 @@ Forte's "knowledge building block" definition of a note — "a discrete unit of 
 
 One hidden assumption worth watching for as Gloss Local develops: the "extended mind" neuroscience Forte cites (tool use reshaping neural body-maps) requires *consistent, low-friction* use to kick in. A local-first, no-subscription tool removes paywall friction, but UI/latency friction (how fast Ollama responds, how smooth the select-text-to-ask flow feels) is now the main variable determining whether Gloss Local actually becomes "transparent in use" the way this chapter describes, versus just another app you occasionally remember to open.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] When evaluating any note you take (in this vault or in Gloss Local), ask Forte's redefinition directly: is this "interpreted through your perspective," or just a raw copy-paste? The former is a knowledge building block; the latter is closer to the old, disposable school-notetaking model he explicitly rejects.
 - [ ] Keep the "tool dependency" critique in view specifically for Gloss Local's local-first design — one practical mitigation already baked into the Gloss Local plan (per project memory) is VACUUM INTO backups to Google Drive, which directly addresses the "lost access" failure mode this critique raises.
@@ -119,6 +131,12 @@ One hidden assumption worth watching for as Gloss Local develops: the "extended 
 
 ## Questions / things to decide for your own vault
 - None new and urgent here — the real structural decisions (folder taxonomy, what goes where) start with Chapter 5.
+
+## Practice
+- Exercises: [[Chapter 2 - Exercises]] · Answers: [[Chapter 2 - Exercises - Answers]]
+- Quiz: [[Chapter 2 - Quiz]] · Answers: [[Chapter 2 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 2 - First-Principles Assignments]] · Answers: [[Chapter 2 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch2` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [How to Organise your Life - Building a Second Brain — Ali Abdaal (YouTube)](https://www.youtube.com/watch?v=K-ssUVyfn5g) — a 15-minute distillation of the book's core framing (including this chapter's definition of a Second Brain), from a creator Forte Labs itself has credited as a former BASB community mentor, which is some independent signal of credibility beyond a generic third-party summary.

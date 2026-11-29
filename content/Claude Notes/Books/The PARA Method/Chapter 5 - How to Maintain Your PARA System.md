@@ -33,7 +33,7 @@ Chapters 3 and 4 built the structure and the setup tips; this chapter is the pay
 > [!quote] Reframing the Archive
 > "Don't think of the Archive as an 'idea graveyard' where information goes to die. Your archives represent the sum total of your life experience, a treasure trove of hard-won lessons and profound insights you've gained from both successes and failures alike."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 Forte opens by acknowledging reality directly: filing documents is a low priority for a busy person, and should be — his own standard is spending the "absolute minimum amount of time possible tweaking and optimizing" the system. His answer is a tight weekly ritual of roughly five minutes, broken into three steps.
 
@@ -83,6 +83,9 @@ It holds the supporting evidence you'd need to advocate for a raise or promotion
 > [!tip] The total time budget
 > Forte's explicit target for all three steps combined: **about five minutes per week.** This is a deliberately low bar — the chapter's implicit argument is that *any* maintenance habit that costs more than this will eventually get skipped.
 
+## Explain it simply (the Feynman test)
+Think of your room again. If you never tidy it, even a perfectly organized room turns into a mess within a few weeks — not because the shelves were in the wrong place, but because nobody put anything back. Forte's fix is a tiny, five-minute Sunday tidy-up with three mini-jobs: (1) give the random stuff on your desk a proper label instead of leaving it as "thing," (2) put each labeled thing on the shelf where it belongs, and (3) look at your in-progress projects and ask "is this still true, or did something change?" And the Archive isn't a trash can you forget about — it's more like a trophy shelf of everything you've already built, so the next time you start something new, you get to stand on top of what you already did instead of starting from zero.
+
 ## First-principles breakdown
 The chapter's central claim is: **a weekly maintenance ritual this small (five minutes, three steps) is what actually determines whether PARA survives contact with a busy life** — not the quality of the initial setup from Chapters 3–4. Decomposed:
 
@@ -119,6 +122,19 @@ Translating this chapter's exact three-step ritual onto your real `SecondBrain/`
   - **Second Brain Build-Out**: this project (all PARA Method + other book notes + guides) is the one most likely to hit this chapter's "archive it" branch soon — once all chapters and guides are finished, per the plan already flagged in the Chapter 1 notes. This chapter adds a concrete new instruction for *when that happens*: before archiving, scan for reusable material first. Concretely, that likely means: before `Second Brain Build-Out/` moves to `04-Archive/`, check whether anything inside it (e.g., a generalized "book-notes template" structure, or the `Claude Notes/` staging convention itself) deserves to live on in `03-Resources/Obsidian and PKM/` as reusable "knowledge capital" — directly mirroring Forte's own "Strategy" folder example.
 - **"Always start with the Archives"** is currently not yet testable in your vault, since `04-Archive/` is still empty — but it's worth pre-committing to the habit now: the first time something lands in `04-Archive/` (most likely Second Brain Build-Out, eventually), make a note of what's salvageable *before* moving it, rather than after.
 
+## Real-world implementation guide
+1. Pick a fixed, recurring slot (e.g., Sunday evening, or the start of your existing periodic-notes routine) and create a literal checklist note for it in `07-Periodic-Notes/` or `06-Daily-Notes/` — per the Questions section below, give this ritual a visible artifact rather than leaving it as an unscaffolded habit.
+2. Each session, open `00-Inbox/` first and spend the first minute or two retitling anything with a generic name, following Forte's own "shortest, clearest title you can produce in a few seconds" bar.
+3. Still within the same session, sort each retitled item into `01-Projects/`, `02-Areas/`, or `03-Resources/` — don't overthink placement; per Step #2's own logic, a misfile is cheap to fix later, doubly so with an agent that can re-scan the vault.
+4. Scan `01-Projects/` and explicitly ask Step #3's four questions about both live projects: has Gloss Local's scope or direction shifted? Does it need splitting? Has Second Brain Build-Out reached a natural completion point this week?
+5. The first time any project is actually ready to archive, run the "scan before archiving" check before moving it: look for brainstorms, research, or template material worth preserving in `03-Resources/`, and move that material first.
+6. Once `04-Archive/` has its first real content, deliberately revisit it the next time you start a new project or do a vault-wide review — treating it as "Always start with the Archives" rather than letting it go untouched.
+
+This week's checklist:
+- [ ] Create a recurring weekly-review checklist note (Steps 1-3) in `07-Periodic-Notes/` or `06-Daily-Notes/`
+- [ ] Run one full pass: retitle `00-Inbox/`, sort items, review Gloss Local and Second Brain Build-Out against Step 3
+- [ ] Decide now (in writing, in that checklist note) what "scan before archiving" will mean specifically for Second Brain Build-Out when it closes
+
 ## What the book doesn't tell you — community perspective
 - **The weekly review is widely reported as the single most commonly skipped habit across productivity systems, PARA included** — one analysis bluntly summarizes that most people who try a weekly review abandon the habit within about three weeks, and the most common failure modes are reviews that run too long, feel too vague ("reflect on the week" produces nothing concrete), happen at the wrong time, or produce no clear output ([Calendar.com](https://www.calendar.com/blog/weekly-review-habit-actually-sticks/); [NotesNudge](https://notesnudge.com/revisit/weekly-review/)).
 - **A commonly cited "five failure reasons" list for PARA specifically** converges almost exactly with this chapter's own concerns, but from the failure side: too many projects, areas that are secretly projects (Chapter 2's exact warning), a Resources folder that becomes an unsorted junk drawer, no weekly review at all, and an unending "perfect reorganization" that never actually gets used ([iwoszapar.com](https://www.iwoszapar.com/p/para-method)).
@@ -129,6 +145,9 @@ Translating this chapter's exact three-step ritual onto your real `SecondBrain/`
 Given this is an AI-agent-assisted vault, Step 2's "low stakes because of search" logic is actually *stronger* for you than for a typical PARA user — an agent like this one can re-scan and re-file misplaced items far more cheaply than a human doing manual search, which arguably lowers the real cost of imperfect weekly sorting even further than Forte's own claim. That's worth factoring into how strict you want to be about the weekly ritual: the five-minute budget might reasonably shrink further for you, or be reallocated toward Step 3 (judgment calls about project status) where human/agent judgment matters more than mechanical sorting.
 
 The bigger open question is about *who* performs this weekly ritual going forward. Right now, this book-notes project is largely populated by Claude-driven writes into `Claude Notes/`, which sits deliberately outside the "real" PARA folders per the Chapter 2 notes' design decision. Once Second Brain Build-Out finishes and this chapter's "scan before archiving" step applies to it, that's the natural moment to also resolve the standing question (flagged in Chapter 2's notes) of whether `Claude Notes/` content migrates into `03-Resources/Obsidian and PKM/` — this chapter gives a concrete trigger for making that call (project archival time) rather than leaving it open indefinitely.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] Adopt the three-step weekly ritual explicitly: retitle `00-Inbox/` items → sort them into PARA folders → review `01-Projects/` for status changes
@@ -141,17 +160,17 @@ The bigger open question is about *who* performs this weekly ritual going forwar
 - Should the weekly three-step ritual be a literal recurring note/checklist inside `06-Daily-Notes/` or `07-Periodic-Notes/`, so it has a visible home and cadence, rather than being an implicit habit with no artifact?
 - Does `Claude Notes/` get resolved into `03-Resources/Obsidian and PKM/` at the moment Second Brain Build-Out archives (per this chapter's "scan before archiving" trigger), or does it stay permanently separate as previously decided?
 
-## Video
-No specific Tiago Forte video dedicated to this exact "five-minute weekly maintenance ritual" (as distinct from his general PARA explainer talks) was verified as existing as a standalone resource, so no video link is included here to avoid forcing an imprecise match.
+## Practice
+- Exercises: [[Chapter 5 - Exercises]] · Answers: [[Chapter 5 - Exercises - Answers]]
+- Quiz: [[Chapter 5 - Quiz]] · Answers: [[Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] · Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch5` — see [[The PARA Method - Flashcards]]
 
 ## Sources (external, beyond the book)
 - [How to Build a Weekly Review Habit That Actually Sticks — Calendar.com](https://www.calendar.com/blog/weekly-review-habit-actually-sticks/)
 - [The Weekly Review Without the Ceremony — NotesNudge](https://notesnudge.com/revisit/weekly-review/)
 - [The PARA Method: A Complete Guide (2026) — iwoszapar.com](https://www.iwoszapar.com/p/para-method)
 - [Personal Productivity and Knowledge Management Series #3: The Weekly Review Is the System (And You're Probably Skipping It) — Antoine Buteau](https://www.antoinebuteau.com/personal-productivity-and-knowledge-management-series-3-the-weekly-review-is-the-system-and-youre-probably-skipping-it/)
-
-## Footnotes
-This chapter has no numbered endnotes in the extracted text — Chapter 5's raw extraction contains no trailing numbered `[li]` footnote items, unlike Chapters 3 and 4.
 
 ## Claude's pick — what I'd flag as most important
 1. **The three-step, five-minute ritual is the single most important piece of process in the entire book so far** — all the structure from Chapters 2–4 is inert without this habit; this is the chapter that actually keeps PARA alive.
@@ -164,3 +183,6 @@ This chapter has no numbered endnotes in the extracted text — Chapter 5's raw 
 - MOC: [[The PARA Method - MOC]]
 - Cross-reference (same system, shorter treatment): [[Chapter 2 - PARA Folder System]] (*Obsidian Second Brain*)
 - Decision tree: [[Where Does This Go - Quick Reference]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

@@ -91,6 +91,15 @@ The chapter plants the book's central reframe early: a "Second Brain" isn't a no
 
 **Rebuilt in plain terms, independent of "Second Brain" branding:** the mechanism this chapter actually demonstrates is *memory externalization only pays off when the external store is searchable and gets reused* — not "writing things down helps," which is close to a truism. That reframing is useful later: it predicts that any part of the book's system that makes capture easier without also making retrieval/reuse easier (addressed starting in Chapter 5, "Organize," and Chapter 6, "Distill") is solving the less important half of the problem.
 
+## Explain it simply (the Feynman test)
+Picture someone going through a really hard, confusing time — like being sick with no diagnosis — and instead of just trying to hold every detail in their head (which is already struggling under stress), they start writing it all down: what hurt, what the doctor said, what helped, what didn't. That's it. That's the whole origin of this book. Forte got sick, got overwhelmed, and found that putting things on paper (then on a computer) let him see patterns he couldn't see while everything was just swirling around in his memory.
+
+A simple analogy: imagine trying to solve a jigsaw puzzle by holding every piece in your hands at once, versus laying all the pieces out on a table where you can actually see and compare them. Forte's medical notes were the table. Once his symptoms were laid out where he could compare them side by side, a pattern (the "functional voice disorder") became visible that was invisible when it was just scattered memories and feelings.
+
+"Human capital" is a fancy economics term for a simple idea: what you know and can do is worth money, the same way a building or a machine is worth money — maybe even more. Forte's leap is noticing that his personal notes were a stockpile of exactly that kind of value, not just scrap paper.
+
+The "thought partner" idea: think of a good assistant who never forgets an appointment, always has yesterday's notes ready, and gently reminds you what you were trying to do. Forte's point is that a well-kept set of notes can function like that assistant, even though it is really just you, organized.
+
 ## Visual representation
 
 ```mermaid
@@ -118,6 +127,9 @@ The core insight of this chapter — that writing things down externalizes cogni
 
 One useful tension to sit with as you keep reading: the "audience of one" critique above is *exactly* the design space Gloss Local lives in too — it's explicitly a single-user, local tool (no Clerk, optional basic auth), so Forte's personal-recall-first approach is actually a reasonable model to borrow from directly, not a limitation to design around, unless you ever plan to make annotations shareable across devices or people.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] Notice that this chapter's "lesson" isn't a technique yet — don't try to extract a system from Chapter 1. Treat it as motivation; the actionable method starts in Chapter 2 onward.
 - [ ] If you want to eat your own dog food, consider keeping a short captured log of your own build decisions on Gloss Local (what you tried, what worked, what you reversed) — the same move Forte made with his medical records, just applied to a software project instead of a health condition.
@@ -125,6 +137,12 @@ One useful tension to sit with as you keep reading: the "audience of one" critiq
 
 ## Questions / things to decide for your own vault
 - Do you want a running "decision log" for Gloss Local in `01-Projects/`, separate from these book notes? Not urgent — just flagging it as a place this chapter's idea could turn into something concrete for you specifically.
+
+## Practice
+- Exercises: [[Chapter 1 - Exercises]] · Answers: [[Chapter 1 - Exercises - Answers]]
+- Quiz: [[Chapter 1 - Quiz]] · Answers: [[Chapter 1 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 1 - First-Principles Assignments]] · Answers: [[Chapter 1 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch1` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [The Story Behind Building a Second Brain | Google Talk — Tiago Forte (YouTube)](https://www.youtube.com/watch?v=Y86GOtc1KNo) — Forte telling this exact chronic-pain-to-Second-Brain origin story himself, plus how he decides what to capture and how he preserves the context of his notes. Published via his own site, [Forte Labs](https://fortelabs.com/blog/the-story-behind-building-a-second-brain-google-talk/), so this is a primary source, not a third-party summary.

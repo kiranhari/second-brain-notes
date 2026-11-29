@@ -9,7 +9,7 @@ status: done
 # Chapter 2 — The Power of Organizing by Project
 
 > [!cite] Book reference
-> *The PARA Method: Simplify, Organize, and Master Your Digital Life* — Tiago Forte. Chapter 2: "The Power of Organizing by Project." Source: user's uploaded EPUB.
+> *The PARA Method: Simplify, Organize, and Master Your Digital Life* — Tiago Forte, published by Atria Books. Chapter 2: "The Power of Organizing by Project." Source: user's uploaded EPUB.
 
 > [!summary] One-line takeaway
 > If your "project list" contains things that never end, it isn't a project list at all — it's a list of Areas in disguise, and that disguise is quietly costing you both clarity about your workload and motivation about your progress.
@@ -33,7 +33,7 @@ Chapter 1 established the four categories in the abstract; this chapter makes th
 > [!quote] On what organizing is actually for
 > "So much of what we call 'organizing' is essentially procrastination in disguise... PARA cuts through this facade, giving us a method for organizing anything that is so radically simple, there is no excuse and nothing left to do except the next essential step."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 ### The coaching-session opening story
 Forte frames the whole chapter around a real anecdote from his time as a productivity coach in the San Francisco Bay Area during the tech boom. He describes coaching a senior director at a biotech firm — someone in charge of developing lifesaving pharmaceuticals — and opening the session with his standard first question: "Do you have a project list?" The director said "Sure!" and, after jotting one down from memory (Forte flags this as "the first red flag" — a real project list should already exist, not be reconstructed on the spot), produced this list:
@@ -90,6 +90,9 @@ He then names a trap directly: much of what people call "organizing" is procrast
 | Organizing ≠ procrastination | PARA should minimize organizing-as-avoidance, not become a new form of it |
 | The real goal | Clarity to take the next essential step — not a perfectly tidy system for its own sake |
 
+## Explain it simply (the Feynman test)
+Imagine your chores list says "Laundry" as one permanent item that's never checked off — it's always there, forever, so it feels like a weight that never gets lighter. Now imagine instead your list says "Wash towels," "Fold and put away the blue shirts," "Take the jacket to the dry cleaner" — each one gets a checkmark and disappears. Same amount of actual laundry, but one version feels like climbing an endless hill and the other feels like climbing real, countable stairs. Forte is saying: your work and goals deserve the staircase version, not the endless-hill version — break "Hiring" or "Events" into things with an actual bottom step.
+
 ## First-principles breakdown
 Forte's central claim is: **naming your responsibilities at the Area level (rather than the Project level) actively degrades both your situational awareness and your motivation.** Decomposed into more basic truths:
 
@@ -107,10 +110,10 @@ flowchart TD
     A["Area of responsibility\n(e.g. 'Hiring')"] -->|"Decompose into\nconcrete efforts"| P1["Project: Hire Engineering Manager"]
     A --> P2["Project: Hire Project Analyst"]
     A --> P3["Project: Hire Marketing Director"]
-    P1 -->|Completed| C1["✅ Crossed off — visible progress"]
-    P2 -->|Completed| C2["✅ Crossed off — visible progress"]
+    P1 -->|Completed| C1["Crossed off — visible progress"]
+    P2 -->|Completed| C2["Crossed off — visible progress"]
     P3 -->|In progress| IP["Still open — known size"]
-    A -.->|"Left undecomposed"| X["❌ Hidden workload\n❌ No sense of progress\n❌ Never crossed off"]
+    A -.->|"Left undecomposed"| X["Hidden workload, no progress signal, never crossed off"]
 ```
 
 ## Worked example — built directly in your vault
@@ -121,6 +124,18 @@ Your vault's `01-Projects/` folder already models the correct pattern this chapt
 - Applying Forte's exact biotech-director test to your own setup: if you ever found yourself writing something like "Vault Maintenance" or "Reading" as an item in `01-Projects/`, that would be the same red flag he's describing — those are Areas (`02-Areas/Knowledge Management` already correctly holds the ongoing vault-maintenance responsibility). The fact that your Projects folder currently holds exactly two concrete, end-able efforts and your Areas folder holds the indefinite "Knowledge Management" responsibility is a good sign — it already matches the chapter's prescription rather than violating it.
 - One new artifact this chapter's content clearly calls for: a small checklist file, e.g. `01-Projects/Second Brain Build-Out/project-decomposition-check.md`, where at your next review you apply Forte's test explicitly ("does this sub-task have a clear end date?") to anything that creeps into that project folder — cheap insurance against the exact failure mode this chapter is about.
 
+## Real-world implementation guide
+1. Pull up `01-Projects/` and literally write out, for each subfolder, the "certain goal" in one sentence — if you can't state one, that's the Obstacle #1 symptom showing up live.
+2. For **Gloss Local**, list its real sub-efforts (Ollama integration, SQLite schema, Drive backup wiring, Windows client, phone client) the way Forte decomposed "Hiring" into five named hires — even just as a plain list inside the project's note, not a new tool.
+3. Create `01-Projects/Second Brain Build-Out/project-decomposition-check.md` now, with Forte's test as the first line ("does this have a clear end date and a certain goal?"), so future items get checked against it automatically at review time.
+4. At your next weekly review, scan `02-Areas/` for anything that sounds suspiciously like it secretly wants to be a Project (e.g. "Learn Spanish" style ambiguity) and decide, out loud, which framing you're using and why.
+
+Checklist for this week:
+- [ ] Write a one-sentence "certain goal" for every item in `01-Projects/`
+- [ ] Decompose Gloss Local's sub-efforts into a visible list inside its project note
+- [ ] Create `project-decomposition-check.md` for Second Brain Build-Out
+- [ ] Scan `02-Areas/` for anything that's actually a disguised Project
+
 ## What the book doesn't tell you — community perspective
 - **The "5–12 rotating items" diagnostic has become a widely-repeated community rule of thumb**: if your Projects list never gets shorter, or you've had the same ~20 "projects" for six months, most of them are actually Areas or goals in disguise — essentially a crowdsourced restatement of this exact chapter's warning ([A Pragmatic Mind](https://www.apragmaticmind.com/blog/para-method); [iwoszapar.com guide](https://www.iwoszapar.com/p/para-method)).
 - **Even Forte's own examples get contested.** On the Mac Power Users forum, PARA adopters have openly debated what actually belongs in "Areas" inside a task manager, separate from Projects — a sign that the Projects/Areas line is genuinely harder to hold in practice than the chapter's clean biotech-director example suggests ([MPU Talk thread](https://talk.macpowerusers.com/t/those-using-fortes-para-method-what-do-you-put-in-areas-in-your-task-manager/32158)).
@@ -129,6 +144,9 @@ Your vault's `01-Projects/` folder already models the correct pattern this chapt
 
 ## Deeper commentary — how this applies to your setup specifically
 Both of your live Projects — [[Gloss Local]] (no-subscription local-first reading app: Ollama + SQLite + Drive backups, Mac hub + Windows/phone clients) and this very book-notes effort — currently pass Forte's test, but it's worth stress-testing them the way the chapter's diagnostic intends rather than assuming they'll stay that way. Gloss Local in particular has the exact shape Forte warns underlies Obstacle #1: it's genuinely composed of several sub-efforts (Ollama integration, SQLite schema, Drive backup wiring, Windows client, phone client) that could each be broken out the way "Hiring" was broken into five named hires. An open question worth flagging rather than deciding here: should Gloss Local's sub-components get their own tracked checklist inside the project folder (mirroring the "Hire for Engineering Manager position" style of decomposition), or is that over-engineering for a project with one active builder? The chapter's own answer leans toward "yes, decompose it" — but only once you notice the vague feeling of "there's a lot left to do" that this chapter identifies as the actual symptom.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] Re-run Forte's exact test on everything currently inside `01-Projects/`: does each item have a clear end date and a specific goal, or could you imagine it existing unchanged a year from now?
@@ -140,6 +158,12 @@ Both of your live Projects — [[Gloss Local]] (no-subscription local-first read
 - Is "Second Brain Build-Out" itself at risk of quietly becoming an Area (an ongoing "keep improving my notes" habit) rather than a Project that actually finishes? Worth revisiting once all 15 chapters + guides exist.
 - Do you want a numeric cap (Forte's community implies 5–12) on live items inside `01-Projects/`, or is a looser "does it still have a visible end date" check sufficient for a two-project vault?
 
+## Practice
+- Exercises: [[Chapter 2 - Exercises]] · Answers: [[Chapter 2 - Exercises - Answers]]
+- Quiz: [[Chapter 2 - Quiz]] · Answers: [[Chapter 2 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 2 - First-Principles Assignments]] · Answers: [[Chapter 2 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch2` — see [[The PARA Method - Flashcards]]
+
 ## Video
 No Tiago Forte video specifically about this chapter's "project list diagnostic" story was verified as existing — his general PARA talks cover the four-category framework broadly rather than this specific coaching anecdote, so no video link is included here to avoid forcing an imprecise match.
 
@@ -148,9 +172,6 @@ No Tiago Forte video specifically about this chapter's "project list diagnostic"
 - [The PARA Method: A Complete Guide (2026) — iwoszapar.com](https://www.iwoszapar.com/p/para-method)
 - [Those using Forte's PARA Method — what do you put in Areas in your Task Manager? — Mac Power Users Talk](https://talk.macpowerusers.com/t/those-using-fortes-para-method-what-do-you-put-in-areas-in-your-task-manager/32158)
 - [The PARA Method: A Universal System for Organizing Digital Information — Hacker News discussion](https://news.ycombinator.com/item?id=30916260)
-
-## Footnotes
-This chapter has no numbered endnotes in the extracted text — Chapter 2's raw extraction contains no trailing numbered `[li]` footnote items, unlike Chapters 3 and 4.
 
 ## Claude's pick — what I'd flag as most important
 1. **The biotech-director anecdote is the single most useful diagnostic tool in the whole book so far**: literally write down your project list and ask "does each item have a clear end date?" — if the answer is mostly no, you don't have a project list, you have an area list.
@@ -163,3 +184,7 @@ This chapter has no numbered endnotes in the extracted text — Chapter 2's raw 
 - MOC: [[The PARA Method - MOC]]
 - Cross-reference (same system, shorter treatment): [[Chapter 2 - PARA Folder System]] (*Obsidian Second Brain*)
 - Decision tree: [[Where Does This Go - Quick Reference]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]
+</content>

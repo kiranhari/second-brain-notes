@@ -9,9 +9,11 @@ This note reproduces the book's own running example. The book scales one system 
 
 You can reuse this set as a template for any later "design X" chapter in this book. Chapters on consistent hashing, key-value stores, and URL shorteners all assume this baseline architecture.
 
-Each stage adds exactly one capability to the stage before it. This follows the book's own progression, shown in its Figures 1-1 through 1-23.
+Each stage adds exactly one capability to the stage before it. This follows the book's own progression, shown in its Figures 1-1 through 1-23. Every stage below pairs the book's own original figure (extracted from the EPUB, stored in `Images/`) with a redrawn, editable Mermaid version of the same idea.
 
 ## Stage 1: single server
+
+![Figure 1-1, the book's own single-server diagram](Images/Ch1-Figure-1-1-Single-Server.jpeg)
 
 ```mermaid
 flowchart LR
@@ -22,6 +24,8 @@ Everything lives on one box. There is no failover. If this server goes down, the
 
 ## Stage 2: separate web and data tiers
 
+![Figure 1-3, the book's own web/data tier split](Images/Ch1-Figure-1-3-Web-Data-Tier-Split.jpeg)
+
 ```mermaid
 flowchart LR
     U[User] --> W[Web server]
@@ -31,6 +35,8 @@ flowchart LR
 Splitting web and data tiers lets each tier scale independently. At this point you must choose between a relational and a non-relational database. The chapter note has a decision table for this choice.
 
 ## Stage 3: load balancer and database replication
+
+![Figure 1-6, the book's own load balancer and replication diagram](Images/Ch1-Figure-1-6-Load-Balancer-Replication.jpeg)
 
 ```mermaid
 flowchart TD
@@ -47,6 +53,8 @@ The load balancer removes the single point of failure in the web tier. Master an
 
 ## Stage 4: cache and CDN
 
+![Figure 1-11, the book's own cache and CDN diagram](Images/Ch1-Figure-1-11-Cache-CDN.jpeg)
+
 ```mermaid
 flowchart TD
     U[User] --> CDN[CDN<br/>static JS/CSS/images]
@@ -61,6 +69,8 @@ flowchart TD
 The cache absorbs read load before it reaches the database. This is the read-through strategy. The CDN removes static assets from the web tier entirely. It serves each asset from the location nearest the user.
 
 ## Stage 5: stateless web tier
+
+![Figure 1-14, the book's own stateless, auto-scaled tier](Images/Ch1-Figure-1-14-Stateless-Web-Tier.jpeg)
 
 ```mermaid
 flowchart LR
@@ -85,6 +95,8 @@ Moving session state out of the web server into a shared store means any server 
 
 ## Stage 6: multi-data-center
 
+![Figure 1-15, the book's own multi-data-center diagram](Images/Ch1-Figure-1-15-Multi-Data-Center.jpeg)
+
 ```mermaid
 flowchart TD
     U1[US-East users] -->|geoDNS, x percent| DC1[Data center 1, US-East]
@@ -96,6 +108,8 @@ If DC2 fails, geoDNS routes all traffic to DC1. The hard part is not the routing
 
 ## Stage 7: message queue for decoupling
 
+![Figure 1-18, the book's own producer/consumer queue diagram](Images/Ch1-Figure-1-18-Message-Queue.jpeg)
+
 ```mermaid
 flowchart LR
     P[Producer<br/>web server] -->|publish job| Q[(Message queue)]
@@ -106,6 +120,8 @@ flowchart LR
 The producer and the consumer scale independently. They do not need to be online at the same time. Queue depth is the signal for adding or removing workers.
 
 ## Stage 8: sharded database
+
+![Figure 1-22, the book's own sharded database diagram](Images/Ch1-Figure-1-22-Sharded-Database.jpeg)
 
 ```mermaid
 flowchart TD

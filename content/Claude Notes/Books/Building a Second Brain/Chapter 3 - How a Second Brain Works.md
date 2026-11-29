@@ -89,6 +89,18 @@ Forte closes Part One by reassuring the reader that most of the underlying work 
 
 **Rebuilt in plain terms:** CODE is really a sequencing fix for a well-known cognitive tradeoff — you can't simultaneously consume information, judge its long-term importance, connect it to other ideas, and produce new work in the same moment without one of those tasks suffering. CODE's actual contribution is separating these into four distinct phases (capture now, cheaply; organize minimally, by project relevance; distill later, once you know what matters; express whenever you're ready), so none of them have to happen all at once under time pressure. Whether that's worth the overhead of maintaining four distinct habits — versus just doing a looser version of the same thing — is exactly the open empirical question the community critique below raises.
 
+## Explain it simply (the Feynman test)
+
+Imagine your brain is a tiny office with one desk and no filing cabinet. Every new idea that walks in has to either get used right away or get bumped out the door to make room for the next one — there's nowhere to put it down. A "Second Brain" is just a filing cabinet you bolt on next to that desk. Now ideas don't have to be used instantly or lost; they can sit in a drawer until you need them.
+
+The chapter says that filing cabinet does four jobs, and each one has an everyday version:
+- **Makes ideas concrete** — like finally writing down a tangled phone number instead of trying to hold it in your head; once it's on paper, you can look at it, cross things out, and rearrange it, which you can't do with a thought bouncing around inside you.
+- **Reveals new connections** — like spreading out puzzle pieces on a table instead of leaving them in the box. You can't see which two pieces fit together until they're both out where you can see them at once.
+- **Lets ideas sit and mature** — like a jar of pickles. You can't eat them the day you make them; they need weeks in the brine to become something good. A drawer of saved ideas lets a half-formed thought "pickle" for months until it's ready to use, instead of forcing you to use only whatever crossed your mind five minutes ago.
+- **Sharpens your own point of view** — having a drawer full of your own stories, quotes, and examples is like a lawyer walking into court with a folder of evidence, instead of just an opinion. The folder is what makes the argument persuasive, not raw talent.
+
+The four-letter method "CODE" is just the instructions printed on the filing cabinet: **C**apture (only put in what actually grabs you — don't shove in every piece of junk mail), **O**rganize (sort drawers by what you're currently working on, not by alphabet), **D**istill (staple a sticky note on top of each folder saying what's inside and why it mattered), **E**xpress (actually open the drawer and use what's in it to make something, instead of just admiring a tidy cabinet). None of this works, though, if you only ever fill the cabinet and never open the drawers again — a filing cabinet nobody opens is just a very organized trash can.
+
 ## Visual representation
 
 ```mermaid
@@ -122,6 +134,9 @@ The four superpowers map onto specific, checkable design goals for [[Project Ove
 
 The "CODE didn't work for me" and "r/PKMS graveyard" critiques are also directly relevant: because Gloss Local is local-first and single-user by design, it sidesteps some PARA/Organize complexity (no team folder taxonomy to maintain), but it doesn't automatically solve the Distill problem — an AI-generated cited answer is captured, but whether it's *distilled* (the "why did I save this" context) is a UX decision still open in the build.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] When something in Gloss Local or this vault feels directly useful immediately, notice whether it was captured because it genuinely "resonated" (Forte's Capture filter) or just because it was convenient to save — that distinction predicts whether you'll actually revisit it.
 - [ ] Apply the "ammunition, not writer's block" reframe literally next time a Gloss Local feature or this vault's structure feels stuck — ask whether the blocker is actually a lack of raw material/examples rather than a lack of ideas.
@@ -129,6 +144,12 @@ The "CODE didn't work for me" and "r/PKMS graveyard" critiques are also directly
 
 ## Questions / things to decide for your own vault
 - Does this vault (or Gloss Local) need an explicit "Organize for actionability" structure (PARA-style), or does the existing `00-Inbox` / `01-Projects` / etc. layout already satisfy that requirement? Worth revisiting once Chapter 5 covers PARA directly.
+
+## Practice
+- Exercises: [[Chapter 3 - Exercises]] · Answers: [[Chapter 3 - Exercises - Answers]]
+- Quiz: [[Chapter 3 - Quiz]] · Answers: [[Chapter 3 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 3 - First-Principles Assignments]] · Answers: [[Chapter 3 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch3` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Apply the CODE method to go from basic notes to a Powerful Second Brain (YouTube)](https://www.youtube.com/watch?v=WZ6xNeT5zmQ) — a direct walkthrough of the four CODE steps this chapter previews, useful as a visual companion to "The chapter in full" above.

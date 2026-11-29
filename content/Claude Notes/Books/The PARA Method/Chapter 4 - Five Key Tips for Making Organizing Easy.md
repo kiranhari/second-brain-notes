@@ -30,7 +30,7 @@ Chapter 3 gave you the bare three-step skeleton (archive, Projects folder, folde
 > [!quote] On permission to deviate
 > "It doesn't matter that you have exactly four PARA categories... The important principle is to separate out whatever is most actionable and timely and give it the majority of your attention, and there are countless ways to do so. Don't feel the need to follow my prescriptions exactly—I give you permission to customize."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 Forte frames this chapter as a set of simple tips refined over years of real use, each requiring "only a onetime setup and a minute or two to implement."
 
@@ -79,6 +79,15 @@ This closing section is explicitly reassurance-oriented: PARA is designed to "fa
 | Fail gracefully #1 | Exact filing doesn't matter much | Search retrieval + Chapter 9's "flow between categories" makes placement forgiving |
 | Fail gracefully #2 | Four categories are optional | Core principle = separate most-actionable from everything else, however you implement it |
 
+## Explain it simply (the Feynman test)
+Imagine your room has five baskets: one for stuff you just dumped and haven't sorted yet, one for the toys you're playing with right now, one for hobbies you care about but aren't using today, one for things you might need someday, and one for old stuff you're basically done with. Forte's five tips are just "basket hacks" that make this work without thinking hard:
+- **The Inbox** is a doormat basket — you drop things there the second you walk in, instead of forcing yourself to decide where they go while you're still carrying your coat.
+- **Numbering (0–4)** is like putting the baskets in order from "look at me first" to "ignore me" — so your eyes and hands always go to the right one without you having to remember which is which.
+- **The naming convention** is like putting a different-shaped sticker on each basket — a star for toys-in-progress, capital letters for hobby boxes, lowercase for reference stuff — so you know what's in it from across the room.
+- **Offline mode** is like packing only the one small backpack you actually need for a trip, instead of dragging your whole room with you.
+- **Backups** are like taking a photo of your room before a toddler sibling could wreck it — cheap insurance for something you spent real time building.
+And the "fail gracefully" idea is simply: nobody's baskets are perfect, and that's fine — as long as you can still find your favorite toy when you want it, the system worked.
+
 ## First-principles breakdown
 The chapter's implicit central claim is: **small, one-time environmental/structural tweaks reduce the ongoing cognitive cost of maintaining an organizational system far more than willpower or discipline would.** Decomposing this:
 
@@ -123,6 +132,21 @@ Checking your real `SecondBrain/` vault structure against all five tips concrete
 - **Tip #4 (Offline mode)**: Since this is a local markdown vault (not a cloud app with a toggle), this tip translates most directly into Obsidian Sync/iCloud/Drive sync settings, or simply ensuring `01-Projects/` is always present in local storage on whichever device needs it — worth checking explicitly on the Windows/phone clients once [[Gloss Local]] is further along, since that project is explicitly meant to run across those same devices.
 - **Tip #5 (Backups)**: This lines up directly with the existing [[Gloss Local]] project design — it already uses Drive backups as part of its own architecture (per the user's memory file: "Ollama + SQLite + Drive backups"). Worth explicitly confirming the *vault itself* (not just Gloss Local's app data) has an equivalent backup plan — e.g., is `SecondBrain/` itself under Obsidian Sync, iCloud, or a separate backup routine? This chapter's Tip #5 applies to the vault as much as to Gloss Local's internal data.
 
+## Real-world implementation guide
+This chapter is mostly "do this," so here's a concrete sequence for your vault this week:
+1. Open `01-Projects/` and add a single leading emoji to each of the two current project folders — `📦 Gloss Local` and `🧠 Second Brain Build-Out` (or whichever emoji feels natural per project) to close the Tip #3 gap identified in the Worked Example.
+2. Check whether `02-Areas/` subfolders (e.g., `Knowledge Management`) are already Capitalized — they likely are by default Obsidian convention, so this tip may already be satisfied there; confirm rather than assume.
+3. Check `03-Resources/` subfolders (e.g., `Obsidian and PKM`) and decide whether to lowercase them to match Tip #3, or explicitly decide frontmatter already covers this signal for agent purposes and skip it for resources specifically (see Deeper Commentary below).
+4. Confirm your sync setup: open whatever syncs `SecondBrain/` (iCloud, Obsidian Sync, Git, Drive) and verify `01-Projects/` specifically would survive a lost/offline device — this is the practical analogue of Tip #4 for a markdown vault.
+5. Write down, in one line in your vault's own meta-notes, what backs up `SecondBrain/` itself (separate from Gloss Local's internal Drive backups) — even if the answer is "nothing yet, needs doing."
+6. Re-skim the "Customizing Your PARA System" section above once you're done, and consciously decide whether the vault needs a 6th top-level category — don't add one by default just because the book mentions others do.
+
+This week's checklist:
+- [ ] Add a leading emoji to `Gloss Local` and `Second Brain Build-Out` project folders
+- [ ] Decide Resources-folder lowercase convention: adopt, or explicitly skip in favor of frontmatter
+- [ ] Verify sync/offline coverage for `01-Projects/`
+- [ ] Write one line documenting (or scheduling) a backup plan for the vault itself
+
 ## What the book doesn't tell you — community perspective
 - **The emoji/capitalization naming convention draws mixed reactions.** At least one Goodreads reviewer pushed back that having to remember three different naming rules (emoji vs. Capitalized vs. lowercase) is itself "time consuming" to maintain consistently — a fair critique of a tip billed as effortless ([Thomas Frank's book notes](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-para-method-by-tiago-forte/)).
 - **Community guides widely echo the "it doesn't matter where you file it" safety net** as one of PARA's most-cited, most-reassuring claims, specifically because it lowers the stakes of getting Tips #1–#3 wrong — several independent summaries single this reassurance out as the thing that actually got people to start, more than any specific folder-naming mechanic ([8 Beautifully Distilled Learnings From Tiago Forte's "The PARA Method" — Medium](https://medium.com/@sterlinglong/8-beautifully-distilled-learnings-from-tiago-fortes-the-para-method-6d2ac635dfd2)).
@@ -134,6 +158,9 @@ The naming-convention gap identified above (Tip #3) is the most concretely actio
 
 Separately, Tip #5 (backups) deserves a direct cross-check against [[Gloss Local]]'s existing architecture: that project already treats Drive backups as core infrastructure for its *own* data (chat history, SQLite db), but this chapter's advice is really about backing up your organizational *system itself* — i.e., does the vault (`SecondBrain/`) have the same backup discipline as the app being built inside one of its project folders? Worth confirming explicitly rather than assuming the app's backup strategy covers the vault that documents it.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
+
 ## Practical / actionable takeaways
 - [ ] Decide on and apply a lightweight naming convention for `01-Projects/` subfolders (e.g., a leading emoji per project) to match Tip #3, since this is the one tip not yet implemented
 - [ ] Confirm `SecondBrain/` itself (the vault, not just Gloss Local's app data) has a real backup plan — sync service, periodic export, or external drive — independent of Gloss Local's own Drive-backup design
@@ -144,6 +171,12 @@ Separately, Tip #5 (backups) deserves a direct cross-check against [[Gloss Local
 - Is a per-project emoji (Tip #3) worth adding now, while you only have two Projects, or does it only start paying off once there are more folders to visually distinguish at a glance?
 - Should the vault formally adopt a "Hot/Cold" simplification anywhere internally (e.g., collapsing Resources/Archive distinctions for a specific sub-area), or does the full four/five-folder scheme already work fine at this vault's current size?
 
+## Practice
+- Exercises: [[Chapter 4 - Exercises]] · Answers: [[Chapter 4 - Exercises - Answers]]
+- Quiz: [[Chapter 4 - Quiz]] · Answers: [[Chapter 4 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 4 - First-Principles Assignments]] · Answers: [[Chapter 4 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch4` — see [[The PARA Method - Flashcards]]
+
 ## Video
 - [How to Implement PARA in Your Favorite Notetaking App — Forte Labs](https://fortelabs.com/blog/how-to-implement-para-in-your-favorite-notetaking-app/) (blog post curating multiple real walkthrough videos of Inbox/numbering/naming applied across Evernote, Apple Notes, Notion, Obsidian, OneNote, WorkFlowy, and Anytype — most directly relevant to this chapter's specific tips of any source found)
 
@@ -151,10 +184,6 @@ Separately, Tip #5 (backups) deserves a direct cross-check against [[Gloss Local
 - [How to Implement PARA in Your Favorite Notetaking App — Forte Labs](https://fortelabs.com/blog/how-to-implement-para-in-your-favorite-notetaking-app/)
 - [8 Beautifully Distilled Learnings From Tiago Forte's "The PARA Method" — Sterling Long, Medium](https://medium.com/@sterlinglong/8-beautifully-distilled-learnings-from-tiago-fortes-the-para-method-6d2ac635dfd2)
 - [The PARA Method by Tiago Forte – Summary and Book Notes — Thomas Frank](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-book-notes/)
-
-## Footnotes
-[^8]: "In many digital notetaking apps, an inbox (sometimes called a 'daily notes' page) comes as a built-in feature. In others, you'll need to create it yourself." — referenced after "...new items accumulate until you have time to put them in their proper place" in Tip #1.
-[^9]: "Depending on which software you're using and your available disk space, this might include turning on a setting called 'Available offline' for the folders you want to download, turning on 'Local sync' for all your files, or another feature." — referenced after "...when you just want to shut off the Wi-Fi and focus" in Tip #4.
 
 ## Claude's pick — what I'd flag as most important
 1. **The numbering tip (0–4) is the single highest-leverage, lowest-effort idea in the chapter** — it's a one-time action that permanently encodes "where should my attention go" into the file system's own alphabetical sort, and your vault already has it.
@@ -167,3 +196,6 @@ Separately, Tip #5 (backups) deserves a direct cross-check against [[Gloss Local
 - MOC: [[The PARA Method - MOC]]
 - Cross-reference (same system, shorter treatment): [[Chapter 2 - PARA Folder System]] (*Obsidian Second Brain*)
 - Decision tree: [[Where Does This Go - Quick Reference]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

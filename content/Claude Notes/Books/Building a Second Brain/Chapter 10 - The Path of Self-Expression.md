@@ -91,6 +91,9 @@ Forte argues most people chronically undervalue their own stories and insights, 
 
 **Rebuilt in plain terms:** this chapter's real, defensible claim is narrower than its self-help framing suggests: *reliably offloading memory and processing to an external system reduces the anxiety-driven incentive to hoard information, which makes it easier to notice and act on ideas worth sharing.* That's a believable psychological mechanism. The larger claims around it (abundance as a near-magical mindset shift, tacit knowledge surfacing as a predictable system output) are better read as motivating narrative dressing than as established facts the system guarantees — worth enjoying as inspiration for finishing the book, while keeping the more grounded, mechanism-level claim as the one actually worth building your own expectations around.
 
+## Explain it simply (the Feynman test)
+Imagine you've spent your whole life hoarding snacks because you grew up scared of running out of food. Once you have a fridge that's always stocked (that's the Second Brain), you can finally relax about food and start cooking interesting meals instead of just stockpiling. That's the core move in this chapter: once your notes app reliably remembers things for you, you stop anxiously grabbing every idea you see ("scarcity" — fear there won't be enough) and start trusting that the good ideas will come back around when you need them ("abundance" — calm confidence there's plenty). A second idea here: Polanyi's Paradox, which just means "you know more than you can explain" — think of riding a bike: you can do it, but you can't write down the exact instructions for staying balanced. Forte's claim is that a lot of your best insights are like that: stuck in your head, hard to put into words, until something (a question, a half-written note, a conversation) drags them out into the open. And the last piece: he says your brain's job should shift from "warehouse that stores everything" to "CEO who decides what to do with it" — like a manager who doesn't personally file every piece of paper anymore, but instead looks at the big picture and makes calls.
+
 ## Visual representation
 
 ```mermaid
@@ -115,6 +118,9 @@ This is a mindset/closing chapter, not a structural one — no new vault artifac
 ## Deeper commentary — how this applies to your setup specifically
 The "CEO, not staff" reframe is worth applying directly to how you think about [[Project Overview|Gloss Local]]'s actual purpose: the project isn't just a note-storage tool, its deeper value (per this chapter's framing) would be freeing up mental space to actually engage with what you're reading, rather than worrying about losing track of it — worth keeping as the measure of success, separate from any specific feature list. The "obligation → service" shift is also worth noting given the project's own origin (built explicitly to avoid subscription costs, for personal and shared household use) — there may be a natural, later opportunity to share the approach (a write-up, an open-source release) once the system is stable, following exactly the pattern Forte describes of accumulated capability surfacing a dormant desire to share.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] Use the book's 12-step quickstart list as a final checklist once this whole book-notes project and MOC are complete, to confirm every practical piece (notes app, PARA, Favorite Problems, Progressive Summarization, one IP, a Weekly Review habit) has actually been tried, not just read about.
 - [ ] Treat the "scarcity vs. abundance" framing as useful motivational language, not a verified psychological mechanism — don't let it substitute for addressing concrete constraints (time, resourcing) directly when they're the real blocker.
@@ -122,6 +128,12 @@ The "CEO, not staff" reframe is worth applying directly to how you think about [
 
 ## Questions / things to decide for your own vault
 - None new — this chapter is reflective/closing rather than structural.
+
+## Practice
+- Exercises: [[Chapter 10 - Exercises]] · Answers: [[Chapter 10 - Exercises - Answers]]
+- Quiz: [[Chapter 10 - Quiz]] · Answers: [[Chapter 10 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 10 - First-Principles Assignments]] · Answers: [[Chapter 10 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch10` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 No credible, directly relevant video found specifically covering this chapter's content (the scarcity/abundance mindset shift or Polanyi's Paradox as applied here) distinct from the general book-summary videos already linked in earlier chapter notes. Omitting this section rather than including a loosely-related link.

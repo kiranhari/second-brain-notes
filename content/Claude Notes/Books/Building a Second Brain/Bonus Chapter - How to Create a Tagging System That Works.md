@@ -9,14 +9,17 @@ status: done
 # Bonus Chapter — How to Create a Tagging System That Works
 
 > [!cite] Book reference
-> *Building a Second Brain* — Tiago Forte. "Bonus Chapter: How to Create a Tagging System That Works." Source: user's uploaded PDF.
+> *Building a Second Brain* — Tiago Forte. "Bonus Chapter: How to Create a Tagging System That Works." Source: user's own extracted PDF pages (physical page 211, immediately after Chapter 10 ends). Verified directly against the user's PDF: the physical book contains only a one-page teaser for this chapter, quoted in full below, pointing readers to an external download at `buildingasecondbrain.com/bonuschapter`. The book itself does NOT contain the actual tagging-system content. Everything below under "What the actual bonus chapter reportedly covers" is therefore reconstructed from secondhand, third-party summaries and community write-ups of that externally-downloaded chapter — not primary-source text from the book. Only the teaser quote itself (and this note's own commentary) is primary-source.
 
 > [!important] What's actually in the book vs. what isn't
-> The book itself contains only a short, one-paragraph pointer to this chapter (reproduced in full below) — the real content isn't printed in the book; it's distributed separately as a free download gated behind an email signup at `buildingasecondbrain.com/bonuschapter`. I did not complete that signup on your behalf (entering an email into a third-party mailing list is the kind of thing you should do yourself, not something I should do automatically). What follows below is therefore split clearly into (a) the book's own text, verbatim, and (b) what the actual bonus chapter reportedly covers, according to third-party summaries that have read it — flagged explicitly as secondhand, not independently verified against Forte's original text.
+> The book itself contains only a short, one-paragraph pointer to this chapter (reproduced in full below) — the real content isn't printed in the book; it's distributed separately as a free download at `buildingasecondbrain.com/bonuschapter`. I did not complete that download on your behalf. What follows below is therefore split clearly into (a) the book's own text, verbatim, and (b) what the actual bonus chapter reportedly covers, according to third-party summaries that have read it — flagged explicitly as secondhand, not independently verified against Forte's original text.
 
 ## Direct quotes from the book (the entire printed content of this "chapter")
-> [!quote] The book's complete text for this chapter
-> "I wrote this book to give you a new way to think about the knowledge that matters to you. It's designed to give anyone a path to create—and benefit from—a Second Brain and provides an introduction to the fascinating world of personal knowledge management. The practice begins and ends with notetaking—including capturing, organizing, distilling, and expressing information, ideas, and packets of work. The specific techniques in the CODE chapters are the best place to get started. However, one of the most common questions I receive is about the advanced skill of tagging. I've compiled a bonus chapter on how to create a tagging system for your Second Brain following the principle of actionability. Although not essential for getting started, tags do provide an extra layer of organization that can be useful as your knowledge collection grows. You can download this chapter at Buildingasecondbrain.com/resources."
+> [!quote] The book's complete text for this chapter (physical page 211, verbatim from the user's own PDF)
+> "I wrote this book to give you a new way to think about the knowledge that matters to you. It's designed to give anyone a path to create—and benefit from—a Second Brain and provides an introduction to the fascinating world of personal knowledge management. The practice begins and ends with notetaking—including capturing, organizing, distilling, and expressing information, ideas, and packets of work. The specific techniques in the CODE chapters are the best place to get started. However, one of the most common questions I receive is about the advanced skill of tagging. I've compiled a bonus chapter on how to create a tagging system for your Second Brain following the principle of actionability. Although not essential for getting started, tags do provide an extra layer of organization that can be useful as your knowledge collection grows. You can download this chapter at Buildingasecondbrain.com/bonuschapter."
+
+> [!quote] The teaser's key line (the only sentence that actually matters for sourcing purposes)
+> "I've compiled a bonus chapter on how to create a tagging system for your Second Brain following the principle of actionability... You can download this chapter at Buildingasecondbrain.com/bonuschapter."
 
 ## What the actual bonus chapter reportedly covers (secondhand — not independently verified)
 Per third-party summaries that have read the downloaded chapter[^1], it reportedly covers:
@@ -29,10 +32,18 @@ Per third-party summaries that have read the downloaded chapter[^1], it reported
 ## Why this (lack of a) chapter is still worth a note
 Even without the full content, there's a genuinely interesting, honest observation here: the book's main text treats tagging as optional enough that it doesn't even include the material directly — it's gated behind a separate opt-in. That's consistent with (and arguably stronger evidence for) the caution already flagged in earlier chapters: Forte considers tagging advanced enough, and risky enough to over-adopt prematurely, that he keeps it structurally separate from the core CODE/PARA system a reader encounters by default.
 
+**Sourcing note, stated plainly:** the user's own extracted PDF pages confirm the physical book contains only the one-page teaser quoted above — not the tagging-system content itself. Everything in "What the actual bonus chapter reportedly covers" below is therefore a good-faith secondhand reconstruction from community write-ups of the externally-downloaded chapter, not literal quotes from Forte's book. This isn't a gap to apologize for — it's simply the correct, final state of this note unless the user separately downloads the actual bonus chapter file themselves.
+
 ## First-principles breakdown
 **The claim, stripped of branding:** cross-cutting situational tags (by output format, content type, project role, or workflow stage) solve a specific retrieval problem that folders can't — finding "everything currently waiting for my manager's approval" or "every unused statistic I've saved" cuts across PARA's project/area/resource boundaries entirely, which is exactly the gap Chapter 7 already identified tags as filling.
 
 **What has to be true for that to hold:** this only pays off if the cross-cutting need is real and recurring (not a one-off), since tagging consistently enough to make it searchable has a real, ongoing cost — which is precisely why Forte's own advice (per the secondhand summaries) is to delay tagging until you have enough volume and project history to know which cross-cutting categories you'll actually reuse, rather than guessing upfront. This is consistent with — not a new idea beyond — the general principle running through this whole book: add structure only once a real, observed need justifies its ongoing maintenance cost (the same logic behind "don't build Areas/Resources folders before you need them" in Chapter 5, and "distill only with a purpose in mind" in Chapter 6).
+
+## Explain it simply (the Feynman test)
+Picture your notes app as a closet. Folders (PARA) are the shelves — shirts on one shelf, pants on another — a fixed physical place for everything. Tags are more like sticky notes you attach to items that cut *across* shelves: a "pack for the trip" sticky note might land on one shirt, one pair of pants, and a pair of shoes, even though those live on three different shelves. That's what this bonus chapter (per the secondhand summaries) is actually about: tags should answer "what will I use this for" (a situational sticky note), not "what is this" (that's already the shelf/folder's job). And the chapter's other big piece of advice is timing: don't put sticky notes on everything on day one — wait until your closet is genuinely full and you've actually lived with it a while, so you know which cross-shelf groupings you really need, instead of guessing and making a mess of stickies you never use again.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
 
 ## What the book doesn't tell you — community perspective (2024–2026)
 - **The bonus chapter's gating itself has become a minor point of community interest** — at least two independent write-ups exist specifically explaining how to apply Forte's tagging framework inside Obsidian, suggesting real demand for this content beyond what the main book provides ([parazettel.com](https://parazettel.com/articles/obsidian-tagging-basb/); [Medium — Obsidian Observer](https://medium.com/obsidian-observer/supercharge-your-tagging-in-obsidian-with-the-secret-basb-bonus-chapter-ab68a92d2666)).
@@ -46,7 +57,13 @@ This vault doesn't need a tagging layer yet, per this chapter's own explicit adv
 - [ ] If you do want the actual bonus chapter's full original text, you (not I) would need to sign up at `buildingasecondbrain.com/resources` with your own email — happy to help you review or apply it once you have it.
 
 ## Questions / things to decide for your own vault
-- If you'd like, I can revisit this note once you've obtained the actual bonus chapter PDF yourself, to replace the secondhand summary above with direct quotes and full coverage, consistent with every other chapter note in this project.
+- Resolved: the user's own uploaded PDF was checked directly and confirmed to contain only the one-page teaser (physical page 211), not the actual bonus-chapter content. The secondhand reconstruction in this note is therefore the correct final state — no further PDF-checking action is needed. If the user wants true primary-source coverage of this chapter, that would require downloading the separate bonus file themselves at `buildingasecondbrain.com/bonuschapter`, which remains their own action to take, not something to revisit automatically.
+
+## Practice
+- Exercises: [[Bonus Chapter - Exercises]] · Answers: [[Bonus Chapter - Exercises - Answers]]
+- Quiz: [[Bonus Chapter - Quiz]] · Answers: [[Bonus Chapter - Quiz - Answers]]
+- First-principles assignments: [[Bonus Chapter - First-Principles Assignments]] · Answers: [[Bonus Chapter - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/bonus` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 Not applicable — no video content exists for a chapter whose own primary text is an email-gated PDF.

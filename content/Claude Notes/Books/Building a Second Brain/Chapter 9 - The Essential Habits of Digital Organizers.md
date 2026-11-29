@@ -99,6 +99,9 @@ Forte closes by reiterating forgiveness as a design principle: nothing breaks if
 
 **Rebuilt in plain terms:** this chapter's real contribution is applying one consistent principle (amortize cost in small increments, don't batch it) to three different timescales — per-project (checklists), per-week/month (reviews), and continuous (noticing) — the same underlying idea as mise en place, mise en place being itself just this principle applied to a kitchen. The weakest link, explicitly acknowledged by the chapter's own "forgiving system" framing, is that none of these habits are strictly necessary — they're all recoverable if skipped, which is a feature (low stakes) but also means none of them have strong enforcement, which is exactly why "not maintaining the system" is such a commonly cited practical failure mode for this whole book.
 
+## Explain it simply (the Feynman test)
+Think of your digital notes like a kitchen. A chef doesn't do one giant terrifying deep-clean once a year — they wipe the knife the second they're done with it, and put the spoon back in the same drawer every time, *while they're cooking*. That's "mise en place" (French for "everything in its place"): tiny, constant tidy-ups baked into the work itself, not a separate chore. This chapter says your notes app should work the same way. Don't wait for a mythical free Saturday to "finally organize everything" — that Saturday never comes, and even when it does, people get lost in the weeds and feel like they accomplished nothing. Instead, build small habits at three different zoom levels: when you start a project, do a 20-minute "what do I already have?" check (like a pilot's pre-flight checklist — a fixed list you run through so you don't forget something important under pressure); when you finish a project, spend 10 minutes saving the reusable bits before you file it away (like cleaning your plate before putting it in the cupboard, so it's ready next time); once a week, spend a few minutes dumping your inboxes into folders without stopping to really read anything (like putting away groceries — you're not cooking yet, just making sure nothing rots on the counter); and the rest of the time, just nudge things slightly better whenever you happen to notice something (renaming a note, merging two that say the same thing) — no appointment needed, just a reflex. The payoff of all this small stuff: a system that bends instead of breaking. If you skip a week, nothing explodes — it's forgiving, because none of these habits are high-stakes emergencies, they're just oil changes for a car you plan to keep driving for years.
+
 ## Visual representation
 
 ```mermaid
@@ -130,6 +133,9 @@ The Project Kickoff/Completion Checklist pair is directly adoptable for [[Projec
 
 The tool-dependency critique is worth taking seriously for Gloss Local specifically, given it's explicitly local-first and not built on an existing PKM platform — any "review habit" built around Gloss Local's own data (annotations, reading history) would need its own lightweight review mechanism designed in from the start, rather than assuming an external notes app's weekly-review conventions transfer automatically.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [x] Confirmed Weekly/Monthly Review templates already exist in this vault; no duplicate built.
 - [ ] Consider whether to add Forte's specific 5-step inbox-clearing mechanics to the existing Weekly Review template, or keep the current reflection-focused version — a deliberate choice, not a gap to silently fix.
@@ -138,6 +144,12 @@ The tool-dependency critique is worth taking seriously for Gloss Local specifica
 
 ## Questions / things to decide for your own vault
 - Should this vault's existing Weekly Review template be left as-is (reflection-focused) or extended with Forte's inbox-clearing steps? Worth deciding deliberately rather than defaulting either way.
+
+## Practice
+- Exercises: [[Chapter 9 - Exercises]] · Answers: [[Chapter 9 - Exercises - Answers]]
+- Quiz: [[Chapter 9 - Quiz]] · Answers: [[Chapter 9 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 9 - First-Principles Assignments]] · Answers: [[Chapter 9 - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch9` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 No credible, directly relevant video found for this chapter's specific content (mise en place applied to knowledge work, or Forte's own checklists) beyond generic weekly-review explainer content already covered by text sources above. Omitting this section rather than including a loosely-related link.

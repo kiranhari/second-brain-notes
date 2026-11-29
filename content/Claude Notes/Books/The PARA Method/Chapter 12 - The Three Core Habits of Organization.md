@@ -77,6 +77,13 @@ He closes with the chapter's defining image: think of PARA's folders as "a serie
 
 **What Forte explicitly rejects (listed directly in the text):** internal folder structure, standardized note/document templates, deep subfolder hierarchies, and databases/formal systems for personal information.
 
+## Explain it simply (the Feynman test)
+Imagine your bedroom. You could spend all Saturday labeling every drawer, color-coding your socks, and building a special shelf for each toy — or you could just make three simple rules: (1) only keep out the toys you're actually playing with this week, (2) don't tidy a toy away until you're done with it, and (3) it's okay if the toy box is a little messy inside, because that's how you sometimes find two toys that go together in a fun new way you didn't expect.
+
+That's the whole chapter. **Habit #1 (organize by outcomes)** is like only unpacking the backpack you need for today's trip, not every bag you own "just in case." **Habit #2 (just in time)** is like not making your bed until you're actually about to sleep in a different way — you wait until you really need the change before you do the work. **Habit #3 (keep it informal)** is like a junk drawer: it looks messy, but that's exactly why you sometimes find a rubber band next to a battery and realize you can fix something with both at once — if everything were in its own perfectly labeled box, you'd never make that connection.
+
+The grown-up idea underneath all three: tidying isn't the goal. Getting to play (or work, or create) is the goal, and tidying should cost as little time and energy as possible so you have more left over for the actual playing.
+
 ## First-principles breakdown
 The chapter's central claim, stripped of branding: **a durable organizing system is one whose rules are cheap enough to follow automatically, under time pressure, without conscious willpower** — and the three habits are each, in different ways, a tax cut on the cost of staying organized.
 
@@ -119,6 +126,21 @@ This chapter is a strong fit for a sanity check against your existing `01-Projec
 - **Habit #2 check:** the new `01-Projects/Project List.md` built for Chapter 11 was created only once the book's exercise made the need concrete (a place to track goals/deadlines across projects) — not built speculatively in advance. That's the "just in time" pattern working as intended, in real time, while writing these notes.
 - **Habit #3 check:** this is the one worth sitting with honestly. These book-notes files themselves use a fairly rigid template (frontmatter, fixed section headers, consistent structure across every chapter note) — which is precisely the kind of "standardized template for the contents of notes" this chapter says Forte does *not* recommend. That's not a contradiction to panic over: Forte's advice here is about personal, ad hoc information, not a deliberate documentation/reference project like a book-notes series, where consistency has its own value (making notes scannable and comparable). But it's worth noting explicitly, since this chapter is the most direct place in the whole book where its advice and this project's own format are in tension.
 
+## Real-world implementation guide
+This chapter is more "understand this, then apply it lightly" than a step-by-step build — the three habits are filters to run future decisions through, not a one-time setup task. Still, here is a concrete sequence for putting them into practice this week:
+
+1. **Pick one live project** — Gloss Local or Second Brain Build-Out — and write, at the top of its project note, the one-sentence outcome test from Habit #1: "This project is done when ___." Use that sentence as the filter for every file you add to that project's folder going forward.
+2. **Do a five-minute scan of `00-Inbox/`.** For each item, ask Habit #2's question: is there a project that needs this *right now*? If not, leave it in the Inbox or move it to `03-Resources/` without further sorting — do not build new subfolders for it "just in case."
+3. **Check `01-Projects/Gloss Local/` and `01-Projects/Second Brain Build-Out/` for any subfolder structure, templates, or tagging scheme that has crept in since Chapter 11.** Per Habit #3, anything more elaborate than a flat folder of files is worth questioning — remove structure that isn't earning its keep.
+4. **Leave `02-Areas/` and `03-Resources/` exactly as loose as they currently are.** Resist the urge to "clean them up" as part of this exercise — that urge is precisely what Habit #3 argues against.
+5. **Revisit the book-notes template tension named in the Worked Example above.** Decide, explicitly and in writing (even just a one-line note in this file's Questions section), whether this project's template is still earning its keep — and leave that decision visible so it can be revisited later rather than silently assumed.
+
+Checklist for this week:
+- [ ] Write a one-sentence outcome test for one live project
+- [ ] Do the five-minute Inbox scan using the "right now?" filter
+- [ ] Audit Gloss Local and Second Brain Build-Out folders for any premature structure
+- [ ] Explicitly decide (and note) whether the book-notes template still earns its keep
+
 ## What the book doesn't tell you — community perspective
 - **PARA's "informal by default" approach is explicitly rejected by Zettelkasten-style practitioners**, who argue atomic, deliberately-linked notes benefit from *more* structure and intentional connection-making, not less — a Zettelkasten forum thread discussing Forte's ideas specifically frames PARA as well-suited to files and project assets, but structurally mismatched to a permanent, cross-linked knowledge base, where tags and backlinks (not folder placement) are what does the real work ([Zettelkasten Forum — "An Introduction of Tiago Forte, His Ideas, and Some Comments on Their Relations to Zettelkasten"](https://forum.zettelkasten.de/discussion/72/an-introduction-of-tiago-forte-his-ideas-and-some-comments-on-their-relations-to-zettelkasten)). This is the same critique already logged in the Chapter 1 note of this book and in *Obsidian Second Brain*'s Chapter 2 notes — it converges again here specifically on the "keep it informal" habit.
 - **The "organize just in time" principle is explicitly described, in outside commentary on the book, as borrowing a lean/engineering idea** — avoid investing in structure before you actually know the requirements — summarized directly in a chapter-by-chapter outside summary of this book ([Thomas Frank — "The PARA Method by Tiago Forte: Summary and Book Notes"](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-book-notes/)). That source frames just-in-time organizing as conditional on decent search, not a given — worth remembering since the principle quietly depends on your notetaking app's search actually being good.
@@ -128,6 +150,9 @@ This chapter is a strong fit for a sanity check against your existing `01-Projec
 The tension flagged above — this very book-notes project using a consistent template, which Habit #3 explicitly argues against — is worth sitting with rather than resolving hastily. The chapter's own logic actually supports the distinction: Habit #3 is about *personal* information you're filing for your own future retrieval, where rigid structure adds overhead without adding value. A deliberately-built reference resource (these chapter notes, meant to "replace re-reading the book") is a different kind of artifact — closer to a small publishing project than ad hoc personal filing — so a template genuinely earns its keep here in a way it might not for, say, how you jot down a stray thought in `00-Inbox/`.
 
 For [[Gloss Local]] specifically, Habit #2 ("organize just in time") maps closely onto how software projects are actually built: you don't design a folder structure for features you haven't built yet, you organize the codebase as needs become concrete — which is presumably already how the Mac-hub/Windows-client/phone-client build is structured, rather than a speculative structure designed up front for devices or features not yet working.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] Audit `00-Inbox/` next time it's non-empty: is anything being pre-sorted "just in case" rather than left until a real need appears (Habit #2)?
@@ -139,13 +164,19 @@ For [[Gloss Local]] specifically, Habit #2 ("organize just in time") maps closel
 - Is there a point at which a "reference resource" project (like this book-notes series) *should* loosen its template, per Habit #3's logic — or is the tension simply a difference in purpose between personal filing and a built resource, as reasoned above?
 - Does Gloss Local currently have any "just in case" structure (folders, categories, config scaffolding) built before it was actually needed, worth revisiting under Habit #2?
 
+## Practice
+- Exercises: [[Chapter 12 - Exercises]] · Answers: [[Chapter 12 - Exercises - Answers]]
+- Quiz: [[Chapter 12 - Quiz]] · Answers: [[Chapter 12 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 12 - First-Principles Assignments]] · Answers: [[Chapter 12 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch12` — see [[The PARA Method - Flashcards]]
+
+## Video
+- [How We Can Organize Our Life Using The PARA Method — Tiago Forte (YouTube)](https://www.youtube.com/watch?v=XYk7PLw_ahw) — Forte's own walkthrough of the PARA system and the organizing philosophy behind it, directly relevant to this chapter's three habits.
+
 ## Sources (external, beyond the book)
 - [An Introduction of Tiago Forte, His Ideas, and Some Comments on Their Relations to Zettelkasten — Zettelkasten Forum](https://forum.zettelkasten.de/discussion/72/an-introduction-of-tiago-forte-his-ideas-and-some-comments-on-their-relations-to-zettelkasten)
 - [The PARA Method by Tiago Forte — Summary and Book Notes — Thomas Frank](https://thomasjfrank.com/productivity/books/the-para-method-by-tiago-forte-summary-and-book-notes/)
 - [Book Summary: The PARA Method by Tiago Forte — Eric Sandroni](https://ericsandroni.com/book-summary-the-para-method-by-tiago-forte/)
-
-## Footnotes
-No numbered endnotes appear in the extracted text for this chapter — unlike Chapter 11 (which had endnote 13), Chapter 12 has no footnote markers or endnote list in the source extraction.
 
 ## Claude's pick — what I'd flag as most important
 1. The three habits are genuinely the best compression of the entire book — if you remember nothing else from *The PARA Method*, "outcomes, just-in-time, informal" is a complete, portable summary of the system's philosophy.
@@ -156,3 +187,6 @@ No numbered endnotes appear in the extracted text for this chapter — unlike Ch
 - Previous: [[Chapter 11 - Creating a Project List]]
 - Next: [[Chapter 13 - Using PARA to Enhance Focus, Creativity, and Perspective]]
 - MOC: [[The PARA Method - MOC]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

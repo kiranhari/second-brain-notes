@@ -67,6 +67,15 @@ He frames PKM as one of the most fundamental challenges and opportunities of the
 
 **Rebuilt in plain terms:** a Second Brain's actual job is less "store everything" and more "make the right fragment findable at the moment it becomes relevant." That reframes what to watch for later in the book: any technique that makes capturing information easier, without also making *future, situational retrieval* easier, hasn't addressed the problem this Introduction actually diagnoses.
 
+## Explain it simply (the Feynman test)
+Imagine you read a really good tip in a magazine on Monday — something like "always check the spare tire before a road trip." It's genuinely useful advice. But you don't have a road trip on Monday. By the time you actually need it, three months later, you've forgotten you ever read it. That's the whole problem this Introduction is pointing at: it's not that you don't read enough useful stuff, it's that the useful stuff shows up on the wrong day.
+
+A "Second Brain" is just a safe, searchable place outside your head — like a notebook, but one that actually works when you go looking in it later — where you put that spare-tire tip the moment you read it, labeled in a way that future-you can actually find. Think of it like a kitchen junk drawer versus a toolbox with labeled slots: both "store" things, but only one lets you find the screwdriver in five seconds when you need it, not twenty minutes later while you're already frustrated.
+
+**Personal knowledge management (PKM)** just means "a deliberate system for handling the stuff you learn," the same way "personal finance" means a deliberate system for handling your money instead of just letting it come and go randomly. You wouldn't just let paychecks and bills pile up with no system — Forte's argument is that most of us do exactly that with information, and it's just as fixable.
+
+The "bicycle for the mind" idea: a bicycle doesn't replace your legs, it multiplies what your legs can already do over the same distance. Forte's claim is that a well-used note-taking system does the same thing for your memory and thinking — not a replacement brain, an amplifier for the one you have.
+
 ## Visual representation
 
 ```mermaid
@@ -90,6 +99,9 @@ Nothing structural yet — same as Chapter 1, this is the pitch, not the method.
 ## Deeper commentary — how this applies to your setup specifically
 The "send information through time to your future self" framing maps almost exactly onto what [[Project Overview|Gloss Local]] is trying to do for reading specifically: instead of a highlight or note evaporating the moment you close a book, the goal is a cited, retrievable answer sitting in the margin, ready for exactly the moment you come back looking for it. The Introduction's warning about hoarding is worth taking seriously here too — a local, frictionless capture tool makes it *easier* to accumulate annotations, which is only valuable if there's an equally frictionless way to retrieve and reuse them later. That's a design question worth keeping in view as Gloss Local matures: capture is the easy half: build it, and retrieval/search is the half that actually determines whether the tool outperforms just re-skimming the book.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this unit from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique — stronger than re-reading or highlighting.
+
 ## Practical / actionable takeaways
 - [ ] Reframe how you judge any note-taking habit (yours or Gloss Local's): the test isn't "did I write it down," it's "will future-me actually find this at the moment it matters."
 - [ ] Keep the "collecting vs. understanding" critique in mind specifically for Gloss Local — a tool that makes capturing margin notes effortless should be judged on whether those notes get *resurfaced* usefully, not just on how easy capture is.
@@ -97,6 +109,12 @@ The "send information through time to your future self" framing maps almost exac
 
 ## Questions / things to decide for your own vault
 - None yet specific to this section — the open PARA/CODE structural questions will come up starting in Chapter 4-5.
+
+## Practice
+- Exercises: [[Introduction - Exercises]] · Answers: [[Introduction - Exercises - Answers]]
+- Quiz: [[Introduction - Quiz]] · Answers: [[Introduction - Quiz - Answers]]
+- First-principles assignments: [[Introduction - First-Principles Assignments]] · Answers: [[Introduction - First-Principles Assignments - Answers]]
+- Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/intro` — see [[Building a Second Brain - Flashcards]]
 
 ## Video
 - [Steve Jobs — "A Bicycle for the Mind" (1990 interview footage)](https://www.youtube.com/watch?v=XOmM0gcFfVM) — the original source of the metaphor Forte cites directly in this chapter; Jobs' own framing of computers (and by extension, a Second Brain) as a cognition-enhancing tool rather than mere storage.

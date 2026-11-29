@@ -14,6 +14,8 @@ Index of every book processed into this vault via the book-to-obsidian-notes wor
 - [[The PARA Method - MOC|The PARA Method]] — Tiago Forte. Full-length, standalone treatment of PARA (Projects/Areas/Resources/Archives), the classification system this book introduced inside *Building a Second Brain*. *(complete — Introduction + Chapters 1-15 + Practical Action Plan + Use Cases Guide)*
 - [[System Design Interview - MOC|System Design Interview]] — Alex Xu. System design interview prep: scalability, distributed systems building blocks, and full "design X" walkthroughs. *(complete — Chapters 1-16 + Practical Study Plan + Use Cases Guide)*
 
+> [!note] This vault is migrating to a broader `Claude Notes/Sources/` convention (books, posts, papers, notes), see [[Sources - Index]]. Books already listed above stay in `Claude Notes/Books/` for now; only new/in-progress sources use the new layout, to avoid silently restructuring finished work.
+
 ## Folder convention for new books
 
 ```
