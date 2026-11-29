@@ -96,6 +96,18 @@ The book frames the exercise as being about process, not precision, and names fo
 | QPS formula | Sizing a service's request load | Average QPS from DAU and actions per day, then double for peak |
 | Storage formula | Sizing a service's data footprint | Per-item size, times items per day, times retention period |
 
+## Explain it simply (the Feynman test)
+
+Imagine you are packing for a road trip and someone asks, "will everything fit in the trunk?" You don't need to know the exact cubic-centimeter volume of every sock. You estimate: a suitcase is about this big, you have two of them, plus a cooler, and the trunk looks like it could fit four suitcase-sized things. Close enough, done, go pack the car. That is this entire chapter.
+
+System design estimation works the same way. Instead of "will it fit in the trunk," the question is "will this design handle the traffic." You don't need the exact number of requests per second, you need to know if it's closer to 100 (a hobby project) or 100,000 (a real company), because those two numbers point to completely different designs, the same way "two suitcases" and "two refrigerators" point to completely different cars.
+
+The "powers of two" table is just a reminder that when you go from counting things (a thousand users) to counting bytes (a thousand users' worth of photos), the units jump fast: thousand, million, billion, trillion, each one a thousand times bigger than the last, the same way a word, a page, a book, and a library of books are each roughly a thousand times bigger than the last.
+
+The "latency numbers" table is just a speed comparison chart, the same idea as knowing that walking is slow, driving is medium, and flying is fast. You don't need the exact speed of a plane to know that if something is time-sensitive, you don't send it by cargo ship. Here: memory is the fastest way to get data, a trip to a server across the ocean is the slowest, and everything else sits in between.
+
+The "nines" of availability are just a way of saying how often something is allowed to be broken. 99% uptime means a small amount of downtime every day is fine, like a coffee shop that is occasionally out of milk. 99.999% means it can basically never be broken, like a hospital's heart monitor. More nines is not free, it is like asking a car to never, ever break down versus asking it to mostly work: the second car is much cheaper to build.
+
 ## First-principles breakdown
 
 The book's real claim is narrower than "learn these tables": an estimate is only useful if a wrong guess would have changed the design decision downstream. Precision is explicitly not the goal, which only makes sense once you notice that every number here feeds into a decision with wide tolerance bands, for example whether you need one server or ten, not whether you need exactly seven or exactly eight. Community critique (below) sharpens this into an even more basic principle: compute a number only if a design decision actually depends on its order of magnitude. If the design would not change whether the true answer is 10 times larger or 10 times smaller, the calculation is decoration, not analysis.
@@ -120,7 +132,29 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 2 - Estimation Cheat Sheet]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's own powers-of-two table, latency numbers table, availability nines table, and the full Twitter QPS/storage worked example, plus a reusable five-step estimation template for every later chapter.
+Built: [[Chapter 2 - Estimation Cheat Sheet]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's own powers-of-two table, latency numbers table, and availability nines table (each paired with the book's own original figure extracted from the EPUB, now stored in `Claude Notes/Books/System Design Interview/Images/`), the full Twitter QPS/storage worked example, plus a reusable five-step estimation template for every later chapter.
+
+## Real-world implementation guide
+
+**If you build a small personal project and want to size it realistically:**
+
+1. Write down, before anything else, how many people you actually expect to use it (not how many you hope will). Be honest; this single number drives everything downstream.
+2. Compute average QPS using the chapter's own formula: users times actions per day, divided by seconds in a day.
+3. Double it for peak QPS, following the book's rule of thumb, and ask yourself whether your hosting plan can realistically handle that peak number of requests per second.
+4. Estimate storage the same way: size per item, times items per day, times how long you plan to keep the data. Compare that total against your actual available disk or cloud storage quota.
+5. If any number surprises you (a peak QPS far higher than expected, a storage total that would be expensive), that is the signal to reconsider the design, exactly as the book intends.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Practice the five-step template (state assumptions, QPS, peak QPS, storage, label units) on three different, unrelated products (not from this book) until you can run through all five steps without pausing to think about the template itself.
+2. Time yourself doing one full estimation end to end; it should take well under 5 minutes of a 45-60 minute interview, per this chapter's own framing of estimation as a supporting step, not the main event.
+3. Practice saying your assumptions out loud as you write them, since an interviewer is grading your communication of the process, not a silently produced correct number.
+4. Deliberately practice rounding an ugly number (like 86,400 seconds in a day) down to a clean one (like 100,000) out loud, narrating that you are doing so on purpose.
+
+**This week's checklist:**
+- [ ] Memorize the five-step estimation template well enough to recite it without looking.
+- [ ] Run the Twitter-style QPS and storage estimate yourself, from the assumptions only, and check your answer against the book's own numbers above.
+- [ ] Pick one unrelated product and estimate its QPS and storage from scratch, out loud, timed.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -133,10 +167,17 @@ Built: [[Chapter 2 - Estimation Cheat Sheet]] in `Claude Notes/Books/System Desi
 
 For a learning vault, the most useful habit from this chapter is treating the five-step template in the worked-example note as a forcing function: before accepting any "design X" chapter's own capacity numbers at face value, run the same five steps yourself and compare. That turns a read-only book chapter into deliberate practice, and it is a good test of whether you actually understand why each later chapter reaches the specific numbers it reaches.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the chapter's tables (powers of two, latency, availability) and worked example from the source EPUB.
 - [x] Built a reusable, standalone estimation cheat sheet and template.
+- [x] Extracted and embedded the book's own original figures alongside each table.
 - [ ] When reading each later "design X" chapter, pause at its own capacity-estimate section and redo the math yourself using the five-step template before reading the book's answer.
 - [ ] Decide whether to keep a running "estimation practice log" elsewhere in the vault, tracking your own QPS/storage guesses against the book's answers over time.
 
@@ -144,6 +185,13 @@ For a learning vault, the most useful habit from this chapter is treating the fi
 
 - Do you want updated, current-hardware latency numbers added as a second table alongside the book's original 2010/2020 figures, or is the book's original table enough since the relative ordering still holds?
 - Should the reusable estimation template eventually become an Obsidian template file (in `05-Templates/`) you can insert with a hotkey, rather than only living inside this worked-example note?
+
+## Practice
+
+- Exercises: [[Chapter 2 - Exercises]] · Answers: [[Chapter 2 - Exercises - Answers]]
+- Quiz: [[Chapter 2 - Quiz]] · Answers: [[Chapter 2 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 2 - First-Principles Assignments]] · Answers: [[Chapter 2 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch2` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -173,3 +221,6 @@ For a learning vault, the most useful habit from this chapter is treating the fi
 - Next: [[Chapter 3 - A Framework for System Design Interviews]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 2 - Estimation Cheat Sheet]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

@@ -81,6 +81,15 @@ A short closing section ties the exercise to decision-making: an accurate Projec
 
 **Typical healthy list size:** ~10-20 items, built in 5-10 minutes.
 
+## Explain it simply (the Feynman test)
+Imagine you dump every single toy, chore, and wish you have onto your bed so you can see all of it at once — instead of some being under the bed, some in your head, and some on a sticky note you lost. That's Step 1: just get it all out where you can see it.
+
+Then for each thing, you ask two questions: "What does 'done' look like?" (that's the goal) and "By when do I want it done?" (that's the deadline). A pile of toys with no "what does finished look like" isn't really a project — it's just a wish, what Forte calls a "dream." And something you spend tons of time on with no clear finish line is a "hobby" — totally fine, just not a project.
+
+Then you sort the pile: which few things matter most *this week*? Those go on top. You're not trying to do all twenty things this week — just a handful near the top.
+
+The best part: once you can see your whole pile at once, it's way easier to say "no, I don't have room for that" to a new request — because you can actually see, in one place, how full your plate already is.
+
 ## First-principles breakdown
 Forte's underlying claim: most people's stated priorities and their actual time/energy allocation silently diverge, and the only way to catch the divergence is to force every commitment into one visible, comparable format at the same time.
 
@@ -90,15 +99,6 @@ Decomposed into more basic truths:
 3. **Weekly re-prioritization works because attention is a weekly-scale resource, not a static allocation.** The chapter explicitly avoids asking you to rank the list permanently — it asks what deserves this week's bandwidth, which matches how attention and energy actually fluctuate, rather than pretending you have a fixed, universal priority order that never changes.
 
 **What's empirically grounded vs. asserted:** the working-memory limitation (point 1) is well-established; the specific "10-20 items, 5-10 minutes" numbers are Forte's own coaching-derived heuristic, not a measured finding — useful as a sanity check, not a hard law. The "dreams vs. hobbies vs. projects" framing is a clean conceptual device but is Forte's own vocabulary, not a validated psychological taxonomy.
-
-## Explain it simply (the Feynman test)
-Imagine you dump every single toy, chore, and wish you have onto your bed so you can see all of it at once — instead of some being under the bed, some in your head, and some on a sticky note you lost. That's Step 1: just get it all out where you can see it.
-
-Then for each thing, you ask two questions: "What does 'done' look like?" (that's the goal) and "By when do I want it done?" (that's the deadline). A pile of toys with no "what does finished look like" isn't really a project — it's just a wish, what Forte calls a "dream." And something you spend tons of time on with no clear finish line is a "hobby" — totally fine, just not a project.
-
-Then you sort the pile: which few things matter most *this week*? Those go on top. You're not trying to do all twenty things this week — just a handful near the top.
-
-The best part: once you can see your whole pile at once, it's way easier to say "no, I don't have room for that" to a new request — because you can actually see, in one place, how full your plate already is.
 
 **A hidden boundary condition the book doesn't flag:** the exercise assumes you're honest with yourself in Step 1 and Step 5 — if you list what you wish you were doing rather than what you're actually doing, the whole diagnostic value of Step 5 evaporates, because the gap it's designed to expose (stated priority vs. actual commitment) only shows up if the list reflects reality rather than aspiration. This is exactly the same warning Chapter 15 makes explicit later ("set up PARA to resemble the life you actually have"), suggesting Forte himself treats this as a known failure mode worth repeating at the very end of the book.
 

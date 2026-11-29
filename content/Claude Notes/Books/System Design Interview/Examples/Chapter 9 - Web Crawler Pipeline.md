@@ -21,6 +21,8 @@ flowchart TD
     US -- no --> F
 ```
 
+![Figure 9-3, the book's own link-extraction example (Step 7, Link Extractor)](../Images/Ch9-Figure-9-3-Link-Extraction.jpeg)
+
 ## Capacity math, reproduced
 
 - 1 billion pages downloaded per month.
@@ -38,6 +40,8 @@ flowchart TD
 | Plain BFS (single FIFO queue) | Impolite: most links from a page point back to the same host, flooding that host with parallel requests; ignores page importance entirely |
 
 ## The URL Frontier's two halves
+
+![Figure 9-7, the book's own Prioritizer and front-queue design](../Images/Ch9-Figure-9-7-Prioritizer-Queues.jpeg)
 
 ```mermaid
 flowchart LR
@@ -59,6 +63,8 @@ flowchart LR
 ```
 
 Front queues solve priority (which URLs matter most). Back queues solve politeness (never flood one host), by guaranteeing each queue holds URLs from exactly one host, and each worker thread only ever drains one queue at a time, with a delay enforced between its downloads.
+
+![Figure 9-9, the book's own distributed-crawl diagram](../Images/Ch9-Figure-9-9-Distributed-Crawl.jpeg)
 
 ## Performance optimizations, reproduced
 

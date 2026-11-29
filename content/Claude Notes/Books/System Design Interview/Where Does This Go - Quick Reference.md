@@ -9,6 +9,8 @@ A standalone decision aid for Chapter 3's 4-step framework. Open this during pra
 
 ## The decision tree
 
+![Figure 3-2, the book's own high-level design for the news feed example this chapter uses throughout](Images/Ch3-Figure-3-2-News-Feed-High-Level-Design.jpeg)
+
 ```mermaid
 flowchart TD
     Start[Interviewer gives an ambiguous prompt] --> S1{Do you understand<br/>the exact scope yet?}

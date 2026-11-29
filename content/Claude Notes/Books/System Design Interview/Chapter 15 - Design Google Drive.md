@@ -106,6 +106,18 @@ See the full single-server-to-scaled-out progression, block server flow, upload/
 | How are sync conflicts resolved? | First-processed-wins; the loser is shown both versions and chooses how to reconcile, never silently overwritten |
 | How is storage cost controlled for version history? | Deduplication, capped or recency-weighted version retention, and moving cold data to cheaper storage |
 
+## Explain it simply (the Feynman test)
+
+Imagine your family has one giant photo album at home, and everyone keeps borrowing it, writing notes in it, and bringing it back. The problem is only one person can hold the album at a time, so sharing updates is slow and someone always ends up with the "old" version.
+
+So instead, you buy a big filing cabinet (cloud storage) that everyone can reach through a phone call (the network). But here is the clever part: instead of photocopying the whole album every time one page changes, you tear the album into individual pages (blocks), number them, and only make a new copy of the one page that actually changed. If you spill coffee on page 7, you do not reprint the whole 200-page album, you just reprint page 7 (delta sync).
+
+Now imagine two family members are both away from home and both try to update page 7 at the exact same time, one writing "Aunt Mary's birthday is March 3rd" and the other writing "March 5th." You cannot use both, so you use a simple rule: whoever's update arrives at the filing cabinet first wins, and the other person gets a polite note: "Someone already changed this page, here is their version and here is yours, you decide." That is the sync-conflict rule.
+
+Finally, since some pages never change (a photo from ten years ago) and some pages change constantly (today's to-do list), you keep the most-often-touched pages in a fast, easy-to-reach drawer (hot storage), and move the rarely-touched ones to a cheap box in the garage (cold storage), since nobody needs instant access to a photo nobody has looked at in five years.
+
+Nothing above needed a technical word: an album torn into numbered pages, reprinting only the changed page, a "first one wins, here are both copies" rule for conflicts, and a fast drawer versus a cheap garage box. That is the whole chapter.
+
 ## First-principles breakdown
 
 The chapter's real engineering insight is that treating a file as a sequence of independently addressable blocks, rather than as one opaque unit, is what makes nearly every other optimization in the chapter possible at all. Delta sync, deduplication, and parallel block upload all depend on the same underlying fact: a block's identity (its hash) is independent of which file or version it belongs to, so the system can detect "this exact content already exists somewhere" regardless of where it was first seen. This is the same core idea Chapter 6 used for Merkle trees and Chapter 9 used for content deduplication, applied here specifically to file storage rather than key-value replication or crawled pages.
@@ -130,7 +142,29 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 15 - Google Drive Upload and Sync Flows]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full capacity math, the single-server-to-scaled-out architectural journey, the block-server pipeline with delta sync, both the upload and download flows in full, the sync-conflict resolution logic, the long-polling-versus-WebSocket tradeoff, and all three storage-saving techniques.
+Built: [[Chapter 15 - Google Drive Upload and Sync Flows]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full capacity math, the single-server-to-scaled-out architectural journey, the block-server pipeline with delta sync, both the upload and download flows in full, the sync-conflict resolution logic, the long-polling-versus-WebSocket tradeoff, and all three storage-saving techniques, with three of the book's own original figures embedded alongside the Mermaid recreations.
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's ideas:**
+
+1. Start with the simplest version: a script that uploads a whole file to local disk or a single cloud bucket, and a second script that downloads it back. Confirm this round-trips correctly before adding anything else.
+2. Add block splitting next: split a file into fixed-size chunks (even a simple 1MB chunk size) and hash each chunk. Confirm you can reassemble the original file byte-for-byte from the chunks before moving on.
+3. Add delta sync only once block splitting genuinely works: re-upload a slightly edited file and confirm only the changed chunks actually transfer, by logging which chunk hashes were already present versus newly uploaded.
+4. Skip building your own notification service with long polling for a personal project; a simple "check for changes every N seconds" poll is a perfectly reasonable stand-in until you have a real reason (battery life, server load) to build something more sophisticated.
+5. If you want to practice the sync-conflict rule directly, deliberately simulate two "clients" editing the same local file at nearly the same time in your test script, and confirm your system produces a conflict rather than silently overwriting one edit.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Practice explaining, out loud, why block-level storage (not whole-file storage) is the foundational choice this entire chapter builds on, and name the two concrete capabilities it unlocks (delta sync, deduplication) without looking at your notes.
+2. Rehearse the ACID-versus-NoSQL argument as a standalone, reusable talking point: "I pick relational here specifically because this system's consistency requirement is non-negotiable, and ACID gives me that natively, for free." Practice saying this in under 15 seconds.
+3. Time yourself narrating the single-server-to-scaled-out journey from this chapter (storage fills up, shard by user_id, move to S3, add a load balancer, decouple the metadata DB) in under 2 minutes, in the right order, with the reason for each step.
+4. Pick an unfamiliar product in the same category (a note-sync app, a photo backup service) and sketch this chapter's upload/download flow against it from scratch, narrating your assumptions out loud per Chapter 3's framework.
+
+**This week's checklist:**
+- [ ] Narrate the single-server-to-scaled-out journey from memory, timed, at least once.
+- [ ] State, in one sentence, why this chapter picks a relational database when Chapter 6 picked NoSQL.
+- [ ] If building a project: get whole-file upload/download working before adding block splitting or delta sync.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -143,6 +177,12 @@ Built: [[Chapter 15 - Google Drive Upload and Sync Flows]] in `Claude Notes/Book
 
 The single-server-to-scaled-out narrative this chapter walks through is worth treating as a template for thinking about your own future systems: rather than trying to design the final, fully scaled architecture up front, identify the next concrete failure a simple design will actually hit (as this chapter does explicitly: storage fills up, then a storage server might die, then a single web server becomes a bottleneck), and let each real constraint motivate exactly one specific fix, in the order those constraints would actually bite.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full single-server-to-scaled-out journey, the complete block-server and delta-sync design, both upload and download flows, the sync-conflict resolution rule, and all storage-saving techniques from the source EPUB.
@@ -154,6 +194,13 @@ The single-server-to-scaled-out narrative this chapter walks through is worth tr
 
 - Do you want a standalone cross-chapter note comparing every place this book chooses relational versus NoSQL (Chapter 6's key-value default, this chapter's relational-for-ACID choice), since the two chapters reach opposite conclusions for principled, not arbitrary, reasons?
 - Should "block-level deduplication via content hashing" become its own cross-chapter reference note, given it is now the third chapter (after 6 and 9) to lean on the same hash-based identity trick in a different context?
+
+## Practice
+
+- Exercises: [[Chapter 15 - Exercises]] · Answers: [[Chapter 15 - Exercises - Answers]]
+- Quiz: [[Chapter 15 - Quiz]] · Answers: [[Chapter 15 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 15 - First-Principles Assignments]] · Answers: [[Chapter 15 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch15` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -187,3 +234,6 @@ The single-server-to-scaled-out narrative this chapter walks through is worth tr
 - Next: [[Chapter 16 - The Learning Continues]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 15 - Google Drive Upload and Sync Flows]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

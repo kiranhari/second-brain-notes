@@ -138,6 +138,31 @@ See [[Chapter 5 - Encoding and Evolution]] for full explanations.
 - Avoid losing unknown fields on a read-modify-write cycle → check your decoder preserves them, Ch. 5
 - Guarantee a multi-service process completes exactly once → durable execution (e.g. Temporal), Ch. 5
 
+## Chapter 6 - Replication
+
+See [[Chapter 6 - Replication]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Leader / follower | Only replica accepting writes / read-only replicas applying its change stream |
+| Synchronous / asynchronous replication | Leader waits for follower ack / doesn't wait |
+| Failover | Promoting a follower to leader after the old leader fails |
+| Split brain | Two nodes both believing they are the leader |
+| Read-your-writes / monotonic reads / consistent prefix reads | See your own writes / no time going backward / causal order preserved |
+| Multi-leader replication | More than one node accepts writes, replicating to each other |
+| Concurrent writes | Neither write was aware of the other when made |
+| Last write wins (LWW) | Highest-timestamp write kept; the other concurrent write silently discarded |
+| CRDT / OT | Two families of automatic, lossless conflict-merge algorithms |
+| Leaderless replication | Any replica accepts writes directly; no leader, no failover |
+| Quorum (n, w, r) | w + r > n guarantees read/write set overlap with the latest write |
+| Version vector | Per-replica, per-key version numbers; detects concurrency across replicas |
+
+**If you're trying to...** → see technique
+- Enforce a cross-record invariant (unique username, non-negative balance) → single-leader only, Ch. 6
+- Support offline editing or real-time collaboration → sync engine with CRDT or OT, Ch. 6
+- Guarantee a user sees their own just-made write → read-your-writes consistency, Ch. 6
+- Maximize resilience to gray failures and network partitions → leaderless + quorum reads/writes, Ch. 6
+
 ## Cross-chapter patterns worth noticing
 
 - The OLTP/OLAP split (Ch. 1) and the percentile-vs-mean distinction (Ch. 2) are both instances of the same deeper idea: a single summary number (one database design, one average) hides exactly the information that matters for real decisions (the tail, the minority access pattern).

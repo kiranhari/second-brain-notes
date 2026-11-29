@@ -9,6 +9,8 @@ Reproduces the book's own quorum math, vector-clock trace, Merkle tree build, an
 
 ## CAP theorem, the three systems
 
+![Figure 6-3, the book's own partitioned-replica diagram](../Images/Ch6-Figure-6-3-CAP-Partition.jpeg)
+
 ```mermaid
 flowchart TD
     CAP{Pick 2 of 3}
@@ -16,6 +18,8 @@ flowchart TD
     CAP --> AP[AP: availability + partition tolerance<br/>sacrifices consistency]
     CAP --> CA["CA: consistency + availability<br/>(does not exist in practice,<br/>network partitions are unavoidable)"]
 ```
+
+![Figure 6-6, the book's own coordinator/replica write diagram](../Images/Ch6-Figure-6-6-Quorum-Write.jpeg)
 
 ## Quorum math: N, W, R
 
@@ -31,6 +35,8 @@ With N replicas, W = write quorum size, R = read quorum size.
 `W = 1` does not mean data lives on one server. It means the coordinator waits for only one acknowledgment before declaring the write successful, even though the write is still sent to all N replicas.
 
 ## Vector clock trace, reproduced from the book
+
+![Figure 6-9, the book's own vector clock trace diagram](../Images/Ch6-Figure-6-9-Vector-Clock-Trace.jpeg)
 
 ```mermaid
 flowchart TD
@@ -55,6 +61,8 @@ flowchart TD
 
 ## Merkle tree build, reproduced from the book
 
+![Figure 6-13, the book's own bucket-division diagram](../Images/Ch6-Figure-6-13-Merkle-Tree-Buckets.jpeg)
+
 ```mermaid
 flowchart TD
     Root[Root hash] --> B1[Bucket 1 hash]
@@ -71,6 +79,8 @@ Compare root hashes first. If they match, the replicas are identical, stop. If t
 
 ## Write path (Cassandra-style, as the book presents it)
 
+![Figure 6-19, the book's own write-path diagram](../Images/Ch6-Figure-6-19-Write-Path.jpeg)
+
 ```mermaid
 flowchart LR
     W[Write request] --> CL[1. Append to commit log]
@@ -81,6 +91,8 @@ flowchart LR
 ```
 
 ## Read path (with a Bloom filter to skip SSTables that cannot have the key)
+
+![Figure 6-20, the book's own read-path diagram](../Images/Ch6-Figure-6-20-Read-Path.jpeg)
 
 ```mermaid
 flowchart TD

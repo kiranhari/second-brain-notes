@@ -1,0 +1,297 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Building a Second Brain - MOC.md",
+      "x": -260,
+      "y": -200,
+      "width": 480,
+      "height": 120,
+      "color": "1"
+    },
+    {
+      "id": "grp-units",
+      "type": "group",
+      "label": "Units (reading order)",
+      "x": -260,
+      "y": 0,
+      "width": 2900,
+      "height": 500,
+      "color": "6"
+    },
+    {
+      "id": "u0",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Introduction - The Promise of a Second Brain.md",
+      "x": -220,
+      "y": 60,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u1",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 1 - Where It All Started.md",
+      "x": 240,
+      "y": 60,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u2",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 2 - What Is a Second Brain.md",
+      "x": 700,
+      "y": 60,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u3",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 3 - How a Second Brain Works.md",
+      "x": 1160,
+      "y": 60,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u4",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 4 - Capture - Keep What Resonates.md",
+      "x": -220,
+      "y": 210,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u5",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 5 - Organize - Save for Actionability.md",
+      "x": 240,
+      "y": 210,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u6",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 6 - Distill - Find the Essence.md",
+      "x": 700,
+      "y": 210,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u7",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 7 - Express - Show Your Work.md",
+      "x": 1160,
+      "y": 210,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u8",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 8 - The Art of Creative Execution.md",
+      "x": -220,
+      "y": 360,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u9",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 9 - The Essential Habits of Digital Organizers.md",
+      "x": 240,
+      "y": 360,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u10",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Chapter 10 - The Path of Self-Expression.md",
+      "x": 700,
+      "y": 360,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "u11",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Bonus Chapter - How to Create a Tagging System That Works.md",
+      "x": 1160,
+      "y": 360,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "grp-guides",
+      "type": "group",
+      "label": "Guides & Trackers",
+      "x": -260,
+      "y": 560,
+      "width": 2900,
+      "height": 260,
+      "color": "6"
+    },
+    {
+      "id": "g-cheat",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Building a Second Brain - Cheat Sheet.md",
+      "x": -220,
+      "y": 620,
+      "width": 420,
+      "height": 100
+    },
+    {
+      "id": "g-flash",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Flashcards/Building a Second Brain - Flashcards.md",
+      "x": 240,
+      "y": 620,
+      "width": 420,
+      "height": 100
+    },
+    {
+      "id": "g-links",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Building a Second Brain - Links.md",
+      "x": 700,
+      "y": 620,
+      "width": 420,
+      "height": 100
+    },
+    {
+      "id": "g-setup",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Practical Setup Guide.md",
+      "x": 1160,
+      "y": 620,
+      "width": 420,
+      "height": 100
+    },
+    {
+      "id": "g-usecase",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Use Cases Guide.md",
+      "x": 1620,
+      "y": 620,
+      "width": 420,
+      "height": 100
+    },
+    {
+      "id": "g-study",
+      "type": "file",
+      "file": "Claude Notes/Books/Building a Second Brain/Building a Second Brain - Study Plan.md",
+      "x": 2080,
+      "y": 620,
+      "width": 420,
+      "height": 100,
+      "color": "2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-unit-0",
+      "fromNode": "u0",
+      "toNode": "u1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-1",
+      "fromNode": "u1",
+      "toNode": "u2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-2",
+      "fromNode": "u2",
+      "toNode": "u3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-3",
+      "fromNode": "u3",
+      "toNode": "u4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-4",
+      "fromNode": "u4",
+      "toNode": "u5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-5",
+      "fromNode": "u5",
+      "toNode": "u6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-6",
+      "fromNode": "u6",
+      "toNode": "u7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-7",
+      "fromNode": "u7",
+      "toNode": "u8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-8",
+      "fromNode": "u8",
+      "toNode": "u9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-9",
+      "fromNode": "u9",
+      "toNode": "u10",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-10",
+      "fromNode": "u10",
+      "toNode": "u11",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-u0",
+      "fromNode": "moc",
+      "toNode": "u0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-cheat",
+      "fromNode": "moc",
+      "toNode": "g-cheat",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-flash",
+      "fromNode": "moc",
+      "toNode": "g-flash",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

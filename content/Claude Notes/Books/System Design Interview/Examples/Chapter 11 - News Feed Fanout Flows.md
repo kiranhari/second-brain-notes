@@ -18,6 +18,8 @@ flowchart TD
 
 ## Fanout service, internal steps
 
+![Figure 11-4, the book's own fanout service diagram](../Images/Ch11-Figure-11-4-Fanout-Service.jpeg)
+
 ```mermaid
 flowchart TD
     A[1. Fetch friend IDs<br/>from graph database] --> B[2. Get friend info from<br/>user cache, filter by<br/>mute/privacy settings]
@@ -52,6 +54,8 @@ flowchart TD
 Consistent hashing (Chapter 5) helps distribute the resulting read/write load more evenly once this split is in place.
 
 ## News feed retrieval flow, reproduced
+
+![Figure 11-7, the book's own detailed retrieval diagram](../Images/Ch11-Figure-11-7-News-Feed-Retrieval.jpeg)
 
 ```mermaid
 flowchart TD

@@ -149,6 +149,16 @@ See the full CAP decision tree, quorum table, vector-clock trace, Merkle tree bu
 | Low-latency writes | Commit log plus in-memory cache, flushed to SSTable |
 | Low-latency reads | In-memory cache first, Bloom filter to skip irrelevant SSTables |
 
+## Explain it simply (the Feynman test)
+
+Imagine three friends, Ann, Ben, and Cal, who each keep an identical copy of a shared shopping list, specifically so that if one friend's notebook gets lost, the shopping still gets done. That is replication, and the moment you have copies, you face a brand new problem: what happens when two friends write something different onto their own list at the exact same time?
+
+CAP theorem is just the observation that you cannot promise three things at once, forever: that all three notebooks always say the same thing right now, that someone can always update the list even if they cannot reach the other two friends, and that the group survives one friend losing phone signal entirely. If a friend goes out of signal range (a network partition, which eventually happens to everyone's phone), you must pick: either you stop letting anyone add to the list until signal is back (consistent, but not available right then), or you let people keep adding items and you sort out any mismatches later once everyone is reachable again (available, but briefly inconsistent).
+
+A vector clock is just a sticky note stapled to the shopping list saying "I changed this, and so did these other people, in this order." If Ann's sticky note says she updated the list after seeing Ben's change, and Cal's sticky note says the same thing, there is no conflict, everyone agrees on the order. But if Ben and Cal both changed the list independently, neither having seen the other's update, their sticky notes disagree about order, and that is a real conflict someone has to sit down and resolve by hand, usually by just keeping both additions.
+
+A Merkle tree is a clever shortcut for a very boring task: checking whether two giant shopping lists are actually identical without reading every single line. Instead, you first compare just one short summary number for the whole list. If the summary numbers match, you are done, the lists are identical. If they don't match, you split the list in half and compare summary numbers for each half, and keep splitting only the half that disagrees, until you find the one tiny section that's actually different. You never had to reread the whole list.
+
 ## First-principles breakdown
 
 Every mechanism in this chapter is a specific answer to the same root problem: once you replicate data for availability, you have created the possibility of disagreement, and every subsequent technique exists purely to manage that disagreement at a different timescale. Quorum consensus manages disagreement at write time (how many replicas must agree before you call a write done). Vector clocks manage disagreement after the fact, when concurrent writes already happened and need reconciling. Gossip protocol manages disagreement about membership itself (is this node even still part of the system). Merkle trees manage disagreement that has silently accumulated over time between two replicas that should be identical.
@@ -163,7 +173,28 @@ See the full diagram set, CAP decision tree, quorum table, vector-clock trace, M
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 6 - Key-Value Store Internals]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's CAP theorem decision tree, its full quorum configuration table, its five-step vector-clock trace with the ancestor and sibling rules worked out, its Merkle tree build sequence, and both the write path and read path as diagrams.
+Built: [[Chapter 6 - Key-Value Store Internals]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's CAP theorem decision tree (now paired with the book's own original figures, Figures 6-3, 6-6, 6-9, 6-13, 6-19, and 6-20, extracted from the EPUB), its full quorum configuration table, its five-step vector-clock trace with the ancestor and sibling rules worked out, its Merkle tree build sequence, and both the write path and read path as diagrams.
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's idea:**
+
+1. Do not build the full Dynamo stack. Instead, implement a single, tiny piece in isolation: a toy vector clock class (increment per server, compare ancestor/sibling) against a handful of in-memory "replicas" you simulate yourself. Confirm you can actually detect the conflict case the book traces (D3 vs. D4) with your own code.
+2. Separately, implement a tiny Merkle tree over a small list of key-value pairs, and write a function that compares two trees and returns exactly the diverging leaf keys, not the whole dataset. Verify it scales, by comparing cost against a naive full-list comparison as the dataset grows.
+3. Only after both pieces work independently, consider wiring them into one toy key-value store with multiple simulated nodes. Trying to build the whole system at once before understanding either piece in isolation is the most common way this kind of project stalls.
+4. Skip building gossip protocol and sloppy quorum/hinted handoff for a personal project; they matter at a scale and failure rate a toy project will not realistically exercise, and simulating them convincingly is itself a larger project than the rest of this chapter combined.
+
+**If you are rehearsing this for an actual system design interview:**
+
+1. Memorize and be able to derive, not just recite, W + R > N. Practice explaining, from scratch, why that specific condition guarantees overlap between every read quorum and every write quorum.
+2. Practice stating CAP theorem's CP/AP tradeoff using the book's own bank-system example (CP) versus a social-media-like "mostly fine with brief staleness" example (AP), rather than reciting the three letters abstractly.
+3. Rehearse the one-paragraph version of "why vector clocks, not just timestamps" (because clocks across machines are not perfectly synchronized, and you need causality, not wall-clock time, to detect genuine conflicts).
+4. If asked a follow-up on inconsistency resolution and you want to show depth beyond the book, mention CRDTs as a case where conflicts can be avoided entirely for specific data shapes, and be ready to explain why that does not generalize to arbitrary data.
+
+**This week's checklist:**
+- [ ] Implement a toy vector clock and manually trigger the ancestor and sibling cases.
+- [ ] Implement a toy Merkle tree comparison and confirm it finds a planted difference without scanning the whole dataset.
+- [ ] Say the W + R > N derivation out loud, from scratch, without looking at this note.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -176,10 +207,17 @@ Built: [[Chapter 6 - Key-Value Store Internals]] in `Claude Notes/Books/System D
 
 This chapter is the natural point to start a small cross-chapter glossary in your vault, since CAP theorem, quorum consensus, and eventual consistency are referenced again by name later in the book (Chapter 4 already pointed forward to this chapter's consistency section, and later chapters are likely to point back here the same way). Tracking each term's first full definition in one place will save you from re-deriving it from a partial, in-context mention in a later chapter.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full CAP framing, quorum formulas, vector-clock mechanics, failure-handling techniques, and write/read paths from the source EPUB.
 - [x] Built a standalone worked-example note reproducing the book's own vector-clock trace and Merkle tree build step by step.
+- [x] Extracted and embedded the book's own original figures alongside the Mermaid recreations.
 - [ ] Start a running glossary note for terms this chapter introduces (CAP theorem, quorum, eventual consistency, vector clock, gossip protocol, Merkle tree, SSTable, Bloom filter) that later chapters are likely to reference without redefining.
 - [ ] When a later chapter mentions "eventual consistency" or "quorum" in passing, link back to this chapter's full treatment instead of letting the term pass unexamined.
 
@@ -187,6 +225,13 @@ This chapter is the natural point to start a small cross-chapter glossary in you
 
 - Do you want to model one small example dataset as a CRDT yourself (the shopping-cart example is a good candidate), as a hands-on complement to this chapter's vector-clock approach?
 - Should Bloom filters and SSTables get their own short standalone notes, since they are general-purpose storage-engine building blocks likely to reappear in later chapters (Chapter 9's web crawler and others touch large-scale storage again)?
+
+## Practice
+
+- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
+- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch6` — see [[System Design Interview - Flashcards]]
 
 ## Video
 
@@ -223,3 +268,6 @@ This chapter is the natural point to start a small cross-chapter glossary in you
 - Next: [[Chapter 7 - Design a Unique ID Generator in Distributed Systems]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 6 - Key-Value Store Internals]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

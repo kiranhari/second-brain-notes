@@ -33,7 +33,7 @@ Chapter 1 introduced the four PARA categories at a glance; this chapter is the f
 > [!quote] On what happens when you confuse them
 > "If you have a project (such as writing a book), but you treat it like an ongoing area, without any particular goal or outcome in mind, it will feel aimless and directionless. Likewise, if you have an area (like maintaining a certain weight), but you treat it like it's just a onetime project, then even if you succeed in losing the extra weight, you'll likely revert right back afterward because you didn't put in place long-term habits."
 
-## The chapter in full (so you never need to re-read it)
+## The chapter in full (so you never need to go back to the source)
 
 ### Origin: David Allen and GTD
 Forte opens with an origin story: in his mid-twenties, early in his professional career, he read David Allen's *Getting Things Done*. GTD gave him "X-ray glasses" — suddenly information arriving each day sorted itself into clear, actionable categories. Of all of GTD's distinctions, the Projects vs. Areas of Responsibility split struck him as the most powerful, and it's the one he carried forward as the backbone of PARA's first two letters. He notes up front that this is also one of the most confusing distinctions for people encountering PARA for the first time — which is exactly why this chapter exists.
@@ -89,6 +89,9 @@ Forte's conclusion: most people lean toward one type, but a well-run life needs 
 | Misclassification symptom (Project → Area) | Feels aimless/directionless | — |
 | Misclassification symptom (Area → Project) | — | Short-term success, then reversion (no habits built) |
 
+## Explain it simply (the Feynman test)
+Imagine two different kinds of games. One is a race: there's a finish line, and once you cross it, the game is over and you won (or didn't) — that's a Project, like building a sandcastle before the tide comes in. The other is more like brushing your teeth: there's no finish line, you're not trying to "win" at tooth-brushing forever, you're just trying to keep doing it well, every day, for as long as you're alive — that's an Area, like "being healthy" or "being a good friend." The mistake people make is treating a race like it never ends (so they wander around with no clear target and feel lost) or treating a never-ending thing like a race (so they sprint hard for a week, "finish," and then stop — and the thing they were trying to keep up quietly falls apart again). Forte's whole point: know which kind of game you're playing before you start playing it.
+
 ## First-principles breakdown
 Forte's central claim: "Projects end, areas continue indefinitely" — and conflating the two causes real psychological friction, not just filing mess. Decomposed to more basic truths:
 
@@ -128,6 +131,18 @@ Applying this chapter's exact two-part test (goal + deadline = Project; standard
 
 This chapter sharpens something the Chapter 1 notes left softer: Gloss Local and Second Brain Build-Out aren't just correctly-placed Projects, they're each missing an *explicit* parent Area in the vault today — `02-Areas/Knowledge Management/` covers Second Brain Build-Out's parent reasonably well, but there's no equivalent Area yet for Gloss Local (something like "Home Lab / Personal Tools"). Per this chapter, that's fine for now — Areas get created when there's a standard worth maintaining, not preemptively — but it's worth watching for when Gloss Local finishes and needs an Area to land in.
 
+## Real-world implementation guide
+1. Open `01-Projects/` and run the exact two-part test on both current entries — Gloss Local and Second Brain Build-Out — writing down, in one line each, what the explicit goal and the explicit deadline/timeframe is for each. If either is missing a clear deadline, decide one now rather than leaving it open-ended.
+2. Open `02-Areas/` and run the companion test on `Knowledge Management` — confirm it has a standard (not a goal) and no end date; if it secretly has an implicit "done" state, it may actually be a mislabeled Project.
+3. Write down the parent Area each current Project nests under: Second Brain Build-Out → `Knowledge Management` (already exists); Gloss Local → decide now between a new Area like "Personal Software" / "Home Lab" or folding it under an existing Area, per the open question already flagged in Deeper Commentary.
+4. If you land on a new Area name for Gloss Local, you don't need to create the folder yet (per this chapter, Areas get created when there's a standard worth maintaining) — but write the decision down somewhere (e.g., in Gloss Local's own project note) so it isn't re-litigated later under time pressure.
+5. At your next weekly review (Chapter 5's ritual), add one extra question: for each live Project, has its goal or deadline quietly disappeared, turning it into a drifting pseudo-Area? For each Area, has it quietly acquired a finish line, turning it into an un-archived pseudo-Project?
+
+This week's checklist:
+- [ ] Write the explicit goal + deadline for Gloss Local and Second Brain Build-Out
+- [ ] Confirm `Knowledge Management` passes the Area test (standard, no end date)
+- [ ] Decide and record Gloss Local's eventual parent Area
+
 ## What the book doesn't tell you — community perspective
 - The Projects/Areas confusion this chapter addresses is widely confirmed as **the single most common PARA implementation error** across productivity blogs and forums — multiple sources independently describe people listing things like "vacations" or "productivity" as Projects when they're actually open-ended Areas, leading to a Projects list that never shrinks ([alfred_ blog summary](https://get-alfred.ai/blog/para-method); [iwoszapar guide](https://www.iwoszapar.com/p/para-method)).
 - A long-running Mac Power Users forum thread, "Those using Forte's PARA Method — what do you put in Areas in your Task Manager?", shows real practitioners struggling specifically with *where Areas belong in a task manager* versus a notes app, since task managers are built around actionable items and Areas are often not directly actionable in the same way Projects are ([MPU Talk](https://talk.macpowerusers.com/t/those-using-fortes-para-method-what-do-you-put-in-areas-in-your-task-manager/32158)).
@@ -135,6 +150,9 @@ This chapter sharpens something the Chapter 1 notes left softer: Gloss Local and
 
 ## Deeper commentary — how this applies to your setup specifically
 Both of your current live Projects — [[Gloss Local]] (a no-subscription local-first reading app: Ollama + SQLite + Drive backups, Mac hub with Windows/phone clients) and this very book-notes project ("Second Brain Build-Out" / "The PARA Method" notes) — pass this chapter's goal+deadline test cleanly today. The open question this chapter surfaces, that wasn't fully resolved in the Chapter 1 notes: what Area does Gloss Local nest under once it's "done"? Forte's own examples (marathon → Health, book → Writing) suggest naming the parent Area *now*, even before the Project finishes, so the transition isn't a judgment call made under time pressure later. A natural fit given your described setup would be something like "Personal Software / Home Lab" as an Area — but that's a genuine open decision for you, not something this note should decide on your behalf.
+
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
 
 ## Practical / actionable takeaways
 - [ ] For every item currently in `01-Projects/`, confirm it has *both* a goal and a deadline/timeframe per this chapter's exact two-part test — not just one or the other
@@ -144,6 +162,12 @@ Both of your current live Projects — [[Gloss Local]] (a no-subscription local-
 ## Questions / things to decide for your own vault
 - Should Gloss Local's eventual Area placement be a brand-new `02-Areas/` folder, or does it belong under the existing `Knowledge Management` Area, or a different Area entirely?
 - Are you more of a "project person" or "area person" per Forte's framing — and does that explain anything about which of your two current Projects is moving faster?
+
+## Practice
+- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
+- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch6` — see [[The PARA Method - Flashcards]]
 
 ## Video
 > [!info] Video
@@ -156,9 +180,6 @@ Both of your current live Projects — [[Gloss Local]] (a no-subscription local-
 - [Project People vs. Area People: Are You Running a Sprint Or a Marathon? — Forte Labs](https://fortelabs.com/blog/project-people-vs-area-people-are-you-running-a-sprint-or-a-marathon/)
 - [What is P.A.R.A.? An in-depth look at P.A.R.A. — YouTube](https://www.youtube.com/watch?v=EZDZEhbhEpo)
 
-## Footnotes
-This chapter's extracted text contains no numbered endnotes (no trailing `[li]` footnote-style items were present in the raw extraction for Chapter 6) — noting this explicitly rather than fabricating a citation.
-
 ## Claude's pick — what I'd flag as most important
 1. **The two-part test is the whole chapter**: goal + deadline = Project; standard + no end date = Area. If you remember nothing else, remember that both components are required for something to count as a Project.
 2. **"Projects end, areas continue indefinitely"** is the single sentence to recall when stuck — paired with the consequence Forte is explicit about: misclassifying in either direction isn't a cosmetic filing error, it produces either aimlessness or reversion.
@@ -170,3 +191,6 @@ This chapter's extracted text contains no numbered endnotes (no trailing `[li]` 
 - MOC: [[The PARA Method - MOC]]
 - Decision tree: [[Where Does This Go - Quick Reference]]
 - Cross-reference (shorter treatment of the same system): [[Chapter 2 - PARA Folder System]] (*Obsidian Second Brain*)
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

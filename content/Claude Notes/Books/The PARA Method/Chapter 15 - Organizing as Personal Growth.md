@@ -72,6 +72,11 @@ He closes with an observation from his coaching practice and a direct challenge 
 
 **The historical pivot named in this chapter:** Knowledge Worker (60+ years, knowledge as the asset) → **Wisdom Worker** (knowledge commoditized by search/AI; perspective and orchestration become the asset).
 
+## Explain it simply (the Feynman test)
+Think about a really strong grown-up who can lift heavy things, not because they're bigger than everyone else, but because they've trained for it — they ate well, practiced lifting, and kept at it even on days they didn't feel like it. Forte's "power" is the same idea, just for your mind and your life instead of your muscles: it's the strength you build by saving great ideas (like eating well), surrounding yourself with things that excite you (like enjoying your training), and building a system so simple it works even on your tired days (like having a coach who doesn't need you to remember every rule).
+
+The most important ingredient, though, is honesty. Imagine packing a suitcase for a trip you're not actually going on, versus packing one for the trip you're really taking tomorrow. If you pack for the pretend trip, you'll show up to the real one with the wrong stuff. That's what Forte means by "alignment" — your folders should be packed for the life you're actually living, not the one you wish you had, or you'll show up unprepared for your actual day.
+
 ## First-principles breakdown
 The chapter's central claim, stripped of the word "power" and its discomfort: **a reliable external system converts scattered potential (ideas you've consumed, feelings you've noticed, material you've gathered) into usable agency, because it removes the dependency on remembering, feeling motivated, or being disciplined at the exact moment you need to act.**
 
@@ -112,6 +117,16 @@ Running Forte's four power sources against this vault's actual state, as a closi
 - **System independence:** `01-Projects/Project List.md` (built for Chapter 11) is the vault's own working instance of "one decision, and one decision only" — each item there only needs a goal and a timeframe, nothing more elaborate.
 - **Alignment — the genuinely hard one:** this is where the chapter's challenge lands most directly. Both live Projects (Gloss Local, Second Brain Build-Out) are real, currently-occupying-attention commitments, not aspirational wishful thinking — which is a good sign per this chapter's own test. The more honest question this chapter forces is about `02-Areas/Knowledge Management` and `03-Resources/Obsidian and PKM`: are these genuinely reflecting an active standard being maintained (per Chapter 13's Area questions — "am I meeting the standard I'm committed to here?"), or are they quietly aspirational placeholders? That's a real open question this chapter doesn't let you dodge, and it's not one this note can answer on your behalf — only you can.
 
+## Real-world implementation guide
+As the book's closing chapter, this is overwhelmingly "understand this, then be honest with yourself" rather than a build task — there's no new folder or file to create here. The one concrete action worth doing is the alignment audit the chapter's own test demands:
+
+1. **Sit down with `01-Projects/`, `02-Areas/`, and `03-Resources/` open, and ask Forte's alignment question of each item: does this reflect the life you actually have right now, or the life you wish you had?**
+2. **For `02-Areas/Knowledge Management` and `03-Resources/Obsidian and PKM` specifically, apply Chapter 13's standard-setting questions:** what standard am I actually committed to here, and am I currently meeting it?
+3. **Write down, in one sentence, what you've been telling yourself you'll be "ready for" in a year or five years** — per the chapter's closing question — and decide honestly whether anything in `01-Projects/` needs to change as a result.
+4. **Re-read the four power sources (intellect, emotion, system independence, alignment) and identify, in one line each, which of the four this vault is currently weakest on.** This is a reflection exercise, not a filing task.
+
+This chapter is squarely "understand and reflect," not "do" — there is no actionable checklist here beyond the honest self-audit above, since the chapter's entire point is that mechanics alone (more folders, more process) cannot substitute for it.
+
 ## What the book doesn't tell you — community perspective
 - **The "wisdom worker" claim is one Forte himself has since called unfinished.** In a 2023 podcast appearance discussing this exact idea, Forte admitted "I haven't fleshed out that idea to be honest... I think what I was hinting at is where I'm at currently, which is really that I find almost every problem... is a personal growth problem" — useful context that softens the chapter's confident framing ([The Unmistakable Creative Podcast — "Tiago Forte | Exploring PARA"](https://podcast.unmistakablecreative.com/tiago-forte-organized-thinking/)).
 - **2025-2026 discourse on whether the "knowledge worker" era is actually ending is genuinely split, not settled.** Some commentary argues AI is commoditizing codified knowledge specifically, while judgment, relationship-building, and multi-stakeholder synthesis remain distinctly human and now command the premium — a more precise version of Forte's claim, since it distinguishes *information* from *knowledge* and *wisdom* more carefully than this chapter does ([Campbell Robertson — "The Knowledge Worker is dead! Say hello to the Judgement Worker"](https://campbellrobertson.substack.com/p/the-knowledge-worker-is-dead-say)). Separately, cognitive-degradation research (MIT Media Lab) found heavy LLM use correlated with weaker neural connectivity and poor recall of content users had just written themselves — a real counterpoint to any assumption that outsourcing more cognitive work to AI is unambiguously good for a "wisdom worker's" actual thinking capacity ([Forbes — "AI, Knowledge Work, And Magnificent Humans"](https://www.forbes.com/sites/devpatnaik/2026/06/03/ai-knowledge-work-and-magnificent-humans/)).
@@ -123,6 +138,9 @@ This closing chapter's "alignment" test is worth applying honestly to the two li
 
 The "wisdom worker" argument also connects directly to the premise behind [[Gloss Local]] itself: if raw information/knowledge is increasingly commoditized (searchable, AI-accessible), then a personal, local, owned reading-and-annotation tool is arguably betting on the more durable half of Forte's distinction — not on hoarding information, but on building your own capacity to engage with and synthesize what you read, which is closer to the "wisdom worker" skill than to information-collection for its own sake. That's a genuinely good alignment between this chapter's closing argument and the project's own stated goal — worth noticing explicitly rather than assuming.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
+
 ## Practical / actionable takeaways
 - [ ] Run Forte's alignment test explicitly on `02-Areas/Knowledge Management` and `03-Resources/Obsidian and PKM`: are they reflecting an actively-maintained standard, or quietly aspirational placeholders?
 - [ ] At the next full vault review, ask the chapter's closing question directly: what have you been telling yourself you'll be "ready for" in a year or five years that, honestly, you're ready for today — and does anything in `01-Projects/` need to change as a result?
@@ -133,15 +151,21 @@ The "wisdom worker" argument also connects directly to the premise behind [[Glos
 - Does this vault's current `02-Areas/` and `03-Resources/` content genuinely pass the alignment test, or has it drifted toward "life you wish you had" territory anywhere?
 - Is there a concrete "dream" (per Chapter 11's terminology) currently sitting without a project attached, that this chapter's closing question ("are you actually ready today?") suggests deserves to become a real Project?
 
+## Practice
+- Exercises: [[Chapter 15 - Exercises]] · Answers: [[Chapter 15 - Exercises - Answers]]
+- Quiz: [[Chapter 15 - Quiz]] · Answers: [[Chapter 15 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 15 - First-Principles Assignments]] · Answers: [[Chapter 15 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch15` — see [[The PARA Method - Flashcards]]
+
+## Video
+- [Tiago Forte | The PARA Method: Simplify, Organize, and Master Your Digital Life | Talks at Google (YouTube)](https://www.youtube.com/watch?v=UrmUYWOOyFg) — Forte's own full talk on the book, covering the system's closing argument about power, alignment, and what organizing is ultimately for.
+
 ## Sources (external, beyond the book)
 - [Tiago Forte | Exploring PARA: The Psychology, Evolution, and Future of Organized Thinking — The Unmistakable Creative Podcast](https://podcast.unmistakablecreative.com/tiago-forte-organized-thinking/)
 - [The Knowledge Worker is dead! Say hello to the Judgement Worker: So What? and Who Cares? — Campbell Robertson](https://campbellrobertson.substack.com/p/the-knowledge-worker-is-dead-say)
 - [AI, Knowledge Work, And Magnificent Humans — Forbes](https://www.forbes.com/sites/devpatnaik/2026/06/03/ai-knowledge-work-and-magnificent-humans/)
 - [The PARA Method Book Summary — Shortform](https://www.shortform.com/summary/the-para-method-summary-tiago-forte)
 - [A No-Nonsense Guide to the PARA Method — Owen Robert McGregor, Medium](https://medium.com/practice-in-public/mastering-the-para-method-and-how-to-take-it-to-new-heights-d48afa1d13b0)
-
-## Footnotes
-No numbered endnotes appear in the extracted text for this chapter — there are no footnote markers or endnote list in the source extraction for Chapter 15. This matches the pattern across Chapters 12-15: only Chapter 11 (endnote 13, the GTD attribution) carries a numbered footnote in this section of the book.
 
 ## Claude's pick — what I'd flag as most important (closing synthesis of the whole book)
 1. **The book's real argument was never about folders.** Four categories, three habits, a Project List exercise, permission to start over — all of it was scaffolding for this chapter's actual claim: organizing is how you convert scattered potential into usable agency, and the mechanism that makes it work is radical honesty about the life you actually have, not elaborate taxonomy. If you strip away every folder-naming debate from this whole book, that claim is the one thing worth keeping.
@@ -150,6 +174,9 @@ No numbered endnotes appear in the extracted text for this chapter — there are
 
 ## Related
 - Previous: [[Chapter 14 - When in Doubt, Start Over]]
-- Next: none — this is the book's final chapter. The book's remaining back-matter section, "Bonus: PARA Frequently Asked Questions," is just a pointer to buildingasecondbrain.com/para rather than real FAQ content, so no separate note was created for it (handled separately, per project scope).
+- Next: none — there is no Chapter 16. This is the book's final chapter; from here, go to the MOC. The book's remaining back-matter section, "Bonus: PARA Frequently Asked Questions," is just a pointer to buildingasecondbrain.com/para rather than real FAQ content, so no separate note was created for it (handled separately, per project scope).
 - MOC: [[The PARA Method - MOC]]
 - Cross-reference (origin book's closing chapter, same register): [[Chapter 1 - Where It All Started]] (*Building a Second Brain*)
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

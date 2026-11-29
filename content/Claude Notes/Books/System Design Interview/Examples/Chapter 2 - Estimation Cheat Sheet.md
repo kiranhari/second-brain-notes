@@ -9,6 +9,8 @@ A reusable reference built from the book's own tables and worked example. Pull t
 
 ## Powers of two (data volume units)
 
+![Table 2-1, the book's own powers-of-two table](../Images/Ch2-Table-2-1-Powers-of-Two.jpeg)
+
 | Power | Exact value | Approximate value | Name |
 |---|---|---|---|
 | 10 | 1024 | 1 thousand | KB (kilobyte) |
@@ -20,6 +22,8 @@ A reusable reference built from the book's own tables and worked example. Pull t
 An ASCII character takes 1 byte (8 bits). Keep this table open whenever you convert a row count or a request rate into a storage figure.
 
 ## Latency numbers every programmer should know (Jeff Dean, Google, originally 2010, visualized 2020)
+
+![Table 2-2, the book's own latency numbers table](../Images/Ch2-Table-2-2-Latency-Numbers.jpeg)
 
 | Operation | Approximate time |
 |---|---|
@@ -45,6 +49,8 @@ Takeaways the book draws from this table, worth repeating before any estimation 
 - A cross-data-center round trip costs real time. Expect it, and design around it.
 
 ## Availability numbers (the "nines")
+
+![Table 2-3, the book's own availability nines table](../Images/Ch2-Table-2-3-Availability-Nines.jpeg)
 
 | Availability | Downtime per year | Downtime per month | Downtime per day |
 |---|---|---|---|

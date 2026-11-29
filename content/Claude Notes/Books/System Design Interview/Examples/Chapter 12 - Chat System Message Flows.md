@@ -5,6 +5,8 @@ tags: [book-notes, worked-example, system-design, chat-system, websocket]
 
 # Worked example: connecting, messaging, and presence
 
+![Figure 12-5, the book's own WebSocket handshake diagram](../Images/Ch12-Figure-12-5-WebSocket-Handshake.jpeg)
+
 ## Why WebSocket wins over polling and long polling
 
 | Technique | How it works | Main weakness |
@@ -14,6 +16,10 @@ tags: [book-notes, worked-example, system-design, chat-system, websocket]
 | WebSocket | One persistent, bidirectional connection, upgraded from an initial HTTP handshake | Requires careful persistent-connection management server-side, but solves every problem above at once |
 
 WebSocket works through most firewalls because it reuses ports 80/443, the same ports HTTP/HTTPS already use.
+
+## Stateless, stateful, and third-party components, reproduced
+
+![Figure 12-7, the book's own three-category architecture diagram](../Images/Ch12-Figure-12-7-Stateless-Stateful-ThirdParty.jpeg)
 
 ## Service discovery (login), reproduced
 
@@ -51,6 +57,8 @@ Because each device keeps its own counter, a phone and a laptop can be at differ
 
 ## Small group chat flow, reproduced
 
+![Figure 12-14, the book's own group chat sync queue diagram](../Images/Ch12-Figure-12-14-Group-Chat-Sync-Queue.jpeg)
+
 ```mermaid
 flowchart TD
     A[User A sends message<br/>to a 3-person group] --> B["Copied into each<br/>member's own message<br/>sync queue (inbox)"]
@@ -73,6 +81,8 @@ This "one copy per recipient's inbox" design is deliberately simple and only wor
 The book notes local IDs are sufficient, since the only ordering guarantee a user actually needs is "within this conversation," not "across the entire system."
 
 ## Online presence: heartbeat mechanism, reproduced
+
+![Figure 12-18, the book's own heartbeat diagram](../Images/Ch12-Figure-12-18-Presence-Heartbeat.jpeg)
 
 ```mermaid
 flowchart TD

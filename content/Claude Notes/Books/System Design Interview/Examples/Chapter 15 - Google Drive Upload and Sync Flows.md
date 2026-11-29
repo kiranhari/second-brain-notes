@@ -28,7 +28,11 @@ flowchart LR
 
 Each step solves exactly one concrete failure the previous step exposed, not a hypothetical one: this is the book's own "pull an all-nighter, fix the fire, worry about the next fire" narrative compressed into a diagram.
 
+![Figure 15-6, the book's own same-region vs. cross-region S3 replication diagram](../Images/Ch15-Figure-15-6-S3-Replication.jpeg)
+
 ## Block servers: splitting, compressing, encrypting, reproduced
+
+![Figure 15-11, the book's own block server pipeline diagram](../Images/Ch15-Figure-15-11-Block-Server-Pipeline.jpeg)
 
 ```mermaid
 flowchart TD
@@ -49,6 +53,12 @@ flowchart LR
 ```
 
 Only modified blocks transfer, not the whole file, directly cutting bandwidth for large, frequently edited files.
+
+## Metadata database schema, reproduced
+
+![Figure 15-13, the book's own simplified schema: user, workspace, file, file_version, block, device](../Images/Ch15-Figure-15-13-Metadata-Schema.jpeg)
+
+A version of a file is reconstructed by joining its `block` rows, in order, via `file_version_id`. `file_version` rows are append-only (read-only once written), preserving a clean revision history.
 
 ## Upload flow, both parallel requests reproduced
 

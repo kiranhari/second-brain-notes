@@ -93,6 +93,18 @@ See the full ring diagrams, add/remove walkthroughs, and the virtual-node tuning
 | Virtual nodes | Uneven partition sizes and non-uniform key distribution | More memory to store virtual-node metadata per server |
 | Anticlockwise affected-range rule | Knowing exactly which keys to redistribute on a membership change | None; this is a property of the ring, not an added cost |
 
+## Explain it simply (the Feynman test)
+
+Imagine a circular clothesline with clothespins hanging on it, evenly spaced around the loop. Each clothespin has someone's name on it: Ana, Ben, Cara, Dev. Now imagine you have a pile of letters to deliver, and each letter also gets pinned to the line at some point, based on a number you compute from the recipient's name, like counting the letters and finding its spot going around the circle.
+
+The rule for who picks up a letter is simple: whoever's clothespin is the next one clockwise from that letter owns it. If Ana's clothespin sits right after a letter's spot, that letter is Ana's.
+
+Here's the trick that makes this clever. If Ben goes on vacation and takes his clothespin down, only the letters that were between Ben's old spot and the next clothespin before him need a new owner, they now belong to whoever's clothespin comes next clockwise. Every other letter, pinned anywhere else on the line, stays exactly where it was, with exactly the same owner as before. Nobody needs to re-sort the whole clothesline. Compare that to the old way, numbering letters 1, 2, 3... and dividing by how many people are collecting mail today: the moment that headcount changes, nearly every letter's assigned number changes too, and you have to resort almost everything.
+
+One more wrinkle: what if, by bad luck, almost all the clothespins happen to cluster together on one side of the line, leaving Dev's section of the circle way bigger than everyone else's? The fix is to give each person several clothespins, scattered around the line instead of just one, so everyone's "territory" smooths out to roughly the same size, no matter where their first clothespin happened to land.
+
+That is the entire chapter: a circular line instead of a numbered list, so adding or removing someone only disturbs their own small section, plus extra clothespins per person to keep everyone's section roughly fair.
+
 ## First-principles breakdown
 
 The entire chapter reduces to one structural idea: locality of change. Under modulo hashing, a server count change alters every key's modular result simultaneously, because N appears in the divisor for every single key's computation; there is no way to change N without touching every key's answer. Under ring hashing, a server's position only affects the narrow arc of keys physically adjacent to it on the ring; everything else's nearest-clockwise-server computation is entirely unaffected, because it was never a function of total server count in the first place.
@@ -118,7 +130,28 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 5 - Consistent Hashing Ring Walkthrough]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's own modulo-hashing failure case, the ring lookup rule, the add-server and remove-server walkthroughs, the virtual-node standard-deviation table, and a new comparison table weighing the ring against jump consistent hash, rendezvous hashing, and Maglev.
+Built: [[Chapter 5 - Consistent Hashing Ring Walkthrough]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's own modulo-hashing failure case (now paired with the book's own original figures, Figures 5-2, 5-8, 5-9, and 5-12, extracted from the EPUB), the ring lookup rule, the add-server and remove-server walkthroughs, the virtual-node standard-deviation table, and a new comparison table weighing the ring against jump consistent hash, rendezvous hashing, and Maglev.
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's idea:**
+
+1. Implement plain modulo hashing first (`hash(key) % N`), deliberately, and write a quick script that measures how many keys move when N changes by one. Seeing the actual percentage move makes the rehashing problem concrete rather than theoretical.
+2. Implement a basic ring next: a sorted list of (hash, server) pairs, and a lookup that finds the first entry clockwise from a key's hash (binary search works well here). Re-run your "how many keys move" script against the ring and confirm the dramatic difference yourself.
+3. Add virtual nodes only once you can show, with real numbers from your own test data, that the plain ring's distribution is meaningfully uneven. Tune the virtual node count against your own measured standard deviation, rather than copying the book's 100-200 figures blindly.
+4. Skip jump hash, rendezvous hashing, and Maglev for a first project. They are real, useful alternatives, but understanding one working implementation of the ring deeply is worth more early on than a shallow tour of four algorithms.
+
+**If you are rehearsing this for an actual system design interview:**
+
+1. Practice drawing the ring from memory, labeling at least 4 servers and 4 keys, and narrating the clockwise lookup rule out loud in under 60 seconds.
+2. Rehearse explaining, specifically, why adding one server only moves one key in the book's example, not why consistent hashing is "better" in the abstract. Interviewers probe for this specific mechanical understanding.
+3. Have the "uneven partitions, fixed by virtual nodes" story ready as a natural follow-up when an interviewer asks what could go wrong with the basic ring; this chapter's own two named problems are exactly the probe most interviewers reach for.
+4. If the interviewer is senior or the conversation drifts toward tradeoffs, be ready to name at least one alternative (jump hash or rendezvous hashing) and the one-sentence reason you would still default to the ring with virtual nodes for a general-purpose system.
+
+**This week's checklist:**
+- [ ] Implement a tiny ring (even 10-20 lines of code) and verify locality of change empirically, not just by reading about it.
+- [ ] Draw the ring from memory, narrating the lookup rule, at least twice.
+- [ ] Write, in one sentence, why virtual nodes are a tuning knob and not a separate correctness fix.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -132,10 +165,17 @@ Built: [[Chapter 5 - Consistent Hashing Ring Walkthrough]] in `Claude Notes/Book
 
 This chapter is a good one to revisit once you reach Chapter 6's key-value store design, since that chapter builds its own data partitioning directly on top of this ring, including virtual nodes. If you are tracking open questions across chapters in one place, this is a natural spot to cross-reference Chapter 1's "resharding data" problem and Chapter 6's partitioning section once you reach it, to see the same underlying idea solved at three different points in the book.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full ring mechanism, the two identified problems, the virtual-node fix, and the five real-world adopters from the source EPUB.
 - [x] Built a standalone worked-example note with ring diagrams and a comparison against modern alternatives not covered in the book.
+- [x] Extracted and embedded the book's own original figures alongside the Mermaid recreations.
 - [ ] When you reach Chapter 6 (key-value store), check how its partitioning scheme reuses or extends this chapter's ring and virtual-node ideas.
 - [ ] Decide whether a future "design X" chapter in this book ever calls for jump hash, rendezvous hashing, or Maglev instead of the book's default ring approach, and note why.
 
@@ -143,6 +183,13 @@ This chapter is a good one to revisit once you reach Chapter 6's key-value store
 
 - Do you want a single cross-chapter note tracking every place "the celebrity/hotspot problem" reappears across this book (Chapter 1's sharding section, this chapter's wrap-up, and likely later chapters), rather than re-explaining it locally each time?
 - Should the comparison table of ring vs. jump hash vs. rendezvous vs. Maglev live only in this chapter's worked example, or does it deserve its own standalone reference note if later chapters also reference these alternatives?
+
+## Practice
+
+- Exercises: [[Chapter 5 - Exercises]] · Answers: [[Chapter 5 - Exercises - Answers]]
+- Quiz: [[Chapter 5 - Quiz]] · Answers: [[Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] · Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch5` — see [[System Design Interview - Flashcards]]
 
 ## Video
 
@@ -176,3 +223,6 @@ This chapter is a good one to revisit once you reach Chapter 6's key-value store
 - Next: [[Chapter 6 - Design a Key-Value Store]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 5 - Consistent Hashing Ring Walkthrough]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

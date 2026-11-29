@@ -45,6 +45,14 @@ A long, alphabetized list of engineering blogs from major companies and well-kno
 - ***The Tech Resume Inside-Out*** by Gergely Orosz, focused on resume craft for technical interviews, researched directly with practicing technical recruiters and hiring managers.
 - ***Designing Data-Intensive Applications*** by Martin Kleppmann, described by the book as a must-read, deeply technical treatment of scalability, consistency, reliability, efficiency, and maintainability in data systems.
 
+## Explain it simply (the Feynman test)
+
+Think about learning to cook from a cookbook. The cookbook (this book) teaches you the core techniques, how to chop, how to sauté, how to season, using a handful of carefully chosen recipes. That is genuinely useful, and you can cook a lot of real meals with just that.
+
+But a cookbook cannot show you what a professional kitchen actually does on a busy Friday night, with 200 orders coming in, three things on fire at once, and a walk-in fridge that just broke. For that, you need to go watch real chefs, read interviews with people who run real kitchens, and see how they actually handle the chaos a cookbook can only describe in theory.
+
+That is exactly what this chapter is: instead of one more recipe, it is a list of "go watch real kitchens" recommendations, real companies' own accounts of what actually broke, what they actually built, and what they learned the hard way. The techniques you already learned from this book's recipes are what let you understand those real-kitchen stories at all; without them, the stories would just sound like noise.
+
 ## How to actually use this chapter
 
 This chapter is intentionally a map, not a lesson, so the useful next action is different from every other chapter in this book: rather than extracting more concepts from it, use it to decide where your own next reading project goes. Two natural uses for a learning vault specifically:
@@ -62,3 +70,5 @@ This chapter is intentionally a map, not a lesson, so the useful next action is 
 
 - Previous: [[Chapter 15 - Design Google Drive]]
 - MOC: [[System Design Interview - MOC]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Links: [[System Design Interview - Links]]

@@ -1,0 +1,32 @@
+---
+title: "Chapter 6 First-Principles Assignments — Answers"
+tags: [book-notes, first-principles, answers, system-design]
+---
+
+# Chapter 6 first-principles assignments — answers
+
+Assignments: [[Chapter 6 - First-Principles Assignments]].
+
+## Assignment 1: CAP theorem
+
+1. **Restated claim:** You cannot build a system spread across multiple machines that always agrees perfectly, always responds, and always survives machines losing contact with each other, all three at once.
+2. **Assumption:** Partition tolerance requires that the system keeps functioning in some form even when some machines genuinely cannot communicate with others, not merely that partitions are rare.
+3. **Ground truth:** Real networks fail: cables get cut, switches crash, data centers lose connectivity, packets get dropped. No engineering effort can guarantee a network link never breaks, which is why partition tolerance cannot be treated as an optional feature to design away.
+4. **Rebuilt argument:** If you accept that a partition will eventually happen (ground truth), then at the moment it happens, the two separated groups of machines have to decide: either stop accepting new writes on both sides until they can talk again (favoring consistency, at the cost of availability during the partition), or keep accepting writes on both sides independently (favoring availability, at the cost of the two sides temporarily disagreeing, which is an inconsistency). There is no third option that avoids making this choice once a partition is actually happening, which is why it is framed as a forced binary decision specifically during a partition, not as a permanent architectural label.
+5. **Boundary:** Different parts of the same overall system can make different choices for different data. A single application might use a CP configuration for financial balances and an AP configuration for "likes" or view counts simultaneously, as this chapter note's own exercises explore; the "choice" is really made per data type or per operation, not forced to be identical across an entire system.
+
+## Assignment 2: the quorum formula, W + R > N
+
+1. **Restated claim:** If the number of replicas you wait for on writes, plus the number you wait for on reads, is more than the total number of replicas, you are guaranteed to always read the latest write.
+2. **Assumption:** "A replica in common" specifically means a replica that was part of both the specific write quorum that acknowledged the most recent write AND the specific read quorum being queried right now, not just any replica anywhere in the system.
+3. **Ground truth (pigeonhole reasoning):** If you have N total items, and you pick a subset of size W and a separate subset of size R, and W + R is greater than N, the two subsets cannot possibly be completely disjoint, there are not enough total items for that to be mathematically possible. At least one item must be counted in both subsets.
+4. **Rebuilt argument:** The "guaranteed overlapping replica" from step 3 is specifically a replica that (a) is part of the quorum that acknowledged the most recent write, so it definitely has that latest value, and (b) is part of the current read quorum, so the read necessarily asks it. Because at least one queried replica in the read is guaranteed to be one of the replicas that already has the newest value, the read is guaranteed to see that newest value as part of its response (even if other queried replicas are still stale, the read logic uses the most recent version among the responses it gets).
+5. **Boundary where a client could still perceive apparent inconsistency:** If the read logic is implemented naively and simply returns the first response received, rather than comparing versions across all R responses and picking the latest one, a client could receive a stale value even though a fresher one was technically present among the responses, purely due to how the client-side merge logic was written, not a flaw in the quorum math itself. The formula guarantees the fresh replica is queried; it does not automatically guarantee the client correctly identifies and uses it.
+
+## Assignment 3: vector clocks and conflict detection
+
+1. **Restated claim:** By attaching a small per-server counter history to each version of data, you can reliably tell whether one version grew directly out of another, or whether two versions grew independently and conflict.
+2. **Assumption:** Each server only ever increments its own counter, and never another server's counter, so a counter value for server Si can only ever have been incremented by writes that actually passed through Si.
+3. **Ground truth:** Not every pair of things can be meaningfully ranked against each other; this is what a partial order means. Two versions are only comparable (one strictly "ahead" of the other) if one's entire counter set is greater-than-or-equal to the other's across every server; if each has some counter higher and some counter lower than the other, neither can be legitimately called "ahead," which is precisely what defines a real conflict rather than a simple sequence.
+4. **Rebuilt argument:** A single global counter can only tell you "this came after that" in one total ordering, it cannot represent "these two things happened independently, with neither coming after the other." Per-server counters capture exactly that independence: if server Sy's write and server Sz's write both only incremented their own counter from the same starting point D2, their resulting clocks genuinely do not know about each other, and the vector clock format preserves that fact instead of forcing a false single ordering onto them.
+5. **Boundary (why truncation breaks this):** Truncating old server-counter entries removes part of the exact information step 3's rule depends on: the complete per-server counter history. If an old entry for some server Sw gets dropped from a version's clock, a later comparison can no longer correctly verify whether every one of that version's counters is greater-than-or-equal to another version's, because one of the counters needed for that comparison is simply gone. The system can then mistakenly treat two versions as conflicting siblings when one was actually a true descendant (or vice versa), precisely because the mechanism from step 4 depends on having the complete counter picture, and truncation removes part of that picture to save space.

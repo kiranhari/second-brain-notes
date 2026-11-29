@@ -7,6 +7,8 @@ tags: [book-notes, worked-example, system-design, unique-id, snowflake]
 
 ## Bit layout
 
+![Figure 7-5, the book's own bit-layout diagram](../Images/Ch7-Figure-7-5-Snowflake-Bit-Layout.jpeg)
+
 ```mermaid
 flowchart LR
     Sign["Sign bit<br/>1 bit<br/>always 0"] --> TS["Timestamp<br/>41 bits<br/>ms since custom epoch"]
@@ -35,6 +37,8 @@ flowchart LR
 ```
 
 A custom epoch set close to the system's actual launch date pushes this overflow date as far out as possible. After 69 years from the epoch, the system needs a new epoch or a different ID scheme entirely.
+
+![Figure 7-2, the book's own multi-master replication diagram](../Images/Ch7-Figure-7-2-Multi-Master-Replication.jpeg)
 
 ## Four approaches, compared
 

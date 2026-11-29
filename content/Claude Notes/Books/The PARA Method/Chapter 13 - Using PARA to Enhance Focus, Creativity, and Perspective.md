@@ -80,6 +80,13 @@ The chapter closes by tying the whole idea together: by separating information a
 | Perspective — medium-term | Areas & Resources | Weekly-review questions: standards met? new resources needed? stagnant interests? | Weeks to months |
 | Perspective — long-term | Archives | Occasional, as-needed look-back | Months to years |
 
+## Explain it simply (the Feynman test)
+Think about trying to read a bedtime story while your little brother keeps buzzing in with questions from another room. You can't really listen to the story AND answer him at the same time — so you go into a quiet room, close the door, and read the story there instead. That's **focus**: don't try to do your "thinking work" in the same room where interruptions keep showing up.
+
+Now think about making a pizza. You wouldn't invent a brand-new pizza from nothing, standing in an empty kitchen — you'd want your favorite toppings already laid out on the counter so you can mix and match them. That pile of toppings you already love is **creativity's** raw material: when you've already saved the ideas that genuinely excite you, new combinations show up almost by themselves.
+
+Finally, imagine you own three different clocks: one that shows today, one that shows this month, and one that shows this whole year. You wouldn't use the year-clock to decide what to eat for lunch, and you wouldn't use the today-clock to plan your summer vacation. PARA's **perspective** is exactly this — Projects are your today-clock, Areas and Resources are your month-clock, and Archives are your year-clock, and using the right clock for the right decision is what this chapter is really about.
+
 ## First-principles breakdown
 The chapter's implicit central claim: **a single information-management system can serve three distinct cognitive needs (sustained single-task attention, generative recombination of ideas, and appropriately-scaled time horizons) because all three needs share the same underlying bottleneck — an undifferentiated, always-present stream of incoming information.**
 
@@ -117,6 +124,21 @@ flowchart TD
 - **Creativity:** `03-Resources/Obsidian and PKM` is the natural home for the "goosebumps test" — rather than saving every PKM article you come across, this chapter argues for a narrower filter: does this specific idea actually spark something, or is it just adjacent to the topic? Worth a light pass through that folder with this filter in mind next time it's reviewed.
 - **Perspective:** mapping the vault's own folders onto Forte's horizons is a useful sanity check — `01-Projects/` = hours-to-days horizon (and indeed, that's the folder reviewed via [[01-Projects/Project List]] from Chapter 11); `02-Areas/Knowledge Management` and `03-Resources/` = weeks-to-months horizon, genuinely matching how infrequently they'd need a look-in compared to active projects; `04-Archive/` (currently empty) = the months-to-years horizon, which this chapter implies is fine to leave untouched entirely until Chapter 14's "start over" moment actually arrives.
 
+## Real-world implementation guide
+Parts of this chapter are "do this" (the focus and creativity tactics) and parts are "think this way" (the horizons framing). Sequence for the week:
+
+1. **Schedule one genuine airplane-mode session on Gloss Local.** Pick a single task from the project note, turn off Wi-Fi (or go to airplane mode on your devices), and don't reconnect until that one task is finished — following Forte's own stated practice exactly.
+2. **Run the "goosebumps test" on the next five things you're about to save into `03-Resources/Obsidian and PKM`.** Save only the ones that produce a genuine reaction — curiosity, excitement, a felt pull — not the ones that are merely topically adjacent to the folder's subject.
+3. **At your next weekly review, physically separate the review into two passes.** Pass one: short-term/Projects questions only (what's active, what's time-sensitive, next steps). Pass two: medium-term/Areas and Resources questions only (am I meeting my own standard, any stagnant interests to revive). Don't let the two passes blend together.
+4. **Confirm whether the Gloss Local dev workflow (not just reading) can run fully offline.** If it can't yet, note what's blocking it — this determines whether the "secluded place" tactic is available for engineering work, not only for reading sessions.
+5. **Leave `04-Archive/` alone this week.** Per the horizons framing, it's a months-to-years timescale resource — there's no weekly-review action item for it yet, and that's expected, not a gap.
+
+Checklist for this week:
+- [ ] Run one real airplane-mode deep-work session on a Gloss Local task
+- [ ] Apply the goosebumps test to the next five Resources saves
+- [ ] Split the next weekly review into a short-term pass and a medium-term pass
+- [ ] Check whether Gloss Local's dev workflow can run fully offline
+
 ## What the book doesn't tell you — community perspective
 - **The core focus mechanism (interruption cost) is one of the better-evidenced claims in productivity writing generally.** Gloria Mark's research at UC Irvine, tracking real office workers since 2004, found it takes roughly 23 minutes on average to regain the same depth of focus after an interruption — direct support for Forte's instinct to physically separate the "input" channel from the "output" channel ([DeepZone — "The Science of Deep Work"](https://deepzone.app/blog/science-of-deep-work/)).
 - **The mere presence of a phone measurably taxes working memory, even when it's off.** A widely-cited 2017 "Brain Drain" study found that a smartphone sitting face-down and powered off still reduces available working memory and fluid intelligence compared to leaving it in another room — relevant to Forte's specific advice to go into "airplane mode," which is a weaker intervention than this research would suggest is optimal (truly removing the device, not just silencing it, appears to matter) ([Asana — "What is Deep Work?"](https://asana.com/resources/what-is-deep-work)).
@@ -129,6 +151,9 @@ The "secluded place" framing is worth testing concretely with Gloss Local: becau
 
 For the book-notes project (this very file is part of it), the "creativity" section's resonance filter is an interesting lens on the book-notes process itself: these notes are being built to be exhaustive and complete, which is a different goal from Forte's "goosebumps" curation filter — worth being aware that thoroughness and resonance-based curation are different design goals, and this project has deliberately chosen the former for this specific deliverable.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
+
 ## Practical / actionable takeaways
 - [ ] Try one literal "airplane mode" deep-work session on a Gloss Local task, following Forte's exact practice from this chapter
 - [ ] Next time `03-Resources/Obsidian and PKM` gets reviewed, apply the "goosebumps test" rather than keeping everything that's merely topically related
@@ -139,6 +164,12 @@ For the book-notes project (this very file is part of it), the "creativity" sect
 - Is there a real difference, for you, between an Obsidian-only focus session and a genuinely offline one — or does simply closing the browser tab achieve most of the same benefit without going as far as airplane mode?
 - Should `03-Resources/` have its own lighter-weight "does this spark something" filter distinct from the more systematic curation this book-notes project itself uses?
 
+## Practice
+- Exercises: [[Chapter 13 - Exercises]] · Answers: [[Chapter 13 - Exercises - Answers]]
+- Quiz: [[Chapter 13 - Quiz]] · Answers: [[Chapter 13 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 13 - First-Principles Assignments]] · Answers: [[Chapter 13 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch13` — see [[The PARA Method - Flashcards]]
+
 ## Video
 - [Tiago Forte: How to think creatively on command | Full Interview — Big Think (YouTube)](https://www.youtube.com/watch?v=uFP-MRgY7Ow) — Forte's own, more developed treatment of the divergence/convergence creative process this chapter gestures at, directly relevant to the "cultivate creativity" section above.
 
@@ -146,9 +177,6 @@ For the book-notes project (this very file is part of it), the "creativity" sect
 - [The Science of Deep Work: Why Your Brain Needs Uninterrupted Focus — DeepZone](https://deepzone.app/blog/science-of-deep-work/)
 - [Deep Work: Meaning, Benefits, and 7 Ways to Focus Today — Asana](https://asana.com/resources/what-is-deep-work)
 - [Tiago Forte | The Big Think Interview — Big Think](https://bigthink.com/series/the-big-think-interview/tiago-forte/)
-
-## Footnotes
-No numbered endnotes appear in the extracted text for this chapter — there are no footnote markers or endnote list in the source extraction for Chapter 13.
 
 ## Claude's pick — what I'd flag as most important
 1. The focus section's core move — never try to focus in the same channel information arrives through — is the single most actionable, research-backed idea in the whole chapter, and arguably in the whole book's second half.
@@ -159,3 +187,6 @@ No numbered endnotes appear in the extracted text for this chapter — there are
 - Previous: [[Chapter 12 - The Three Core Habits of Organization]]
 - Next: [[Chapter 14 - When in Doubt, Start Over]]
 - MOC: [[The PARA Method - MOC]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

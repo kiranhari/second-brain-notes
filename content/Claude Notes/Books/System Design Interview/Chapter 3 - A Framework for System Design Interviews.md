@@ -71,7 +71,7 @@ With scope established, the goal shifts to developing a high-level design and re
 
 Whether to go as granular as API endpoints and a database schema at this stage depends entirely on the problem's scope: too low-level for something as broad as "design Google's search engine," but fair game for something narrower like the backend of a multiplayer poker game. The book's advice is simply to communicate with the interviewer about the right altitude rather than assuming one.
 
-Continuing the news feed example, the high-level design splits cleanly into two flows: feed publishing, where a user's post gets written into cache and database and then populated into friends' news feeds, and news feed building, where a user's feed is assembled by aggregating friends' posts in reverse chronological order. The book defers the full mechanics of both flows to Chapter 11, since understanding exactly how they work is not required at this stage, only that you can name and diagram them.
+Continuing the news feed example, the high-level design splits cleanly into two flows: feed publishing, where a user's post gets written into cache and database and then populated into friends' news feeds (the book's own Figure 3-2 diagrams this, shown in the worked-example note below), and news feed building, where a user's feed is assembled by aggregating friends' posts in reverse chronological order. The book defers the full mechanics of both flows to Chapter 11, since understanding exactly how they work is not required at this stage, only that you can name and diagram them.
 
 ### Step 3: design deep dive
 
@@ -132,6 +132,16 @@ The book gives a rough guide, explicitly caveated as approximate and dependent o
 | 3. Deep dive | Go deep on the 1-2 components the interviewer actually cares about | Burning time on internal algorithm mechanics that do not signal system-design skill |
 | 4. Wrap up | Name bottlenecks, recap, discuss next scale curve and operations | Declaring the design finished or perfect |
 
+## Explain it simply (the Feynman test)
+
+Picture a job interview for a contractor who is going to redesign your kitchen. A bad contractor walks in, glances around, and immediately says "I'll put the sink there, knock out that wall, done." A good contractor asks you questions first: how many people cook at once, do you want a separate pantry, what's your budget, do you entertain guests often. Only after hearing your answers does the good contractor start sketching a layout, and even then, shows you the sketch and asks "does this work for you?" before ordering a single cabinet. That is Step 1 and Step 2 of this chapter, in order.
+
+Then, if you ask "tell me more about the countertop material," the contractor doesn't ramble about the entire history of quartz mining; they talk specifically about why that material suits your kitchen. That's the deep dive: answer the actual question, at the actual depth it deserves, not everything you happen to know about the topic.
+
+Finally, a good contractor doesn't walk away saying "this kitchen is now perfect forever." They say, "here's what we built, here's one thing that could still be improved if your family grows, and here's how I'd check in on it later." That's the wrap-up.
+
+None of this requires "system design" vocabulary at all. It's just: ask before you build, show your plan before you commit to it, go deep only where the client actually asked, and never claim you're completely finished.
+
 ## First-principles breakdown
 
 Underneath the book's 4-step structure is a narrower claim: a system design interview measures the quality of your reasoning process under uncertainty, not the correctness of a final artifact, because the problem is deliberately under-specified and time-boxed. This only holds because the problem has no single correct answer to converge on; if it did, process would stop mattering and the fastest correct answer would simply win, the way it does in Jimmy's classroom.
@@ -150,7 +160,27 @@ See the full decision tree, time-allocation table, and two worked tie-breakers i
 
 ## Worked example, built directly in your vault
 
-Built: [[Where Does This Go - Quick Reference]] in the book's root folder, a standalone decision aid with a Mermaid decision tree for the 4 steps, a time-allocation table for a 45-minute interview, and two worked tie-breakers (when to stop clarifying and start designing, how much depth is appropriate in the deep dive) pulled directly from the chapter's own news feed example.
+Built: [[Where Does This Go - Quick Reference]] in the book's root folder, a standalone decision aid with the book's own original Figure 3-2 (the news feed example's high-level design), a Mermaid decision tree for the 4 steps, a time-allocation table for a 45-minute interview, and two worked tie-breakers (when to stop clarifying and start designing, how much depth is appropriate in the deep dive) pulled directly from the chapter's own news feed example.
+
+## Real-world implementation guide
+
+**If you are using this chapter for a real project, not an interview:**
+
+1. Before writing any code for your next side project, force yourself through Step 1 as if an imaginary interviewer were asking: write down the exact features, the expected number of users, and the scale you're actually targeting. Most personal projects skip this and over-build or under-build as a result.
+2. Sketch the high-level design (boxes and arrows, nothing more) before opening an editor, and show it to one other person if you can, treating their questions the way the book treats an interviewer's buy-in step.
+3. Pick the one or two components actually worth getting right first (your deep dive), and consciously defer everything else, the same discipline the book asks for under time pressure.
+
+**If you are rehearsing this chapter for an actual system design interview (the primary use case):**
+
+1. Time a full mock interview, all 4 steps, against the book's own budget (3-10 / 10-15 / 10-25 / 3-5 minutes), using a prompt you have not pre-memorized.
+2. After each mock, write down exactly where you went over budget. Step 1 running long usually means you under-practiced asking questions; Step 3 running long usually means you picked the wrong component to go deep on.
+3. Practice the specific phrase patterns the book's Dos list rewards: "I'm assuming X, let me know if that's wrong," "there are two ways to do this, here are the tradeoffs," "if we had more time I'd also look at Y."
+4. Record yourself doing one mock interview and check: did you ever say or imply the design was finished or perfect? If so, that is the single easiest fixable habit from this chapter.
+
+**This week's checklist:**
+- [ ] Run one full, timed mock interview using this chapter's 4-step framework on a product not covered in this book.
+- [ ] Write down, from memory, the book's own Dos and Don'ts lists, then check them against the chapter above.
+- [ ] Practice narrating a clarifying-question exchange out loud, in the exact style of the book's news feed example.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -163,10 +193,17 @@ Built: [[Where Does This Go - Quick Reference]] in the book's root folder, a sta
 
 As you work through the rest of this book for self-study rather than live interview practice, the highest-value substitute for a real interviewer is discipline about step 1: write down your own assumptions explicitly before reading each "design X" chapter's own assumptions, the way the book's example candidate does out loud. That turns a passive read into the same clarify-then-design loop this chapter describes, and it will make the gaps between your assumptions and the book's own much more visible.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the chapter's full 4-step framework, its dos/don'ts list, and its time-allocation guide from the source EPUB.
 - [x] Built a standalone, reusable decision-tree and tie-breaker reference for practice sessions.
+- [x] Embedded the book's own original figure (Figure 3-2) into the quick-reference note.
 - [ ] Before starting each later "design X" chapter, write your own answers to the book's Step 1 clarifying questions first, then compare against the book's own assumptions.
 - [ ] Time yourself against the 45-minute budget above at least once per "design X" chapter, using a real or imagined prompt, to build a feel for the pacing.
 
@@ -174,6 +211,13 @@ As you work through the rest of this book for self-study rather than live interv
 
 - Do you want a running log of your own practice-interview timings against the 3-10 / 10-15 / 10-25 / 3-5 minute budget, to see where your own pacing habitually drifts?
 - Should the quick-reference note eventually include company-specific format notes (Google's single-round emphasis, Netflix's open-ended style, Amazon's behavioral blend), once you have a target company in mind?
+
+## Practice
+
+- Exercises: [[Chapter 3 - Exercises]] · Answers: [[Chapter 3 - Exercises - Answers]]
+- Quiz: [[Chapter 3 - Quiz]] · Answers: [[Chapter 3 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 3 - First-Principles Assignments]] · Answers: [[Chapter 3 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch3` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -193,3 +237,6 @@ As you work through the rest of this book for self-study rather than live interv
 - Next: [[Chapter 4 - Design a Rate Limiter]]
 - MOC: [[System Design Interview - MOC]]
 - Quick reference: [[Where Does This Go - Quick Reference]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

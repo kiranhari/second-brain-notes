@@ -99,6 +99,14 @@ See the full improved-design diagram, the six-step send flow, and the dedupe-che
 | Possible duplicate delivery | Event-ID-based dedupe check |
 | Notification overload annoying users | Per-channel opt-in settings plus rate limiting |
 
+## Explain it simply (the Feynman test)
+
+Imagine you run a small shop and you want to let customers know when their order is ready. Some customers want a text message, some want an email, and a few want a phone app alert. You could hire one assistant to handle all three jobs. But what if the texting service your assistant uses goes down for an hour? If that same assistant is also responsible for emails, your emails get stuck waiting behind the broken texting job too, even though email works fine.
+
+The fix is giving each job its own separate "in tray": one tray for texts, one for emails, one for app alerts. Three different helpers each only check their own tray. If the texting helper's phone breaks, the email and app-alert helpers never even notice, they just keep working from their own trays. That is exactly what separate queues per notification type buy you.
+
+Now imagine a customer gets the "order ready" text twice because your assistant's notepad had a glitch and wrote the same note down twice. You cannot promise this will literally never happen, computers and networks occasionally hiccup. So instead, you staple a unique ticket number to every note, and before sending anything, you quickly check "have I already sent a note with this exact ticket number?" If yes, you tear it up instead of sending a duplicate. You cannot prevent the glitch entirely, but you can always catch the duplicate before it reaches the customer twice.
+
 ## First-principles breakdown
 
 The deepest structural choice in this chapter is assigning one queue per notification type, not one shared queue for all notifications. This is a direct application of a principle the book has used before (Chapter 1's stateless web tier, Chapter 9's per-host crawl queues): isolate failure domains so one dependency's outage cannot propagate into unrelated dependencies. If every notification type shared a single queue, a slow or down third-party SMS provider could back up the entire queue, delaying email and push notifications that have nothing to do with the SMS outage. Splitting by type converts a shared failure domain into several independent ones, at the cost of some added operational complexity (more queues to monitor, more workers to provision per type).
@@ -124,6 +132,28 @@ flowchart LR
 
 Built: [[Chapter 10 - Notification System Flow]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the initial design and its three problems, the improved design with per-channel queues, the full six-step send flow, the dedupe-check diagram, the notification settings table, and the final design with every deep-dive component (auth, rate limiting, retry, templates, monitoring) layered in.
 
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's idea:**
+
+1. Start with one channel only (email is the easiest to test for free, via a service like Sendgrid's free tier). Get a single notification working end to end before adding a second channel.
+2. Add the dedupe check early, even for a toy project: generate a unique event ID per notification, store sent IDs (an in-memory set is fine to start), and confirm that sending the same event twice only actually delivers once.
+3. Add a second channel (SMS or push) and give it its own queue, even a simple in-process queue is enough to demonstrate the isolation principle; deliberately break the first channel (for example, use an invalid API key) and confirm the second channel keeps working.
+4. Add the opt-in/opt-out settings table before you add rate limiting; checking settings first means you never do wasted work building a notification nobody wants.
+5. If you want to go further, model delivery as a real state machine (QUEUED, SENT, DELIVERED, FAILED) as the community research describes, rather than a simple boolean, and notice how much more useful your monitoring becomes.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Practice stating, unprompted, why exactly-once delivery is not achievable in a distributed system, in under 30 seconds, and what the practical mitigation is (dedupe, not prevention).
+2. Rehearse justifying the per-channel-queue design specifically in terms of failure isolation, not just "it's more scalable," since isolation is the actual mechanism being bought.
+3. Practice tracing the six-step send flow from memory, naming every component in order.
+4. Time yourself explaining why checking a user's opt-in setting should happen before queueing, not after, tying it to the broader principle of failing fast and avoiding wasted downstream work.
+
+**This week's checklist:**
+- [ ] Narrate the six-step send flow from memory, timed.
+- [ ] If building a project: get one channel, with a working dedupe check, sending real notifications before adding a second channel.
+- [ ] Write, in one sentence, why exactly-once delivery is not achievable, in your own words.
+
 ## What the book doesn't tell you, community perspective (2025-2026)
 
 - **Deterministic idempotency keys are the standard production pattern for the dedupe check this chapter only sketches.** A commonly reported approach hashes together the event ID, user ID, and channel (sometimes also a content hash and date), writes that key to a fast store like Redis with an atomic SETNX operation and a 24-hour TTL, and treats a key collision as "already sent, discard."
@@ -136,6 +166,12 @@ Built: [[Chapter 10 - Notification System Flow]] in `Claude Notes/Books/System D
 
 This chapter's per-channel-queue pattern, and its explicit "exactly-once is unachievable, so dedupe instead" framing, are both directly reusable well beyond notifications, in any system that fans work out to multiple independent, unreliable external dependencies. If you build or maintain anything that sends outbound webhooks, syncs to multiple third-party APIs, or similarly fans out, this chapter's structure (per-destination queues, idempotency keys, bounded retries, and a dead-letter path for persistent failures) is close to a ready-made blueprint.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full initial and improved high-level designs, the six-step send flow, and every deep-dive component (reliability, templates, settings, rate limiting, retries, security, monitoring, tracking) from the source EPUB.
@@ -147,6 +183,13 @@ This chapter's per-channel-queue pattern, and its explicit "exactly-once is unac
 
 - Do you want a standalone note on "fan-out to unreliable third-party dependencies" as a general pattern, since this chapter, Chapter 9's crawler, and potentially later chapters (chat, news feed) all touch variations of the same idea?
 - Should "why exactly-once delivery is impossible" become its own short reference note, since it is a foundational distributed-systems fact the book raises here but may be assumed, not re-explained, in later chapters touching messaging?
+
+## Practice
+
+- Exercises: [[Chapter 10 - Exercises]] · Answers: [[Chapter 10 - Exercises - Answers]]
+- Quiz: [[Chapter 10 - Quiz]] · Answers: [[Chapter 10 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 10 - First-Principles Assignments]] · Answers: [[Chapter 10 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch10` — see [[System Design Interview - Flashcards]]
 
 ## Video
 
@@ -180,3 +223,6 @@ This chapter's per-channel-queue pattern, and its explicit "exactly-once is unac
 - Next: [[Chapter 11 - Design a News Feed System]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 10 - Notification System Flow]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

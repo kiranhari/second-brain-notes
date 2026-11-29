@@ -16,6 +16,8 @@ tags: [book-notes, worked-example, system-design, trie, autocomplete]
 
 ## Basic trie, without optimization
 
+![Figure 13-2, the book's own data gathering frequency table example](../Images/Ch13-Figure-13-2-Frequency-Table.jpeg)
+
 ```mermaid
 flowchart TD
     Root((root)) --> T[t]
@@ -38,6 +40,8 @@ Basic algorithm for top-k, given prefix length p, n total nodes, c children of t
 3. Sort children, take top k: O(c log c)
 
 Total: O(p) + O(c) + O(c log c). Worked example (k=2, prefix "tr"): find node "tr"; valid children are tree:10, true:35, try:29; sorted, the top 2 are true:35 and try:29.
+
+![Figure 13-8, the book's own optimized trie with cached top-k per node](../Images/Ch13-Figure-13-8-Optimized-Trie-TopK-Cache.jpeg)
 
 ## The two optimizations, and why they work
 
@@ -78,6 +82,8 @@ flowchart TD
 Additional client-side optimizations: AJAX requests (so the whole page never reloads per keystroke), browser caching of results (Google itself caches autocomplete responses for 1 hour, marked `private, max-age=3600`), and data sampling (logging only 1 in N search requests to control log volume at scale).
 
 ## Trie operations, reproduced
+
+![Figure 13-13, the book's own trie update operation diagram](../Images/Ch13-Figure-13-13-Trie-Update-Operation.jpeg)
 
 | Operation | How it works |
 |---|---|

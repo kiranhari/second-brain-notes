@@ -117,6 +117,14 @@ See the full capacity math, base62 worked conversion, and both flow diagrams in 
 | Storage for the mapping | Relational database, not an in-memory hash table | In-memory does not scale to the required data volume |
 | Read-path optimization | Cache in front of the database | Reads outnumber writes 10:1 in the book's own estimate |
 
+## Explain it simply (the Feynman test)
+
+Imagine your name is really long, "Alexandria Theodora Montgomery-Whitfield," and every time someone wants to call you, they have to say the whole thing. Annoying, right? So you give everyone a nickname instead, "Al." Now people just say "Al," and whoever's keeping track of names knows "Al" means you specifically, and nobody else.
+
+A URL shortener does exactly that for web addresses. A long, ugly web address is like your full name. The short code, like `2TX`, is the nickname. Somewhere there's a notebook (the database) that says "nickname 2TX belongs to this specific long address," so when someone types the short one, the service looks it up in the notebook and sends them to the real, long address.
+
+The clever part is how the nickname gets picked so two different long addresses never accidentally get the same nickname. One way (base62) is like a ticket-counter machine: every new long address gets the next ticket number, and that number gets written in a special alphabet (using digits, lowercase letters, and uppercase letters, 62 symbols total, instead of just 10 digits) so the ticket number becomes short. Since every ticket number is different from every other ticket number, two addresses can never clash.
+
 ## First-principles breakdown
 
 The deepest idea in this chapter is that "shorten a URL" and "assign a unique, compact identifier" are the same problem wearing different clothes, and the chapter's entire design reduces to two separable concerns: guaranteeing uniqueness (solved once, in Chapter 7, and simply imported here), and representing that unique value compactly in a constrained character set (solved here, via base62 encoding). Treating these as one combined problem, as the "hash plus collision resolution" approach effectively does, forces you to detect and repair collisions after the fact. Separating them, as base62 conversion does, means collisions become structurally impossible, since two different unique IDs can never encode to the same base62 string, and two identical IDs are never generated in the first place.
@@ -143,6 +151,28 @@ flowchart LR
 
 Built: [[Chapter 8 - URL Shortener Flow and Base62]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the book's capacity estimate, the full base62 conversion worked by hand, a side-by-side comparison of the two hash-function strategies, and both the shortening and redirect flows as diagrams, explicitly cross-linking back to Chapter 7's ID-generator worked example.
 
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's idea:**
+
+1. Build the base62 encoder first, standalone, with no database: write a function that takes an integer and returns its base62 string, and a reverse function that decodes it back. Test both directions against the book's own worked example (11157 should encode to `2TX`).
+2. Add a simple auto-incrementing ID (your language's default primary key is fine for a toy project) and wire the encoder to it: new long URL in, next ID out, base62-encode it, store the pair.
+3. Add the redirect endpoint and pick a status code deliberately: use 302 while you are testing and want every click to hit your server (so you can see it working in logs), then try switching to 301 once it works and notice your browser caching the result, exactly as the chapter describes.
+4. Only then add a cache in front of your lookup, and confirm with timing (even just print statements) that a cache hit is genuinely faster than a database round trip.
+5. Explicitly test the predictable-ID security concern from the community research: create a few short URLs in a row, and check whether you can guess the next one just by incrementing. Decide whether that matters for your use case.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Practice stating, out loud, in one sentence, why base62 conversion eliminates collisions structurally while hash-based shortening only reduces them. Interviewers listen for whether you understand the mechanism, not just the vocabulary.
+2. Time yourself explaining the 301-vs-302 tradeoff in under 30 seconds, framing it as a business tradeoff (server load vs. analytics), not just an HTTP status code fact.
+3. Practice explicitly naming which earlier chapter you are reusing and why, the way this chapter does with Chapter 7's ID generator; interviewers reward candidates who compose solutions instead of reinventing already-solved problems.
+4. Rehearse answering "how would you prevent URL enumeration" cold, since the book itself does not raise this, but a strong candidate should anticipate it.
+
+**This week's checklist:**
+- [ ] Write and test a base62 encode/decode function against the book's own worked example.
+- [ ] Narrate the 301-vs-302 tradeoff from memory, timed under 30 seconds.
+- [ ] If building a project: get long-URL-in, short-URL-out working end to end before adding caching or rate limiting.
+
 ## What the book doesn't tell you, community perspective (2025-2026)
 
 - **Predictable, sequential short codes are a real security concern the book does not raise.** If the unique ID genuinely increments sequentially before base62 encoding, codes become guessable, letting anyone scrape or enumerate the entire mapping table by walking sequential codes. A commonly reported production fix: pass the ID through a reversible, collision-free permutation (a Feistel cipher, or a library like Hashids or Sqids) before base62-encoding it, so the encoded output no longer reveals creation order.
@@ -155,6 +185,12 @@ Built: [[Chapter 8 - URL Shortener Flow and Base62]] in `Claude Notes/Books/Syst
 
 This chapter is the strongest candidate in the book so far for an actual hands-on build, since a URL shortener is small enough to implement end to end in a weekend, and doing so directly tests whether you understand how this chapter's design composes with Chapter 7's ID generator rather than treating them as separate topics. The reference repo this vault is modeled after (Backend-from-First-Principles) uses exactly this project as its own capstone, which makes this chapter's content a natural one to eventually turn into a small working code example inside this vault, not just notes.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full API design, both hash-function strategies, the complete base62 worked example, and both flows (shortening, redirecting) from the source EPUB.
@@ -166,6 +202,13 @@ This chapter is the strongest candidate in the book so far for an actual hands-o
 
 - Do you want an actual runnable code example (even a minimal one, in whatever language you are most comfortable with) added under this chapter's `Examples/` folder, going beyond the diagrams built so far?
 - Should "composability across chapters" (this chapter openly reusing Chapter 7, and pointing back to Chapters 1 and 4) become its own cross-chapter note, tracking every place one "design X" chapter explicitly builds on another?
+
+## Practice
+
+- Exercises: [[Chapter 8 - Exercises]] · Answers: [[Chapter 8 - Exercises - Answers]]
+- Quiz: [[Chapter 8 - Quiz]] · Answers: [[Chapter 8 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 8 - First-Principles Assignments]] · Answers: [[Chapter 8 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch8` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -190,3 +233,6 @@ This chapter is the strongest candidate in the book so far for an actual hands-o
 - Next: [[Chapter 9 - Design a Web Crawler]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 8 - URL Shortener Flow and Base62]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

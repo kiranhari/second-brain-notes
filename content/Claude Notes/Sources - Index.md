@@ -11,7 +11,7 @@ Books completed before this convention existed still live in `Claude Notes/Books
 
 ## Sources
 
-- [[Designing Data-Intensive Applications - MOC|Designing Data-Intensive Applications]] (book) — Martin Kleppmann & Chris Riccomini. Deep technical reference on data systems: storage engines, replication, sharding, transactions, distributed systems, batch/stream processing. *(in progress — Chapters 1-5 done of 14, each with original book figures, exercises, a tiered quiz, first-principles assignments, and flashcards; Cheat Sheet and Links note growing per chapter; MOC, Canvas, and Study Plan not yet built)*
+- [[Designing Data-Intensive Applications - MOC|Designing Data-Intensive Applications]] (book) — Martin Kleppmann & Chris Riccomini. Deep technical reference on data systems: storage engines, replication, sharding, transactions, distributed systems, batch/stream processing. *(in progress — Chapters 1-6 done of 14, each with original book figures, exercises, a tiered quiz, first-principles assignments, and flashcards; Cheat Sheet and Links note growing per chapter; MOC, Canvas, and Study Plan not yet built)*
 
 ## Folder convention for new sources
 

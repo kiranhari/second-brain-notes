@@ -168,7 +168,7 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 - Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch1` — see [[The PARA Method - Flashcards]]
 
 ## Video
-No single Tiago Forte video was verified to walk through this exact chapter's four-category framework start to finish as a standalone talk — his book-launch era interviews cover PARA more generally (often alongside *Building a Second Brain*). Rather than force an imprecise match, no video link is included here; see Chapter 3's notes for a verified link to his general PARA explainer.
+[Tiago Forte — "The PARA Method: Simplify, Organize, and Master Your Digital Life" (Talks at Google)](https://www.youtube.com/watch?v=UrmUYWOOyFg) — Forte presenting this exact book's core framework (the four categories introduced in this chapter) directly, in his own words, to a live audience.
 
 ## Sources (external, beyond the book)
 - [The PARA Method for Notes: Tiago Forte's System, Pros and Cons — The Sunrise Digest](https://www.thesunrisedigest.com/focus/para-method-notes/)

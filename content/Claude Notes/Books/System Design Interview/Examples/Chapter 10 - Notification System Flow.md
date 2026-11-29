@@ -18,6 +18,8 @@ Problems: single point of failure, hard to scale database/cache/processing indep
 
 ## Improved design, reproduced
 
+![Figure 10-10, the book's own improved design with per-channel queues](../Images/Ch10-Figure-10-10-Improved-Design.jpeg)
+
 ```mermaid
 flowchart LR
     S[Services 1 to N] --> NS[Notification servers<br/>stateless, horizontally scaled]
@@ -34,6 +36,8 @@ flowchart LR
 ```
 
 A separate queue per notification type means an outage in one third-party service (for example FCM) never blocks SMS or email delivery.
+
+![Figure 10-7, the book's own contact-info gathering flow](../Images/Ch10-Figure-10-7-Contact-Info-Gathering.jpeg)
 
 ## The six-step send flow, reproduced
 
@@ -71,6 +75,8 @@ flowchart TD
     Workers --> Monitor[Queue depth monitoring]
     Devices --> Analytics[Event tracking:<br/>open rate, click rate]
 ```
+
+![Figure 10-13, the book's own notification-state diagram, the same state-machine idea the community research section names](../Images/Ch10-Figure-10-13-Event-Tracking-States.jpeg)
 
 ## Notification settings table, reproduced
 

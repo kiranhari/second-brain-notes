@@ -100,6 +100,18 @@ See the full publishing flow, fanout service internals, hybrid-model diagram, re
 | How does a muted or privacy-restricted friend's post get excluded? | Filtering happens inside the fanout service, before data ever reaches the feed cache |
 | Where does media content live? | A CDN, separate from the feed cache entirely |
 
+## Explain it simply (the Feynman test)
+
+Picture a school bulletin board where every student can pin notes, and every other student wants to see their friends' notes in order, newest first.
+
+For a typical student with twenty friends, the easiest approach is this: the moment they pin a new note, you walk around and tape a copy of it onto twenty specific friends' personal corkboards. Later, when a friend wants to see their feed, they just look at their own corkboard, already covered in their friends' notes, no searching required. That is fanout on write: do the work once, up front, so checking later is instant.
+
+Now imagine one student is the school's most popular kid, with ten thousand "friends." Every time they pin one note, you would need to run around taping ten thousand copies onto ten thousand corkboards, for a single note. That is clearly a bad use of your time, especially since plenty of those ten thousand people rarely even check their corkboard. So for this one student, you flip the approach: you leave their notes on a single board near their own locker, and anyone who wants to see them walks over and checks it themselves, at read time, right when they actually care. That is fanout on read: do nothing up front, pay the cost only when someone actually asks.
+
+The book's actual answer mixes both: tape copies ahead of time for regular students (there are many corkboard-checks per note, so doing the work once is worth it), but leave the popular kid's notes on their own board and let people check it themselves (there would be far too many corkboards to tape onto for every single note they pin).
+
+No computer-science words needed: a corkboard, a pinned note, taping copies ahead of time versus checking one board on demand. That is the whole fanout decision.
+
 ## First-principles breakdown
 
 The push-versus-pull tradeoff in this chapter is really a question of where you pay an unavoidable cost: once, per post, regardless of who reads it (push), or repeatedly, per read, regardless of how many people ever actually look (pull). Push is a bet that most friends will eventually view most posts, making the upfront fanout cost worth paying once. That bet fails exactly in two symmetric ways: it fails for inactive users (the fanout cost is paid but never collected, since they never read it) and it fails for extremely popular posters (the fanout cost multiplies by an enormous follower count, making the single write disproportionately expensive). The hybrid model does not eliminate this tradeoff; it segments the population so each group gets the strategy that matches its own actual read/write ratio: normal users (where reads vastly outnumber the one-time publish, favoring pre-computation) and celebrities (where a single post's potential fanout cost vastly outnumbers any individual follower's chance of reading it immediately, favoring deferral).
@@ -123,7 +135,29 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 11 - News Feed Fanout Flows]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full publishing flow, the fanout service's five internal steps, a side-by-side comparison of push versus pull, the hybrid model's decision logic, the complete retrieval flow, and the five-layer cache architecture table, cross-linked to both Chapter 5 (consistent hashing) and Chapter 10 (notification system).
+Built: [[Chapter 11 - News Feed Fanout Flows]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full publishing flow, the fanout service's five internal steps, a side-by-side comparison of push versus pull, the hybrid model's decision logic, the complete retrieval flow, and the five-layer cache architecture table, each diagram paired with the book's own original figure, cross-linked to both Chapter 5 (consistent hashing) and Chapter 10 (notification system).
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's ideas:**
+
+1. Start with pure pull: build the simplest version where a feed is just a live database query joining your friends' posts, sorted by timestamp. Confirm correctness before optimizing anything.
+2. Add a news-feed cache (storing only post IDs, not full objects) only once you can point to a real, measured slowdown from that live join query.
+3. Build the fanout-on-write path only once you have more than a handful of test users and can actually feel the read-time query get slow.
+4. Deliberately skip the push/pull hybrid split for a personal project; nobody in a side project has 10,000 followers. Treat it as something to understand, not something to implement prematurely.
+5. If you want to practice the hybrid logic anyway, fake it: hardcode a tiny follower threshold (like 5) so you can exercise both code paths without needing real scale.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Since this is literally Chapter 3's worked example, practice narrating this chapter's full design, from Chapter 3's clarifying questions through the deep dive, inside the 45-minute budget from [[Where Does This Go - Quick Reference]], not just reciting the finished architecture.
+2. Rehearse stating the hotkey problem and its hybrid fix as one tight paragraph, unprompted, the way you would if an interviewer simply said "design a social media feed."
+3. Practice explaining why storing only IDs in the feed cache (not full objects) matters, in one sentence, since it is a detail many candidates skip but interviewers notice its absence.
+4. Time yourself sketching the five-layer cache architecture from memory; this is a good check of whether you actually understand the design or just remember the words "caching is important."
+
+**This week's checklist:**
+- [ ] Narrate the push-versus-pull tradeoff and the hybrid fix, unprompted, in under 90 seconds.
+- [ ] Sketch the five-layer cache architecture from memory, then check it against [[Chapter 11 - News Feed Fanout Flows]].
+- [ ] If building a project: get a correct pull-only feed working before adding any caching.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -137,10 +171,17 @@ Built: [[Chapter 11 - News Feed Fanout Flows]] in `Claude Notes/Books/System Des
 
 Since this is the exact example worked through in Chapter 3, it is worth rereading this chapter immediately after Chapter 3's own high-level sketch of it, to see concretely how a 4-step interview answer (scope, high-level design, deep dive, wrap-up) expands into the full chapter-length treatment given a full chapter's worth of time rather than a 10-15 minute high-level-design window.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted both flows (publishing, retrieval) in full, the fanout service's complete internal steps, the hybrid push/pull model, and the five-layer cache architecture from the source EPUB.
 - [x] Built a standalone worked-example note with every flow diagrammed and explicit cross-links to Chapter 5 and Chapter 10.
+- [x] Extracted and embedded the book's own original figures (fanout service, retrieval flow) alongside the Mermaid recreations.
 - [ ] Reread Chapter 3's high-level sketch of this same news feed example immediately after this chapter, to compare the interview-pace version against the full chapter-length version.
 - [ ] When this book's later chapters introduce ranking or recommendation systems (if any do), compare them against this chapter's deliberately simplified reverse-chronological sort.
 
@@ -148,6 +189,13 @@ Since this is the exact example worked through in Chapter 3, it is worth rereadi
 
 - Do you want a standalone note specifically on "write amplification" as a general distributed-systems concept, since this chapter's hotkey problem is really a write-amplification problem wearing a caching-sounding name?
 - Should feed ranking (as opposed to this chapter's reverse-chronological default) become a tracked open question for a future book or research pass, since this chapter explicitly scopes it out rather than addressing it?
+
+## Practice
+
+- Exercises: [[Chapter 11 - Exercises]] · Answers: [[Chapter 11 - Exercises - Answers]]
+- Quiz: [[Chapter 11 - Quiz]] · Answers: [[Chapter 11 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 11 - First-Principles Assignments]] · Answers: [[Chapter 11 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch11` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -172,3 +220,6 @@ Since this is the exact example worked through in Chapter 3, it is worth rereadi
 - Next: [[Chapter 12 - Design a Chat System]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 11 - News Feed Fanout Flows]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

@@ -9,6 +9,8 @@ A reusable decision reference for the five algorithms the chapter covers, reprod
 
 ## Decision tree: which algorithm fits your case
 
+![Figure 4-3, the book's own basic rate limiter concept: excess requests get a 429](../Images/Ch4-Figure-4-3-Rate-Limiter-429.jpeg)
+
 ```mermaid
 flowchart TD
     A{Do legitimate clients<br/>need to burst?} -- yes --> B[Token bucket]
@@ -31,6 +33,8 @@ flowchart TD
 
 ## Worked example: the fixed-window edge problem, reproduced
 
+![Figure 4-8, the book's own trace of allowed versus rate-limited requests over time](../Images/Ch4-Figure-4-8-Fixed-Window-Edge-Problem.jpeg)
+
 System allows 5 requests per minute, quota resets on the round minute.
 
 - Between 2:00:00 and 2:01:00: 5 requests arrive, all allowed.
@@ -52,6 +56,8 @@ requests in rolling window = requests in current window + requests in previous w
 6 is under the limit of 7, so the request is allowed. One more request in the current window would hit the limit.
 
 ## Redis implementation pattern (from the book's high-level architecture)
+
+![Figure 4-15, the book's own synchronization problem across two rate limiter instances](../Images/Ch4-Figure-4-15-Rate-Limiter-Sync-Problem.jpeg)
 
 ```mermaid
 flowchart LR

@@ -43,6 +43,27 @@ flowchart TD
     C10 --> DONE[Book's practical close:\n12-step quickstart]
 ```
 
+## Study coverage per unit
+
+Every unit below now has the full practice stack: exercises, a tiered quiz, first-principles assignments (each with a separate, spoiler-free answers file), and a shared flashcard deck.
+
+| Unit | Exercises | Quiz (M/H/VH) | First-Principles Assignments | Flashcards |
+|---|---|---|---|---|
+| Introduction | ✅ | ✅ | ✅ | 9 cards |
+| Ch.1 | ✅ | ✅ | ✅ | 9 cards |
+| Ch.2 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.3 | ✅ | ✅ | ✅ | 9 cards |
+| Ch.4 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.5 | ✅ | ✅ | ✅ | 9 cards |
+| Ch.6 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.7 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.8 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.9 | ✅ | ✅ | ✅ | 8 cards |
+| Ch.10 | ✅ | ✅ | ✅ | 8 cards |
+| Bonus | ✅ | ✅ | ✅ | 8 cards |
+
+All Practice files live in `Practice/`, one flashcard deck in `Flashcards/`, one book-wide Cheat Sheet and Links note at the folder root, plus a curated Canvas board and a Study Plan.
+
 ## Vault structure actually built
 
 ```
@@ -63,6 +84,18 @@ Claude Notes/
       Chapter 10 - The Path of Self-Expression.md
       Bonus Chapter - How to Create a Tagging System That Works.md
       Building a Second Brain - MOC.md             ← this file
+      Building a Second Brain - Cheat Sheet.md     ← one-page term/technique reference
+      Building a Second Brain - Links.md           ← every external link used, by unit
+      Building a Second Brain - Canvas.canvas      ← curated visual board
+      Building a Second Brain - Study Plan.md      ← 4-week spaced-review schedule
+      Practical Setup Guide.md
+      Use Cases Guide.md
+      Practice/
+        <Unit> - Exercises.md / - Answers.md
+        <Unit> - Quiz.md / - Answers.md
+        <Unit> - First-Principles Assignments.md / - Answers.md    (×12 units, 72 files)
+      Flashcards/
+        Building a Second Brain - Flashcards.md    ← one running deck, all 12 units tagged
       Examples/
         Example - Capture Note (Highlight).md        ← Ch.4 worked example
         Example - Progressive Summarization (4 Layers).md  ← Ch.6 worked example
@@ -84,7 +117,7 @@ Claude Notes/
 - **Ch.7**: Whether this vault needs a lightweight tagging convention yet (answered in the Bonus Chapter note: not yet — no demonstrated cross-cutting need).
 - **Ch.8**: Whether a "Hemingway Bridge" note template belongs in `05-Templates/` — worth adding if the habit sticks after a few real uses.
 - **Ch.9**: Whether to extend the vault's existing (reflection-focused) Weekly Review template with Forte's specific inbox-clearing mechanics, or keep it as-is — a deliberate choice, left open.
-- **Bonus**: If you obtain the actual bonus-chapter PDF yourself, that note should be revisited and upgraded from secondhand summary to primary-source coverage.
+- **Bonus**: Resolved — the user's own PDF was checked directly and confirmed to contain only a one-page teaser for this chapter (pointing to an external download at buildingasecondbrain.com/bonuschapter). The note's tagging-system content is secondhand by necessity and is now labeled as such; true primary-source coverage would require the user to separately download that external file.
 
 ## The recurring theme across the research
 The single most consistent thread surfaced by community research across almost every chapter is a **retrieval/reuse dependency**: nearly every technique in this book (Capture's resonance filter, PARA's actionability sort, Progressive Summarization's layers, Intermediate Packets, the four retrieval methods, even the Weekly Review's deferred processing) only delivers its promised value *if* the underlying material stays genuinely findable later — and the book's most common real-world failure mode (the "collector's fallacy," the "r/PKMS graveyard," over-highlighting) is consistently what happens when capture/input volume outpaces that retrieval guarantee. Chapter 9's closing principle — "a perfect system you don't use isn't perfect" — is the book's own best answer to this tension, even though it arrives only after ten chapters of fairly exacting system-building.
@@ -92,3 +125,8 @@ The single most consistent thread surfaced by community research across almost e
 ## Related
 - [[Books - Index]]
 - Gloss Local project: [[Project Overview]]
+- Cheat Sheet: [[Building a Second Brain - Cheat Sheet]]
+- Flashcards: [[Building a Second Brain - Flashcards]]
+- Links: [[Building a Second Brain - Links]]
+- Canvas: `Building a Second Brain - Canvas.canvas`
+- Study Plan: [[Building a Second Brain - Study Plan]]

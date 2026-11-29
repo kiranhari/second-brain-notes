@@ -69,6 +69,11 @@ He closes with a forward-looking claim about search and AI: search technology ke
 | Letting go of attachment | Digital content isn't owed the same care as physical possessions; most of it arrived uninvited | A learned, misapplied sense of duty toward digital clutter |
 | Bet on search/AI | Future retrieval will increasingly be driven by search and AI, not manual organization | The value of time spent on meticulous manual organizing |
 
+## Explain it simply (the Feynman test)
+Imagine your toy box gets so full and jumbled that you can't even open the lid anymore. You don't need to sort every single toy back into its perfect spot — you can just dump the whole box into a big bin in the closet labeled "old stuff, [today's date]," and start a fresh, empty toy box right now. Nothing got thrown away — if you ever really want that one toy again, the bin is still there, waiting. That's "digital bankruptcy": a reset button for your files that, unlike a reset button for money, never actually loses anything.
+
+The other big idea: you don't have to follow every single rule perfectly for the system to still work. It's like a swing set — you don't have to oil it every day for it to keep swinging. Some weeks you skip the oiling (skip reviewing your inbox, skip updating your list), and the swing set still works fine next time you come back to it. That's what "everything is optional" means — the system is built to survive you ignoring it for a while.
+
 ## First-principles breakdown
 The chapter's central claim, stripped of its "bankruptcy" branding: **the cost of under-organizing (a messy system) is temporary and fully recoverable, while the cost of over-investing in organizing (guilt-driven maintenance, perfectionism) is a real, ongoing drain on time and energy — so when those two risks are weighed against each other, erring toward "mess + reset later" is rational, provided retrieval stays reliable.**
 
@@ -102,6 +107,21 @@ This chapter is a low-stakes, reassuring check against the vault's current state
 - **The vault already has the exact mechanism this chapter assumes exists** (a dedicated `04-Archive/` folder, distinct from `00-Inbox/`, `01-Projects/`, `02-Areas/`, `03-Resources/`) — so if a genuine "digital bankruptcy" moment ever arrives (say, `00-Inbox/` piles up unprocessed for months), the instruction from this chapter is simple and already actionable: move everything into `04-Archive/` with today's date, rather than trying to sort it properly first.
 - **The new `01-Projects/Project List.md` built for Chapter 11 is explicitly *not* meant to be a source of guilt** per this chapter — Forte says plainly that going weeks without updating a Project List causes no catastrophe. Worth remembering the next time that file feels stale: per this exact chapter, that's fine, not a failure.
 
+## Real-world implementation guide
+This chapter is mostly "understand this and give yourself permission" rather than a build task — `04-Archive/` is already empty and the vault isn't currently in a "dumpster fire" state, so there is no reset to perform right now. The useful work this week is deciding the trigger and the mechanics in advance:
+
+1. **Write down one concrete trigger condition** for a future vault-wide reset — for example, `00-Inbox/` staying unprocessed for more than a set number of weeks, or reaching some rough item count. Put it somewhere you'll actually see it (the Project List note or this chapter's own Questions section).
+2. **Confirm the mechanical steps now, before you need them under stress:** when the trigger fires, everything moves into `04-Archive/` with today's date, and the Chapter 3 sixty-second setup is run again from scratch.
+3. **Explicitly release any guilt about `01-Projects/Project List.md` going stale.** Per this chapter, that's by design — don't let a stale list trigger an unplanned, premature reset.
+4. **Decide, in writing, whether repeated resets will ever get pruned or consolidated** — the community research below flags this as the chapter's real gap, so it's worth a one-line policy now rather than discovering the problem only after `04-Archive/` has grown large.
+
+This chapter is "understand this" more than "do this" — the checklist below is about deciding policy in advance, not performing a reset today.
+
+Checklist for this week:
+- [ ] Write down a concrete trigger condition for a future digital-bankruptcy reset
+- [ ] Confirm the reset mechanics (dated Archive folder, re-run Chapter 3 setup) are understood and ready
+- [ ] Explicitly let go of any guilt tied to a stale Project List
+
 ## What the book doesn't tell you — community perspective
 - **Forte has operationalized this exact idea as a repeatable reset ritual, not just a one-off book anecdote** — in a 2024 video and companion post, he walks through a 4-step digital reset (archive everything, clear inboxes, rebuild a project list, turn off notifications), suggesting "digital bankruptcy" is a standing practice in his own workflow, not a last-resort emergency measure ([Forte Labs — "How to Reset Your Digital Life in 4 Steps"](https://optin.fortelabs.co/posts/how-to-reset-your-digital-life-in-4-steps)).
 - **Forte has run the same idea publicly as a social challenge specifically for reading lists** — the "Read Later Bankruptcy" challenge, inviting people to archive their entire Instapaper/Pocket reading queue on the premise that "your future doesn't depend on any one piece of information," suggesting he applies this logic well beyond files and notes ([Tiago Forte / Forte Labs, X/Twitter](https://twitter.com/fortelabs/status/1259322850835525633)).
@@ -113,6 +133,9 @@ Because `04-Archive/` is currently empty, this chapter is mostly forward-looking
 
 For [[Gloss Local]] specifically, this chapter's "everything is optional" argument is worth weighing against software-engineering instincts, which often push the opposite direction (meticulous structure, consistent naming, documented decisions) — the book's advice here is explicitly about personal information management, not a codebase, so it shouldn't be read as license to let the actual Gloss Local repository get messy; the "start over" logic applies to notes and files about the project, not necessarily to its source code.
 
+## In your own words (fill this in yourself)
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique.
+
 ## Practical / actionable takeaways
 - [ ] Pre-decide the actual trigger condition for a future vault-wide "digital bankruptcy" (e.g., `00-Inbox/` exceeding some rough size or staying unprocessed for a set number of weeks), so the decision doesn't have to be made under stress later
 - [ ] Explicitly let go of any guilt about `01-Projects/Project List.md` going stale between reviews — per this chapter, that's by design, not a failure
@@ -123,6 +146,12 @@ For [[Gloss Local]] specifically, this chapter's "everything is optional" argume
 - What should the actual numeric or time-based trigger be for declaring a reset in this vault — is there a concrete threshold, or is "when it feels overwhelming" (Forte's own criterion) good enough?
 - Given the community critique that repeated unpruned resets can become their own clutter, is an occasional archive consolidation pass worth scheduling, or does that reintroduce exactly the maintenance burden this chapter is arguing against?
 
+## Practice
+- Exercises: [[Chapter 14 - Exercises]] · Answers: [[Chapter 14 - Exercises - Answers]]
+- Quiz: [[Chapter 14 - Quiz]] · Answers: [[Chapter 14 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 14 - First-Principles Assignments]] · Answers: [[Chapter 14 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch14` — see [[The PARA Method - Flashcards]]
+
 ## Video
 - [Is Your Digital Life a Mess? Here's How to Reset It in 4 Steps — Tiago Forte (YouTube)](https://www.youtube.com/watch?v=8liy5_Z4zEs) — Forte's own video walkthrough of the reset ritual this chapter describes in text, including archiving everything, clearing inboxes, and rebuilding a project list.
 
@@ -130,9 +159,6 @@ For [[Gloss Local]] specifically, this chapter's "everything is optional" argume
 - [How to Reset Your Digital Life in 4 Steps — Forte Labs](https://optin.fortelabs.co/posts/how-to-reset-your-digital-life-in-4-steps)
 - [Tiago Forte — "Read Later Bankruptcy" challenge (X/Twitter)](https://twitter.com/fortelabs/status/1259322850835525633?lang=en)
 - [Taming the Digital Beast: Tiago Forte's PARA Method for the Modern Mind — Ocean Blue, Medium](https://mr-oceanblue.medium.com/taming-the-digital-beast-tiago-fortes-para-method-for-the-modern-mind-e41882a3d523)
-
-## Footnotes
-No numbered endnotes appear in the extracted text for this chapter — there are no footnote markers or endnote list in the source extraction for Chapter 14.
 
 ## Claude's pick — what I'd flag as most important
 1. The single most liberating idea in the chapter is the asymmetry claim: unlike financial bankruptcy, digital bankruptcy has no real downside, because nothing is actually destroyed — only archived. That reframing alone is worth more than most organizing advice in the book.
@@ -143,3 +169,6 @@ No numbered endnotes appear in the extracted text for this chapter — there are
 - Previous: [[Chapter 13 - Using PARA to Enhance Focus, Creativity, and Perspective]]
 - Next: [[Chapter 15 - Organizing as Personal Growth]]
 - MOC: [[The PARA Method - MOC]]
+- Cheat Sheet: [[The PARA Method - Cheat Sheet]]
+- Flashcards: [[The PARA Method - Flashcards]]
+- Links: [[The PARA Method - Links]]

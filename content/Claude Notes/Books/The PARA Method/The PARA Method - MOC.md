@@ -33,30 +33,83 @@ The book's own back matter, "Bonus: PARA Frequently Asked Questions," is just a 
 ```mermaid
 flowchart TD
     I0[Intro: read Ch 1-5,\nthen stop] --> C1[Ch.1 Four categories]
-    C1 --> C2[Ch.2 Why Projects matter most]
-    C1 --> C3[Ch.3 60-second setup]
-    C3 --> C4[Ch.4 Five setup tips]
-    C3 --> C5[Ch.5 Weekly maintenance]
-    C1 --> C6[Ch.6 Projects vs Areas]
-    C6 --> C7[Ch.7 Areas vs Resources]
-    C4 --> C8[Ch.8 Multiple platforms]
-    C5 --> C9[Ch.9 Keep info flowing]
+    subgraph PI["Part I — Fundamentals"]
+        C1
+        C2[Ch.2 Why Projects matter most]
+        C3[Ch.3 60-second setup]
+        C4[Ch.4 Five setup tips]
+        C5[Ch.5 Weekly maintenance]
+    end
+    subgraph PII["Part II — Playbook"]
+        C6[Ch.6 Projects vs Areas]
+        C7[Ch.7 Areas vs Resources]
+        C8[Ch.8 Multiple platforms]
+        C9[Ch.9 Keep info flowing]
+        C10[Ch.10 Using PARA with a team]
+    end
+    subgraph PIII["Part III — Deep Dives"]
+        C11[Ch.11 Project List]
+        C12[Ch.12 Three core habits]
+        C13[Ch.13 Focus, creativity, perspective]
+        C14[Ch.14 When in doubt, start over]
+        C15[Ch.15 Organizing as personal growth]
+    end
+    C1 --> C2
+    C1 --> C3
+    C3 --> C4
+    C3 --> C5
+    C1 --> C6
+    C6 --> C7
+    C4 --> C8
+    C5 --> C9
     C7 --> C9
-    C8 --> C10[Ch.10 Using PARA with a team]
-    C6 --> C11[Ch.11 Project List]
+    C8 --> C10
+    C6 --> C11
     C2 --> C11
-    C5 --> C12[Ch.12 Three core habits]
+    C5 --> C12
     C9 --> C12
     C11 --> C12
-    C1 --> C13[Ch.13 Focus, creativity, perspective]
-    C12 --> C14[Ch.14 When in doubt, start over]
+    C1 --> C13
+    C12 --> C14
     C9 --> C14
-    C11 --> C15[Ch.15 Organizing as personal growth]
+    C11 --> C15
     C12 --> C15
     C13 --> C15
     C14 --> C15
 ```
 *Ch.1 is the only true prerequisite — everything else assumes the four categories. Ch.6/7 (the two "stress test" chapters) and Ch.11 (the Project List) are the load-bearing chapters most of Part III leans on. Ch.15 is the explicit closing synthesis, pulling together Ch.11's honesty, Ch.12's habits, Ch.13's mental-tools framing, and Ch.14's permission to reset.*
+
+## Shared artifacts
+
+- [[The PARA Method - Cheat Sheet]] — one dense, scannable page: every named term/concept across all 16 chapters, organized by Part, plus an "if you're trying to do X, see Y" lookup table.
+- [[The PARA Method - Flashcards]] — a running Obsidian Spaced Repetition deck (8-15 cards per chapter, tagged `#flashcards/para-method/chN`), for drilling definitions and chapter-core-claims over time.
+- [[The PARA Method - Links]] — every external link cited across all 16 notes' Sources/Video sections, de-duplicated and organized by chapter.
+- [[The PARA Method - Canvas]] — a curated JSON Canvas board grouping the MOC, all 16 unit notes, the three artifacts above, and the two standalone guides, laid out by Part.
+- Study Plan — not yet built; will be linked here once it exists (separate step, to be discussed with the user directly).
+
+## Study coverage overview
+
+| Unit | Exercises | Quiz questions | First-Principles Assignments |
+|---|---|---|---|
+| Introduction | 4 | 6 | — (Introduction has no FPA set) |
+| Chapter 1 | 5 | 8 | 4 |
+| Chapter 2 | 5 | 8 | 4 |
+| Chapter 3 | 5 | 8 | 4 |
+| Chapter 4 | 6 | 9 | 5 |
+| Chapter 5 | 5 | 9 | 5 |
+| Chapter 6 | 5 | 9 | 5 |
+| Chapter 7 | 5 | 9 | 5 |
+| Chapter 8 | 6 | 9 | 4 |
+| Chapter 9 | 6 | 9 | 4 |
+| Chapter 10 | 6 | 9 | 4 |
+| Chapter 11 | 6 | 9 | 4 |
+| Chapter 12 | 5 | 10 | 5 |
+| Chapter 13 | 5 | 10 | 3 |
+| Chapter 14 | 5 | 10 | 4 |
+| Chapter 15 | 5 | 10 | 4 |
+| **Total** | **79** | **142** | **64** |
+
+Every unit's Answers files live alongside the question files in `Practice/`, one Answers file per question file.
 
 ## Vault structure this project touched
 ```
@@ -127,3 +180,9 @@ This MOC synthesizes research already cited in full within each chapter note —
 - Cross-reference (Obsidian-specific PARA implementation): [[Obsidian Second Brain - MOC]]
 - Decision tree: [[Where Does This Go - Quick Reference]]
 - Live artifact: [[01-Projects/Project List]]
+- [[The PARA Method - Cheat Sheet]]
+- [[The PARA Method - Flashcards]]
+- [[The PARA Method - Links]]
+- [[The PARA Method - Canvas]]
+- [[Practical PARA Action Plan]]
+- [[PARA Use Cases Guide]]

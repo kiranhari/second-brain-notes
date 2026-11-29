@@ -9,6 +9,8 @@ Reproduces the book's own ring walkthrough as diagrams, plus the virtual-node tu
 
 ## The problem: plain modulo hashing breaks on resize
 
+![Figure 5-2, the book's own modulo-hashing key-to-server table](../Images/Ch5-Figure-5-2-Modulo-Hashing-Problem.jpeg)
+
 With 4 servers, `serverIndex = hash(key) % 4`. If server 1 goes offline, the pool size drops to 3, and `hash(key) % 3` reshuffles almost every key, not just the ones that lived on server 1.
 
 ```mermaid
@@ -56,6 +58,8 @@ key0 lands just before server 0, so it belongs to server 0. key1 belongs to serv
 
 ## Add a server: only one key moves
 
+![Figure 5-8, the book's own add-server diagram](../Images/Ch5-Figure-5-8-Add-Server-On-Ring.jpeg)
+
 ```mermaid
 flowchart LR
     Before["Before: key0 -> server 0"] --> After["After server 4 inserted<br/>between key0 and server 0:<br/>key0 -> server 4"]
@@ -64,6 +68,8 @@ flowchart LR
 key1, key2, and key3 stay exactly where they were. Only the keys sitting between the new server and the next server clockwise get redistributed.
 
 ## Remove a server: only its keys move
+
+![Figure 5-9, the book's own remove-server diagram](../Images/Ch5-Figure-5-9-Remove-Server-On-Ring.jpeg)
 
 ```mermaid
 flowchart LR
@@ -76,6 +82,8 @@ flowchart LR
 |---|---|---|
 | Uneven partition sizes | One server's share of the ring can be far larger or smaller than another's, purely from where servers happened to land | Virtual nodes: each physical server gets many points on the ring, not one |
 | Non-uniform key distribution | Most keys can land near one server by chance, leaving others nearly empty | Same fix: more points per server smooths out the unlucky clustering |
+
+![Figure 5-12, the book's own virtual-node ring diagram](../Images/Ch5-Figure-5-12-Virtual-Nodes.jpeg)
 
 ## Virtual node count versus balance (reproduced from the book's cited research)
 

@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {"id": "moc", "type": "file", "file": "Claude Notes/Books/The PARA Method/The PARA Method - MOC.md", "x": 1200, "y": -220, "width": 400, "height": 120, "color": "1"},
+
+    {"id": "group-p1", "type": "group", "label": "Part I: Fundamentals", "x": 0, "y": 0, "width": 920, "height": 600, "color": "4"},
+    {"id": "intro", "type": "file", "file": "Claude Notes/Books/The PARA Method/Introduction - How to Read This Book.md", "x": 40, "y": 80, "width": 400, "height": 120},
+    {"id": "ch1", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 1 - Introducing PARA.md", "x": 480, "y": 80, "width": 400, "height": 120},
+    {"id": "ch2", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 2 - The Power of Organizing by Project.md", "x": 40, "y": 240, "width": 400, "height": 120},
+    {"id": "ch3", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 3 - The Sixty-Second PARA Setup Guide.md", "x": 480, "y": 240, "width": 400, "height": 120},
+    {"id": "ch4", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 4 - Five Key Tips for Making Organizing Easy.md", "x": 40, "y": 400, "width": 400, "height": 120},
+    {"id": "ch5", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 5 - How to Maintain Your PARA System.md", "x": 480, "y": 400, "width": 400, "height": 120},
+
+    {"id": "group-p2", "type": "group", "label": "Part II: Playbook", "x": 1200, "y": 0, "width": 920, "height": 600, "color": "5"},
+    {"id": "ch6", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 6 - How to Distinguish between Projects and Areas.md", "x": 1240, "y": 80, "width": 400, "height": 120},
+    {"id": "ch7", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 7 - How to Distinguish between Areas and Resources.md", "x": 1680, "y": 80, "width": 400, "height": 120},
+    {"id": "ch8", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 8 - Extending PARA across Multiple Platforms.md", "x": 1240, "y": 240, "width": 400, "height": 120},
+    {"id": "ch9", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 9 - Keep Information Flowing.md", "x": 1680, "y": 240, "width": 400, "height": 120},
+    {"id": "ch10", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 10 - Using PARA with a Team.md", "x": 1240, "y": 400, "width": 400, "height": 120},
+
+    {"id": "group-p3", "type": "group", "label": "Part III: Deep Dives", "x": 2400, "y": 0, "width": 920, "height": 600, "color": "6"},
+    {"id": "ch11", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 11 - Creating a Project List.md", "x": 2440, "y": 80, "width": 400, "height": 120},
+    {"id": "ch12", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 12 - The Three Core Habits of Organization.md", "x": 2880, "y": 80, "width": 400, "height": 120},
+    {"id": "ch13", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 13 - Using PARA to Enhance Focus, Creativity, and Perspective.md", "x": 2440, "y": 240, "width": 400, "height": 120},
+    {"id": "ch14", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 14 - When in Doubt, Start Over.md", "x": 2880, "y": 240, "width": 400, "height": 120},
+    {"id": "ch15", "type": "file", "file": "Claude Notes/Books/The PARA Method/Chapter 15 - Organizing as Personal Growth.md", "x": 2440, "y": 400, "width": 400, "height": 120},
+
+    {"id": "group-guides", "type": "group", "label": "Guides & Trackers", "x": 600, "y": 700, "width": 920, "height": 600, "color": "3"},
+    {"id": "cheatsheet", "type": "file", "file": "Claude Notes/Books/The PARA Method/The PARA Method - Cheat Sheet.md", "x": 640, "y": 780, "width": 400, "height": 120},
+    {"id": "flashcards", "type": "file", "file": "Claude Notes/Books/The PARA Method/Flashcards/The PARA Method - Flashcards.md", "x": 1080, "y": 780, "width": 400, "height": 120},
+    {"id": "links", "type": "file", "file": "Claude Notes/Books/The PARA Method/The PARA Method - Links.md", "x": 640, "y": 940, "width": 400, "height": 120},
+    {"id": "actionplan", "type": "file", "file": "Claude Notes/Books/The PARA Method/Practical PARA Action Plan.md", "x": 1080, "y": 940, "width": 400, "height": 120},
+    {"id": "usecases", "type": "file", "file": "Claude Notes/Books/The PARA Method/PARA Use Cases Guide.md", "x": 640, "y": 1100, "width": 400, "height": 120}
+  ],
+  "edges": [
+    {"id": "e-moc-intro", "fromNode": "moc", "fromSide": "bottom", "toNode": "intro", "toSide": "top"},
+    {"id": "e-moc-ch6", "fromNode": "moc", "fromSide": "bottom", "toNode": "ch6", "toSide": "top"},
+    {"id": "e-moc-ch11", "fromNode": "moc", "fromSide": "bottom", "toNode": "ch11", "toSide": "top"},
+    {"id": "e-moc-cheatsheet", "fromNode": "moc", "fromSide": "bottom", "toNode": "cheatsheet", "toSide": "top"},
+
+    {"id": "e-intro-ch1", "fromNode": "intro", "fromSide": "right", "toNode": "ch1", "toSide": "left"},
+    {"id": "e-ch1-ch2", "fromNode": "ch1", "fromSide": "bottom", "toNode": "ch2", "toSide": "top"},
+    {"id": "e-ch2-ch3", "fromNode": "ch2", "fromSide": "right", "toNode": "ch3", "toSide": "left"},
+    {"id": "e-ch3-ch4", "fromNode": "ch3", "fromSide": "bottom", "toNode": "ch4", "toSide": "top"},
+    {"id": "e-ch4-ch5", "fromNode": "ch4", "fromSide": "right", "toNode": "ch5", "toSide": "left"},
+
+    {"id": "e-ch6-ch7", "fromNode": "ch6", "fromSide": "right", "toNode": "ch7", "toSide": "left"},
+    {"id": "e-ch7-ch8", "fromNode": "ch7", "fromSide": "bottom", "toNode": "ch8", "toSide": "top"},
+    {"id": "e-ch8-ch9", "fromNode": "ch8", "fromSide": "right", "toNode": "ch9", "toSide": "left"},
+    {"id": "e-ch9-ch10", "fromNode": "ch9", "fromSide": "bottom", "toNode": "ch10", "toSide": "top"},
+
+    {"id": "e-ch11-ch12", "fromNode": "ch11", "fromSide": "right", "toNode": "ch12", "toSide": "left"},
+    {"id": "e-ch12-ch13", "fromNode": "ch12", "fromSide": "bottom", "toNode": "ch13", "toSide": "top"},
+    {"id": "e-ch13-ch14", "fromNode": "ch13", "fromSide": "right", "toNode": "ch14", "toSide": "left"},
+    {"id": "e-ch14-ch15", "fromNode": "ch14", "fromSide": "bottom", "toNode": "ch15", "toSide": "top"}
+  ]
+}

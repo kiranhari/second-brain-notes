@@ -207,3 +207,40 @@ What is the difference between a message queue and a topic?::A queue delivers a 
 Name one real advantage a message broker has over direct RPC.::Any one of: buffers against an unavailable recipient, auto-redelivers to a crashed consumer, removes the need for service discovery, fans out to multiple recipients, or decouples sender from receiver.
 
 What is the actor model, and why does location transparency work better in it than in RPC?::A concurrency model of isolated actors with private state, communicating via async messages; it already assumes messages can be lost even locally, so remote messaging isn't hiding a difference that doesn't otherwise exist.
+
+## Chapter 6 - Replication
+#flashcards/ddia/ch6
+
+What is the difference between the leader and followers in single-leader replication?
+?
+The leader is the only replica that accepts writes. Followers apply the leader's replication stream and are read-only from the client's point of view.
+
+What is the difference between synchronous and asynchronous replication?::Synchronous: the leader waits for follower confirmation before reporting success. Asynchronous: the leader doesn't wait.
+
+Why does full synchronous replication to all followers not scale?::Any one follower becoming slow or unavailable would block every write, since the leader must wait for all of them to confirm.
+
+What is split brain, and why is it dangerous?::Two nodes both believing they are the leader at once; if both accept writes with no conflict resolution, data is likely to be lost or corrupted.
+
+What is eventual consistency?::The property that replicas converge to the same state if writes stop and enough time passes; "eventually" has no fixed bound.
+
+Name the three consistency guarantees the chapter uses to describe replication-lag anomalies.::Read-your-writes consistency, monotonic reads, and consistent prefix reads.
+
+What makes two writes "concurrent," per the chapter's precise definition?::Neither write was aware of, or built upon, the other at the time it was made; wall-clock timing doesn't matter.
+
+What does "last write wins" actually do when writes are concurrent?::Randomly picks one write as the winner (by timestamp) and silently discards the other, even though both were successfully processed.
+
+What is the biggest downside of multi-leader replication, per the chapter?::It cannot enforce cross-record invariants, like global uniqueness or a non-negative balance, since independent leaders can't coordinate before accepting writes.
+
+What is a sync engine?::A library that captures local edits, sends them to collaborators (or stores them offline), and merges incoming changes into the local copy.
+
+What is the key difference between CRDTs and operational transformation (OT) for merging concurrent edits?
+?
+OT tracks numeric positions and must transform later operations' indexes to account for earlier concurrent ones. CRDTs anchor operations to unique, immutable IDs, so no transformation step is needed.
+
+What is the quorum condition for leaderless replication, and what does it guarantee?::w + r > n; it guarantees every read overlaps with at least one replica that has seen the most recent successful write.
+
+Name the three mechanisms a leaderless datastore uses to catch a replica back up.::Read repair, hinted handoff, and anti-entropy.
+
+Why is a leaderless system often more resilient to gray failures than a single-leader system?::It doesn't distinguish the normal case from the failure case; querying multiple replicas in parallel already handles a slow node the same way it handles a healthy one.
+
+What is a version vector, and why is it needed with multiple replicas?::A per-replica, per-key set of version numbers; a single shared counter can't tell which replica's writes a value reflects once multiple replicas accept writes concurrently.

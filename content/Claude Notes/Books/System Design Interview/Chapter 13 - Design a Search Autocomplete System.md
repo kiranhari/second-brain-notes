@@ -109,6 +109,14 @@ See the full trie diagrams, complexity breakdown, data-gathering pipeline, and s
 | How is unwanted content removed? | A filter layer in front of the cache, for immediate effect, plus asynchronous removal from the underlying data for the next rebuild |
 | How does sharding avoid lopsided shards? | A shard map manager informed by real historical query-volume distribution, not naive equal letter ranges |
 
+## Explain it simply (the Feynman test)
+
+Picture a librarian who wants to help you finish typing a book title before you even finish the sentence. The slow way: every time you type a letter, the librarian runs through every single book in the whole library, checking which ones start with what you typed so far, then sorts them by popularity, then shows you the top five. That takes forever once the library gets big.
+
+Here is the clever fix: imagine a hallway with doors labeled by letter. Behind door "T" is another hallway with doors for the second letter, and so on, all the way down. Walking straight to the right doorway (instead of searching every book) is already much faster. But the real trick is this: next to every single door in the whole building, the librarian has already taped up a sticky note listing "the five most popular books that start with everything typed so far." You do not even need to open any doors and look around. You just read the sticky note taped right where you are standing. That sticky note costs the librarian a lot of extra paper and tape (memory), but it means you get your answer instantly, which is worth far more than saving paper.
+
+Those sticky notes do not update themselves every second, though. Once a week, overnight, someone redoes all of them based on everything people searched that week. If a book suddenly goes viral on Tuesday, your sticky notes will not know that until the next weekly update, there is simply no fast way to redo every single sticky note in the whole building instantly. That is the one honest limitation: instant lookups, but not instant freshness.
+
 ## First-principles breakdown
 
 The chapter's two trie optimizations are really one single idea applied twice: move cost from query time to a time you control (a scheduled rebuild), because query-time latency is the thing users actually feel, while rebuild-time cost is invisible to them as long as it finishes before the next scheduled rebuild is due. Capping prefix length bounds the cost of the "find the node" step; caching top-k per node moves the cost of "compute the answer" entirely out of the read path and into the (infrequent) write path. Both trades are only worth making because the chapter's own requirements explicitly rank fast response time above nearly everything else, a priority this book has made explicit in exactly the terms it uses here: trading space for time is worth it specifically because the problem has decided speed matters more than memory efficiency.
@@ -131,7 +139,29 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 13 - Autocomplete Trie Walkthrough]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the capacity math, the basic and optimized trie diagrams with full complexity analysis, the data-gathering pipeline, the improved query service flow, all three trie operations (create, update, delete), and the sharding pitfall with its shard-map-manager fix, cross-linked to Chapter 6's key-value store.
+Built: [[Chapter 13 - Autocomplete Trie Walkthrough]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the capacity math, the basic and optimized trie diagrams with full complexity analysis, the data-gathering pipeline, the improved query service flow, all three trie operations (create, update, delete), and the sharding pitfall with its shard-map-manager fix, each diagram paired with the book's own original figure, cross-linked to Chapter 6's key-value store.
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's ideas:**
+
+1. Start with the naive version: a database table of query strings and counts, queried with `ORDER BY frequency DESC LIMIT 5 WHERE query LIKE 'prefix%'`. Confirm it works before optimizing anything.
+2. Build a basic trie in memory (no caching optimization yet) only once you have a real, measured reason the database approach is too slow for your use case.
+3. Add the top-k-per-node caching optimization only after you can state, out loud, exactly which step (find-node or traverse-and-sort) is actually the bottleneck in your own basic trie.
+4. Skip the full batch pipeline (analytics logs, aggregators, scheduled workers) entirely for a personal project; a simple script that rebuilds your trie from a database query on a cron job captures the same idea at a fraction of the complexity.
+5. Deliberately do not attempt the real-time trending case; the book itself says this needs different tooling, and building it is a distraction from the chapter's actual lesson.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Rehearse deriving the O(p) + O(c) + O(c log c) complexity from scratch, then deriving how each optimization collapses it to O(1), without looking at your notes.
+2. Practice explaining the space-for-time tradeoff as a general principle, not just as a trie-specific trick; interviewers reward candidates who can name the pattern, not just apply it once.
+3. Rehearse your answer to "how would you support trending/real-time queries" specifically, since the book flags this as a common, harder follow-up; a strong answer names the streaming-system category (Kafka, Spark Streaming) without needing deep expertise in any one of them.
+4. Time yourself sketching the sharding pitfall (naive letter ranges) and its fix (a shard map manager informed by real data) as a two-minute mini-answer.
+
+**This week's checklist:**
+- [ ] Derive the full complexity reduction, O(p)+O(c)+O(c log c) to O(1), from memory, on paper.
+- [ ] Rehearse the "how would you support trending queries" follow-up answer out loud.
+- [ ] If building a project: implement a basic in-memory trie and confirm it returns correct top-k results for a handful of test queries.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -145,10 +175,17 @@ Built: [[Chapter 13 - Autocomplete Trie Walkthrough]] in `Claude Notes/Books/Sys
 
 The space-for-time tradeoff this chapter makes so explicit is worth treating as a reusable mental test for any future design question in this book, or elsewhere: identify which side of a system actually feels latency (usually the read/query path) and which side can tolerate being slower as long as it eventually finishes (usually a background job or scheduled rebuild), then deliberately push cost toward the side that can absorb it.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full basic and optimized trie algorithms with complete complexity analysis, the redesigned data-gathering pipeline, the improved query service, all three trie operations, and the sharding pitfall from the source EPUB.
 - [x] Built a standalone worked-example note with every diagram and the full complexity breakdown, cross-linked to Chapter 6's key-value store.
+- [x] Extracted and embedded the book's own original figures (frequency table, optimized trie, update operation) alongside the Mermaid recreations.
 - [ ] Compare this chapter's custom-trie approach against Elasticsearch's completion suggester for a hypothetical project of your own, using the hybrid "trie for the head, search backend for the tail" pattern from the community research as the deciding framework.
 - [ ] Revisit this chapter once you have more exposure to streaming systems (Kafka, Spark Streaming), specifically to understand why they are structurally necessary for the real-time case this chapter explicitly declines to solve.
 
@@ -156,6 +193,13 @@ The space-for-time tradeoff this chapter makes so explicit is worth treating as 
 
 - Do you want a standalone note on "space-for-time tradeoffs across this book" tracking every chapter that makes this trade explicitly (this chapter's per-node caching, Chapter 6's Merkle trees, Chapter 9's Bloom filters), since the pattern keeps recurring under different names?
 - Should streaming systems (Kafka, Spark Streaming, Storm) get their own placeholder note now, flagged as "referenced but not explained" in this book, to revisit once you study them properly elsewhere?
+
+## Practice
+
+- Exercises: [[Chapter 13 - Exercises]] · Answers: [[Chapter 13 - Exercises - Answers]]
+- Quiz: [[Chapter 13 - Quiz]] · Answers: [[Chapter 13 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 13 - First-Principles Assignments]] · Answers: [[Chapter 13 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch13` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -187,3 +231,6 @@ The space-for-time tradeoff this chapter makes so explicit is worth treating as 
 - Next: [[Chapter 14 - Design YouTube]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 13 - Autocomplete Trie Walkthrough]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

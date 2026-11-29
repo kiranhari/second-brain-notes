@@ -108,6 +108,9 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 - Quiz: [[Introduction - Quiz]] · Answers: [[Introduction - Quiz - Answers]]
 - Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/intro` — see [[The PARA Method - Flashcards]]
 
+## Video
+[Tiago Forte — "The PARA Method: Simplify, Organize, and Master Your Digital Life" (Talks at Google)](https://www.youtube.com/watch?v=UrmUYWOOyFg) — Forte introducing the book and its structure in his own words; a good companion to this introduction specifically.
+
 ## Sources (external, beyond the book)
 _No external sources were needed for this short framing chapter — see [[Chapter 1 - Introducing PARA]] for sourced community research on the system itself._
 

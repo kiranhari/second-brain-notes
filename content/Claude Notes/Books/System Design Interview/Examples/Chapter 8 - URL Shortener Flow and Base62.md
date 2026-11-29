@@ -41,12 +41,16 @@ Result: `[2, T, X]` to `2TX`, so the short URL is `https://tinyurl.com/2TX`.
 
 ## Two hash-function strategies, compared
 
+![Table 8-3, the book's own side-by-side comparison](../Images/Ch8-Table-8-3-Strategy-Comparison.jpeg)
+
 | Approach | How it works | Pros | Cons |
 |---|---|---|---|
 | Hash + collision resolution | Hash the long URL (CRC32/MD5/SHA-1), take the first 7 characters, append a fixed string and rehash on collision | No separate ID generator needed; same URL can hash deterministically | Checking for an existing shortURL on every write is expensive; needs a Bloom filter to stay fast |
 | Base62 conversion | Generate a globally unique numeric ID (Chapter 7's ID generator), then encode that ID in base62 | Zero collisions by construction; no retry loop | Depends on a working distributed unique ID generator |
 
 The book settles on base62 conversion for its own design.
+
+![Figure 8-5, the book's own collision-resolution flow for the hash-based strategy](../Images/Ch8-Figure-8-5-Hash-Collision-Resolution.jpeg)
 
 ## URL shortening flow, reproduced
 

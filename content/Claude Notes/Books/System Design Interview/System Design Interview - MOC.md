@@ -7,15 +7,16 @@ tags: [moc, book-notes, system-design]
 
 *System Design Interview: An Insider's Guide, Second Edition* by Alex Xu. Complete: Chapters 1-16.
 
-> [!note] Format upgrade in progress
-> Chapter 1 has been upgraded to the current book-to-obsidian-notes format: a Feynman-style "Explain it simply" section, a real-world implementation guide, an "in your own words" recall prompt, original book figures embedded alongside the Mermaid diagrams, and full Practice artifacts (exercises, a tiered quiz, first-principles assignments, each with separate answer files) plus entries in the book-wide [[System Design Interview - Cheat Sheet|Cheat Sheet]], [[System Design Interview - Flashcards|Flashcards]] deck, and [[System Design Interview - Links|Links]] note. Chapters 2-16 still use the original (also high-quality, still fully "bible"-complete) format and have not yet been upgraded.
+> [!note] Format upgrade complete
+> All 16 chapters now use the current book-to-obsidian-notes format: a Feynman-style "Explain it simply" section, a two-track real-world implementation guide (personal project and interview rehearsal), an "in your own words" recall prompt, original book figures embedded alongside the Mermaid diagrams (50 figures across 14 chapters), and, for Chapters 1-15, full Practice artifacts (exercises, a tiered quiz, first-principles assignments, each with separate answer files). Chapter 16 (a bibliography, not a design chapter) got the lighter treatment the skill specifies for reference-only material.
 
 ## Study and practice artifacts
 
-- [[System Design Interview - Cheat Sheet]] — one dense reference page of every term/technique, built incrementally per chapter.
-- [[System Design Interview - Flashcards]] — one running spaced-repetition deck (Obsidian Spaced Repetition plugin syntax), tagged per chapter.
-- [[System Design Interview - Links]] — every external link used across the book's notes, de-duplicated, one running list.
-- `Practice/` folder — per-chapter exercises, a tiered (Medium/Hard/Very Hard) multiple-choice quiz, and first-principles assignments, each with a separate, spoiler-free answers file. Currently built for Chapter 1 only.
+- [[System Design Interview - Cheat Sheet]] — one dense reference page of every term/technique across all 15 design chapters, each with an "if you're trying to do X, see technique Y" table.
+- [[System Design Interview - Flashcards]] — one running spaced-repetition deck (Obsidian Spaced Repetition plugin syntax), 135 cards tagged per chapter.
+- [[System Design Interview - Links]] — every external link used across the book's notes, de-duplicated, one running list, all 15 design chapters.
+- `Practice/` folder — 90 files: per-chapter exercises, a tiered (Medium/Hard/Very Hard) multiple-choice quiz, and first-principles assignments for Chapters 1-15, each with a separate, spoiler-free answers file.
+- `Images/` folder — 50 original figures extracted directly from the book's EPUB, embedded in the worked-example notes alongside their Mermaid recreations.
 
 ## Chapters
 

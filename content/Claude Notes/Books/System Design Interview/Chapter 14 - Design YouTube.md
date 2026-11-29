@@ -102,6 +102,16 @@ See the full upload flow, transcoding architecture, DAG example, and optimizatio
 | What single data fact drives the cost optimizations? | Video popularity follows a long-tail distribution, so uniform CDN treatment of all videos is wasteful |
 | How does the pipeline stay fault-tolerant? | A specific, component-by-component playbook: retry recoverable failures, fail fast on non-recoverable ones, exploit statelessness and replication everywhere possible |
 
+## Explain it simply (the Feynman test)
+
+Think about a school photocopier. One kid brings in a giant, heavy photo album (a raw video file) and wants ten copies at different sizes to hand out: one poster-sized for the bulletin board, one wallet-sized for friends, one tiny one for a locket. The photocopier (transcoding) has to shrink and reformat the same picture several different ways, and that takes time and copier toner (computing power), which is why you cannot skip it.
+
+Different kids want different extras though: some want a sticker (a watermark) stuck on their copies, some bring their own cover photo (a custom thumbnail) instead of using the default one, some only want the poster size and nothing smaller. So instead of one fixed copier setting for everyone, the school sets up a flexible order form (the DAG): you check boxes for exactly the sizes and extras you want, and the copier figures out which steps to run and in what order, running the sticker step and the resizing steps for different kids at the same time instead of one at a time.
+
+Once copies exist, handing them out is its own problem. If everyone in town wants a copy of the most popular kid's photo, you would not want them all driving across town to the one copier each time; you would set up photocopy kiosks around town, each with a copy of the popular photos already sitting there (the CDN). But almost nobody wants a copy of the unpopular kid's photo, so it would be wasteful to put copies of every single photo in every kiosk around town; you only pre-stock the popular ones, and make the rare ones only when someone specifically asks (on-demand encoding, the long-tail cost-saving idea).
+
+Nothing above needed a technical word to make sense: a photocopier, an order form with checkboxes, and photocopy kiosks that only stock the popular stuff. That is this chapter's entire architecture.
+
 ## First-principles breakdown
 
 The deepest idea underlying this entire chapter is that a video platform's real engineering problem is not storage or playback, it is parallelizing an expensive, heterogeneous transformation pipeline safely. The DAG model exists specifically because different inputs (a watermarked 4K upload versus a plain 480p clip) legitimately need different processing graphs, and a system that tried to hardcode one fixed pipeline for every video would either waste computation on unneeded steps or fail to support legitimate variation. Representing the pipeline as data (a DAG generated from configuration) rather than as code lets the system support new processing requirements without redeploying the pipeline itself, the same kind of abstraction-for-flexibility tradeoff seen in other chapters, just applied to compute graphs instead of data schemas.
@@ -124,7 +134,29 @@ flowchart TD
 
 ## Worked example, built directly in your vault
 
-Built: [[Chapter 14 - Video Upload and Transcoding Pipeline]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full capacity and CDN cost math, both parallel upload flows, the complete six-component transcoding architecture with a worked DAG example, the container-versus-codec distinction, every speed and safety optimization, the four cost-saving techniques, and the full component-by-component error-handling playbook.
+Built: [[Chapter 14 - Video Upload and Transcoding Pipeline]] in `Claude Notes/Books/System Design Interview/Examples/`, reproducing the full capacity and CDN cost math, both parallel upload flows, the complete six-component transcoding architecture with a worked DAG example, the container-versus-codec distinction, every speed and safety optimization, the four cost-saving techniques, and the full component-by-component error-handling playbook, with four of the book's own original figures embedded alongside the Mermaid recreations.
+
+## Real-world implementation guide
+
+**If you build a small personal project with this chapter's ideas:**
+
+1. Start with the simplest possible pipeline: accept an upload, run it through one fixed transcode (say, a single 480p output with `ffmpeg`), and serve it back directly from your own server. Confirm this works end to end before adding anything else.
+2. Add a second output resolution only once your single-resolution version genuinely works, and represent the two resolutions as two independent tasks, even if you run them sequentially at first; this is the seed of the DAG idea, before you need a real scheduler for it.
+3. Add a real job queue (even a simple one, like a Redis-backed task queue) the moment you have more than one transcoding step that does not depend on the other's output, so they can run in parallel.
+4. Skip building your own CDN or multi-region storage entirely for a personal project; use an existing object storage service (S3 or equivalent) and, if you want edge delivery, an existing CDN in front of it. This chapter's own advice (don't rebuild what Netflix and Facebook also don't rebuild) applies doubly at personal-project scale.
+5. If you want to practice the long-tail cost-saving idea directly, log actual view counts per video in your toy project, and build one simple rule: videos below some view-count threshold get deleted from your "CDN-equivalent" cache and re-fetched from slow storage on the rare request that still wants them.
+
+**If you are rehearsing this chapter for an actual system design interview:**
+
+1. Practice stating, out loud and from memory, the two reasons the book gives for leaning on existing cloud services instead of designing your own CDN or blob storage. Interviewers specifically listen for candidates who justify infrastructure choices, not just name them.
+2. Time yourself sketching the six-component transcoding architecture (preprocessor, DAG scheduler, resource manager, task workers, temporary storage, encoded output) from memory in under 3 minutes, narrating each component's one-sentence job as you go.
+3. Rehearse the long-tail argument as a single, reusable sentence you can produce for any system with uneven demand, not just video: "measure the actual access distribution first, then treat popular and unpopular items differently, rather than applying one expensive policy uniformly."
+4. Practice the CDN cost estimate end to end (DAU times videos times average size times price-per-GB) until you can produce a plausible number in under 60 seconds without a calculator, rounding aggressively per Chapter 2's own advice.
+
+**This week's checklist:**
+- [ ] Narrate the six-component transcoding architecture from memory, timed, at least once.
+- [ ] State the two reasons for leaning on existing cloud infrastructure, from memory, in one sentence each.
+- [ ] If building a project: get a single-resolution transcode-and-serve pipeline working before adding a second resolution or a real DAG.
 
 ## What the book doesn't tell you, community perspective (2025-2026)
 
@@ -138,6 +170,12 @@ Built: [[Chapter 14 - Video Upload and Transcoding Pipeline]] in `Claude Notes/B
 
 This chapter's DAG-based transcoding architecture is a genuinely reusable pattern well beyond video: any pipeline where different inputs legitimately need different processing graphs (image processing with optional filters, document ingestion with optional OCR or translation steps, ETL pipelines with per-source transformation needs) can borrow this same shape, generate the task graph from configuration, schedule it onto a pool of workers via priority queues, and persist intermediate state for safe retries.
 
+## In your own words (fill this in yourself)
+
+Before moving on, write 2-4 sentences here summarizing this chapter from memory, without looking back at the sections above. Self-generated recall is the single strongest retention technique, stronger than re-reading or highlighting.
+
+>
+
 ## Practical and actionable takeaways
 
 - [x] Extracted the full capacity and CDN cost estimation, both parallel upload flows, the complete six-component transcoding architecture, every optimization category, and the full error-handling playbook from the source EPUB.
@@ -149,6 +187,13 @@ This chapter's DAG-based transcoding architecture is a genuinely reusable patter
 
 - Do you want a standalone note comparing H.264, VP9, HEVC, and AV1 specifically, since this chapter names the first three and current practice has shifted meaningfully toward the fourth?
 - Should "long-tail distribution as a general cost-optimization principle" become its own cross-chapter note, since it is likely to resurface wherever a future chapter touches caching or storage tiering for uneven demand?
+
+## Practice
+
+- Exercises: [[Chapter 14 - Exercises]] · Answers: [[Chapter 14 - Exercises - Answers]]
+- Quiz: [[Chapter 14 - Quiz]] · Answers: [[Chapter 14 - Quiz - Answers]]
+- First-principles assignments: [[Chapter 14 - First-Principles Assignments]] · Answers: [[Chapter 14 - First-Principles Assignments - Answers]]
+- Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch14` — see [[System Design Interview - Flashcards]]
 
 ## Sources (external, beyond the book)
 
@@ -184,3 +229,6 @@ This chapter's DAG-based transcoding architecture is a genuinely reusable patter
 - Next: [[Chapter 15 - Design Google Drive]]
 - MOC: [[System Design Interview - MOC]]
 - Worked example: [[Chapter 14 - Video Upload and Transcoding Pipeline]]
+- Cheat sheet: [[System Design Interview - Cheat Sheet]]
+- Flashcards: [[System Design Interview - Flashcards]]
+- Links: [[System Design Interview - Links]]

@@ -38,3 +38,8 @@ Every external link used across this book's chapter notes, collected in one plac
 
 - [DDIA Chapter 5 Guide — Encoding and Evolution, Part 2 — ExplainThis](https://www.explainthis.io/en/swe/ddia-ch5-encoding-evolution-part-2) — independent chapter guide
 - ["Getting to know Temporal" (YouTube)](https://www.youtube.com/watch?v=wIpz4ioK0gI) — Chapter 5 video, Temporal's co-founder/CEO on durable execution
+
+## Chapter 6 - Replication
+
+- [Designing Data-Intensive Applications — 2. Distributed Data (Medium)](https://luuu-xu.medium.com/designing-data-intensive-applications-2-distributed-data-e9f715fd39c4) — independent chapter notes
+- ["CRDTs: The Hard Parts" - Martin Kleppmann (YouTube)](https://www.youtube.com/watch?v=x7drE24geUw) — Chapter 6 video, by the book's own co-author

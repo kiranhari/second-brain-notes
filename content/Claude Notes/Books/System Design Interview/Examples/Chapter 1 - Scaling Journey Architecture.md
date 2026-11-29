@@ -13,7 +13,7 @@ Each stage adds exactly one capability to the stage before it. This follows the 
 
 ## Stage 1: single server
 
-![Figure 1-1, the book's own single-server diagram](Images/Ch1-Figure-1-1-Single-Server.jpeg)
+![Figure 1-1, the book's own single-server diagram](../Images/Ch1-Figure-1-1-Single-Server.jpeg)
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ Everything lives on one box. There is no failover. If this server goes down, the
 
 ## Stage 2: separate web and data tiers
 
-![Figure 1-3, the book's own web/data tier split](Images/Ch1-Figure-1-3-Web-Data-Tier-Split.jpeg)
+![Figure 1-3, the book's own web/data tier split](../Images/Ch1-Figure-1-3-Web-Data-Tier-Split.jpeg)
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ Splitting web and data tiers lets each tier scale independently. At this point y
 
 ## Stage 3: load balancer and database replication
 
-![Figure 1-6, the book's own load balancer and replication diagram](Images/Ch1-Figure-1-6-Load-Balancer-Replication.jpeg)
+![Figure 1-6, the book's own load balancer and replication diagram](../Images/Ch1-Figure-1-6-Load-Balancer-Replication.jpeg)
 
 ```mermaid
 flowchart TD
@@ -53,7 +53,7 @@ The load balancer removes the single point of failure in the web tier. Master an
 
 ## Stage 4: cache and CDN
 
-![Figure 1-11, the book's own cache and CDN diagram](Images/Ch1-Figure-1-11-Cache-CDN.jpeg)
+![Figure 1-11, the book's own cache and CDN diagram](../Images/Ch1-Figure-1-11-Cache-CDN.jpeg)
 
 ```mermaid
 flowchart TD
@@ -70,7 +70,7 @@ The cache absorbs read load before it reaches the database. This is the read-thr
 
 ## Stage 5: stateless web tier
 
-![Figure 1-14, the book's own stateless, auto-scaled tier](Images/Ch1-Figure-1-14-Stateless-Web-Tier.jpeg)
+![Figure 1-14, the book's own stateless, auto-scaled tier](../Images/Ch1-Figure-1-14-Stateless-Web-Tier.jpeg)
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ Moving session state out of the web server into a shared store means any server 
 
 ## Stage 6: multi-data-center
 
-![Figure 1-15, the book's own multi-data-center diagram](Images/Ch1-Figure-1-15-Multi-Data-Center.jpeg)
+![Figure 1-15, the book's own multi-data-center diagram](../Images/Ch1-Figure-1-15-Multi-Data-Center.jpeg)
 
 ```mermaid
 flowchart TD
@@ -108,7 +108,7 @@ If DC2 fails, geoDNS routes all traffic to DC1. The hard part is not the routing
 
 ## Stage 7: message queue for decoupling
 
-![Figure 1-18, the book's own producer/consumer queue diagram](Images/Ch1-Figure-1-18-Message-Queue.jpeg)
+![Figure 1-18, the book's own producer/consumer queue diagram](../Images/Ch1-Figure-1-18-Message-Queue.jpeg)
 
 ```mermaid
 flowchart LR
@@ -121,7 +121,7 @@ The producer and the consumer scale independently. They do not need to be online
 
 ## Stage 8: sharded database
 
-![Figure 1-22, the book's own sharded database diagram](Images/Ch1-Figure-1-22-Sharded-Database.jpeg)
+![Figure 1-22, the book's own sharded database diagram](../Images/Ch1-Figure-1-22-Sharded-Database.jpeg)
 
 ```mermaid
 flowchart TD

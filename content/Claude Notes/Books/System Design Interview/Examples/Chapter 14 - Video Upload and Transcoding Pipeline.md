@@ -5,6 +5,8 @@ tags: [book-notes, worked-example, system-design, video-streaming, transcoding]
 
 # Worked example: from upload to playable stream
 
+![Figure 14-3, the book's own three top-level components](../Images/Ch14-Figure-14-3-Top-Level-Components.jpeg)
+
 ## Capacity and cost math, reproduced
 
 - 5 million DAU, 5 videos watched per day each, 10% of users upload 1 video per day.
@@ -13,6 +15,8 @@ tags: [book-notes, worked-example, system-design, video-streaming, transcoding]
 - CDN egress cost, assuming all US traffic at $0.02/GB (AWS CloudFront pricing): 5,000,000 * 5 videos * 0.3 GB * $0.02 = $150,000 per day, for streaming alone.
 
 ## The two parallel upload flows, reproduced
+
+![Figure 14-5, the book's own full upload flow diagram](../Images/Ch14-Figure-14-5-Upload-Flow.jpeg)
 
 ```mermaid
 flowchart TD
@@ -35,6 +39,8 @@ Both flows run concurrently, not sequentially, since the metadata write does not
 
 ## Video transcoding architecture, six components
 
+![Figure 14-18, the book's own six-component pipeline diagram](../Images/Ch14-Figure-14-18-Transcoding-Architecture.jpeg)
+
 ```mermaid
 flowchart LR
     V[Raw video] --> Pre[Preprocessor:<br/>split into GOPs,<br/>generate DAG,<br/>cache segments]
@@ -46,6 +52,8 @@ flowchart LR
 ```
 
 ## Example DAG for one video, reproduced
+
+![Figure 14-15, the book's own DAG scheduler example](../Images/Ch14-Figure-14-15-DAG-Scheduler-Example.jpeg)
 
 ```mermaid
 flowchart TD
