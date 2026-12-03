@@ -1,0 +1,340 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Database Internals - MOC.md",
+      "x": 1600,
+      "y": 0,
+      "width": 440,
+      "height": 120,
+      "color": "1"
+    },
+    {
+      "id": "grp_units",
+      "type": "group",
+      "label": "Units",
+      "x": 0,
+      "y": 200,
+      "width": 2600,
+      "height": 1700
+    },
+    {
+      "id": "ch1",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 1 - Introduction and Overview.md",
+      "x": 60,
+      "y": 260,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch2",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 2 - B-Tree Basics.md",
+      "x": 60,
+      "y": 470,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch3",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 3 - File Formats.md",
+      "x": 60,
+      "y": 680,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch4",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 4 - Implementing B-Trees.md",
+      "x": 60,
+      "y": 890,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch5",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 5 - Transaction Processing and Recovery.md",
+      "x": 60,
+      "y": 1100,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch6",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 6 - B-Tree Variants.md",
+      "x": 60,
+      "y": 1310,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch7",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 7 - Log-Structured Storage.md",
+      "x": 60,
+      "y": 1520,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "p1c",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Part I Conclusion.md",
+      "x": 60,
+      "y": 1730,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch8",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 8 - Introduction and Overview (Distributed Systems).md",
+      "x": 580,
+      "y": 260,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch9",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 9 - Failure Detection.md",
+      "x": 580,
+      "y": 470,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch10",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 10 - Leader Election.md",
+      "x": 580,
+      "y": 680,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch11",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 11 - Replication and Consistency.md",
+      "x": 580,
+      "y": 890,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch12",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 12 - Anti-Entropy and Dissemination.md",
+      "x": 580,
+      "y": 1100,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch13",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 13 - Distributed Transactions.md",
+      "x": 580,
+      "y": 1310,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "ch14",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Chapter 14 - Consensus.md",
+      "x": 580,
+      "y": 1520,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "p2c",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Part II Conclusion.md",
+      "x": 580,
+      "y": 1730,
+      "width": 440,
+      "height": 120
+    },
+    {
+      "id": "grp_guides",
+      "type": "group",
+      "label": "Guides & Trackers",
+      "x": 1150,
+      "y": 200,
+      "width": 500,
+      "height": 640
+    },
+    {
+      "id": "cheatsheet",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Database Internals - Cheat Sheet.md",
+      "x": 1190,
+      "y": 260,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "links",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Database Internals - Links.md",
+      "x": 1190,
+      "y": 400,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "flashcards",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Flashcards/Database Internals - Flashcards.md",
+      "x": 1190,
+      "y": 540,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "studyplan",
+      "type": "file",
+      "file": "Claude Notes/Sources/Database Internals/Database Internals - Study Plan.md",
+      "x": 1190,
+      "y": 680,
+      "width": 420,
+      "height": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ch1_ch2",
+      "fromNode": "ch1",
+      "fromSide": "bottom",
+      "toNode": "ch2",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch2_ch3",
+      "fromNode": "ch2",
+      "fromSide": "bottom",
+      "toNode": "ch3",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch3_ch4",
+      "fromNode": "ch3",
+      "fromSide": "bottom",
+      "toNode": "ch4",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch4_ch5",
+      "fromNode": "ch4",
+      "fromSide": "bottom",
+      "toNode": "ch5",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch5_ch6",
+      "fromNode": "ch5",
+      "fromSide": "bottom",
+      "toNode": "ch6",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch6_ch7",
+      "fromNode": "ch6",
+      "fromSide": "bottom",
+      "toNode": "ch7",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch7_p1c",
+      "fromNode": "ch7",
+      "fromSide": "bottom",
+      "toNode": "p1c",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch8_ch9",
+      "fromNode": "ch8",
+      "fromSide": "bottom",
+      "toNode": "ch9",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch9_ch10",
+      "fromNode": "ch9",
+      "fromSide": "bottom",
+      "toNode": "ch10",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch10_ch11",
+      "fromNode": "ch10",
+      "fromSide": "bottom",
+      "toNode": "ch11",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch11_ch12",
+      "fromNode": "ch11",
+      "fromSide": "bottom",
+      "toNode": "ch12",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch12_ch13",
+      "fromNode": "ch12",
+      "fromSide": "bottom",
+      "toNode": "ch13",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch13_ch14",
+      "fromNode": "ch13",
+      "fromSide": "bottom",
+      "toNode": "ch14",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch14_p2c",
+      "fromNode": "ch14",
+      "fromSide": "bottom",
+      "toNode": "p2c",
+      "toSide": "top"
+    },
+    {
+      "id": "e_p1c_ch8",
+      "fromNode": "p1c",
+      "fromSide": "right",
+      "toNode": "ch8",
+      "toSide": "left"
+    },
+    {
+      "id": "e_moc_ch1",
+      "fromNode": "moc",
+      "fromSide": "left",
+      "toNode": "ch1",
+      "toSide": "top"
+    },
+    {
+      "id": "e_moc_cheatsheet",
+      "fromNode": "moc",
+      "fromSide": "bottom",
+      "toNode": "cheatsheet",
+      "toSide": "top"
+    },
+    {
+      "id": "e_moc_studyplan",
+      "fromNode": "moc",
+      "fromSide": "bottom",
+      "toNode": "studyplan",
+      "toSide": "top"
+    }
+  ]
+}

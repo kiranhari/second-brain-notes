@@ -1,0 +1,264 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Obsidian Second Brain - MOC.md",
+      "x": 100,
+      "y": 0,
+      "width": 420,
+      "height": 100,
+      "color": "1"
+    },
+    {
+      "id": "g-units",
+      "type": "group",
+      "label": "Units",
+      "x": 50,
+      "y": 160,
+      "width": 1500,
+      "height": 520
+    },
+    {
+      "id": "u-intro",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 1 - Setting Up Obsidian.md",
+      "x": 80,
+      "y": 200,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch2",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 2 - PARA Folder System.md",
+      "x": 380,
+      "y": 200,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch3",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 3 - The Daily Capture.md",
+      "x": 680,
+      "y": 200,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch4",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 4 - The Zettelkasten Method.md",
+      "x": 980,
+      "y": 200,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch5",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 5 - The 10 Essential Plugins.md",
+      "x": 1280,
+      "y": 200,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch6",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 6 - Complete Obsidian Workflows.md",
+      "x": 80,
+      "y": 370,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch7",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 7 - Run Your Projects Inside Obsidian.md",
+      "x": 380,
+      "y": 370,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch8",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 8 - AI Inside Your Second Brain.md",
+      "x": 680,
+      "y": 370,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-ch9",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Chapter 9 - Advanced Obsidian Tips and Customization.md",
+      "x": 980,
+      "y": 370,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "u-con",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Conclusion - Your Second Brain Is Alive.md",
+      "x": 1280,
+      "y": 370,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-guides",
+      "type": "group",
+      "label": "Guides and Trackers",
+      "x": 50,
+      "y": 720,
+      "width": 1500,
+      "height": 300
+    },
+    {
+      "id": "g-cheat",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Obsidian Second Brain - Cheat Sheet.md",
+      "x": 80,
+      "y": 760,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-flash",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Flashcards/Obsidian Second Brain - Flashcards.md",
+      "x": 380,
+      "y": 760,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-links",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Obsidian Second Brain - Links.md",
+      "x": 680,
+      "y": 760,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-setup",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Practical Obsidian Setup Guide.md",
+      "x": 980,
+      "y": 760,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-usecase",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Second Brain Use Cases Guide.md",
+      "x": 1280,
+      "y": 760,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-quickref",
+      "type": "file",
+      "file": "Claude Notes/Books/Obsidian Second Brain/Where Does This Go - Quick Reference.md",
+      "x": 80,
+      "y": 930,
+      "width": 280,
+      "height": 130
+    },
+    {
+      "id": "g-basesdv",
+      "type": "file",
+      "file": "03-Resources/Obsidian and PKM/Bases vs Dataview - 2026 Decision Notes.md",
+      "x": 380,
+      "y": 930,
+      "width": 280,
+      "height": 130
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-u-intro",
+      "fromNode": "moc",
+      "toNode": "u-intro",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch2",
+      "fromNode": "u-intro",
+      "toNode": "u-ch2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch3",
+      "fromNode": "u-ch2",
+      "toNode": "u-ch3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch4",
+      "fromNode": "u-ch3",
+      "toNode": "u-ch4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch5",
+      "fromNode": "u-ch4",
+      "toNode": "u-ch5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch6",
+      "fromNode": "u-ch5",
+      "toNode": "u-ch6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch7",
+      "fromNode": "u-ch6",
+      "toNode": "u-ch7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch8",
+      "fromNode": "u-ch7",
+      "toNode": "u-ch8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-ch9",
+      "fromNode": "u-ch8",
+      "toNode": "u-ch9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-u-con",
+      "fromNode": "u-ch9",
+      "toNode": "u-con",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-guides",
+      "fromNode": "moc",
+      "toNode": "g-cheat",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ tags: [book-notes, quiz, answers, system-design]
 
 # Chapter 6 quiz — answers
 
-Quiz: [[Chapter 6 - Quiz]].
+Quiz: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Quiz]].
 
 ## Medium
 

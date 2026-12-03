@@ -8,7 +8,7 @@ status: done
 
 # Chapter 6 - Quiz
 
-Multiple choice. No answers here, check [[Chapter 6 - Quiz - Answers]] once you've picked an answer for each. Chapter note: [[Chapter 6 - Replication]].
+Multiple choice. No answers here, check [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 6 - Quiz - Answers]] once you've picked an answer for each. Chapter note: [[Chapter 6 - Replication]].
 
 ## Medium
 

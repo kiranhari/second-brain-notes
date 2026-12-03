@@ -5,7 +5,7 @@ tags: [book-notes, exercises, system-design]
 
 # Chapter 6 exercises
 
-Applied, open-ended questions. No answers here, see [[Chapter 6 - Exercises - Answers]].
+Applied, open-ended questions. No answers here, see [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Exercises - Answers]].
 
 1. A key-value store is configured with N=5, W=2, R=2. Is strong consistency guaranteed? Justify your answer using the chapter's own formula, and propose the smallest change to W or R that would guarantee strong consistency while keeping N=5.
 

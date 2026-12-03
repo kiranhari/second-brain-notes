@@ -5,7 +5,7 @@ tags: [book-notes, exercises, system-design]
 
 # Chapter 5 exercises
 
-Applied, open-ended questions. No answers here, see [[Chapter 5 - Exercises - Answers]].
+Applied, open-ended questions. No answers here, see [[Claude Notes/Books/System Design Interview/Practice/Chapter 5 - Exercises - Answers]].
 
 1. A system has 6 servers on a consistent-hashing ring, no virtual nodes. One server is removed. Describe exactly which keys move and which do not, and explain why using the chapter's own lookup rule.
 

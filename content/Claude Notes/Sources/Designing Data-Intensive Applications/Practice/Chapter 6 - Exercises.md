@@ -8,7 +8,7 @@ status: done
 
 # Chapter 6 - Exercises
 
-Work through these before checking [[Chapter 6 - Exercises - Answers]]. Chapter note: [[Chapter 6 - Replication]].
+Work through these before checking [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 6 - Exercises - Answers]]. Chapter note: [[Chapter 6 - Replication]].
 
 1. A social app lets users post comments, and uses single-leader replication with asynchronous followers for read scaling. A user posts a comment, then immediately refreshes the page and doesn't see it. Name the consistency guarantee missing here, and describe one concrete fix.
 

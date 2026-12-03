@@ -8,7 +8,7 @@ status: done
 
 # Chapter 6 - First-Principles Assignments
 
-Derive these yourself before checking [[Chapter 6 - First-Principles Assignments - Answers]]. Chapter note: [[Chapter 6 - Replication]].
+Derive these yourself before checking [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 6 - First-Principles Assignments - Answers]]. Chapter note: [[Chapter 6 - Replication]].
 
 ## Assignment 1 - "Last write wins achieves consistency at the cost of data loss"
 

@@ -1,0 +1,322 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Claude Code + Obsidian - The AI Second Brain Playbook - MOC.md",
+      "x": 0,
+      "y": -200,
+      "width": 420,
+      "height": 120,
+      "color": "1"
+    },
+    {
+      "id": "group-units",
+      "type": "group",
+      "label": "Units",
+      "x": -20,
+      "y": 0,
+      "width": 2240,
+      "height": 560
+    },
+    {
+      "id": "unit-0",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 1 - The Memory of a Goldfish.md",
+      "x": 0,
+      "y": 20,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-1",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 2 - Why Your Vault Becomes a Junk Drawer.md",
+      "x": 440,
+      "y": 20,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-2",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 3 - Karpathy's Trick.md",
+      "x": 880,
+      "y": 20,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-3",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 4 - Your 5-Folder Vault, In One Sitting.md",
+      "x": 1320,
+      "y": 20,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-4",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 5 - The CLAUDE.md That Doesn't Get Ignored.md",
+      "x": 1760,
+      "y": 20,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-5",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 6 - Five Hooks That Make CLAUDE.md Stick.md",
+      "x": 0,
+      "y": 200,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-6",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 7 - Skills That Pay Rent (-capture, -daily, -plan, -process-inbox).md",
+      "x": 440,
+      "y": 200,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-7",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 8 - Three Subagents That Pay Rent.md",
+      "x": 880,
+      "y": 200,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-8",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 9 - Your Role, Your Vault (PMs, Founders, Freelancers, Knowledge Workers).md",
+      "x": 1320,
+      "y": 200,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-9",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 10 - Memory at 2,000 Notes.md",
+      "x": 1760,
+      "y": 200,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-10",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 11 - When It Breaks, And the 20-Minute Diagnostic.md",
+      "x": 0,
+      "y": 380,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-11",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Chapter 12 - Ship the Next 30 Days.md",
+      "x": 440,
+      "y": 380,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-12",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Appendix A - The Copy-Paste Artifacts Pack.md",
+      "x": 880,
+      "y": 380,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-13",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Appendix B - The 20-Minute Vault Diagnostic.md",
+      "x": 1320,
+      "y": 380,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "unit-14",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Appendix C - Reading List.md",
+      "x": 1760,
+      "y": 380,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "label": "Guides & Trackers",
+      "x": -20,
+      "y": 620,
+      "width": 1360,
+      "height": 200
+    },
+    {
+      "id": "guide-0",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Claude Code + Obsidian - The AI Second Brain Playbook - Cheat Sheet.md",
+      "x": 0,
+      "y": 660,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "guide-1",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Flashcards/Claude Code + Obsidian - The AI Second Brain Playbook - Flashcards.md",
+      "x": 440,
+      "y": 660,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "guide-2",
+      "type": "file",
+      "file": "Claude Notes/Sources/Claude Code + Obsidian - The AI Second Brain Playbook/Claude Code + Obsidian - The AI Second Brain Playbook - Links.md",
+      "x": 880,
+      "y": 660,
+      "width": 400,
+      "height": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-moc-unit-0",
+      "fromNode": "moc",
+      "toNode": "unit-0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-0-unit-1",
+      "fromNode": "unit-0",
+      "toNode": "unit-1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-1-unit-2",
+      "fromNode": "unit-1",
+      "toNode": "unit-2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-2-unit-3",
+      "fromNode": "unit-2",
+      "toNode": "unit-3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-3-unit-4",
+      "fromNode": "unit-3",
+      "toNode": "unit-4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-4-unit-5",
+      "fromNode": "unit-4",
+      "toNode": "unit-5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-5-unit-6",
+      "fromNode": "unit-5",
+      "toNode": "unit-6",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-6-unit-7",
+      "fromNode": "unit-6",
+      "toNode": "unit-7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-7-unit-8",
+      "fromNode": "unit-7",
+      "toNode": "unit-8",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-8-unit-9",
+      "fromNode": "unit-8",
+      "toNode": "unit-9",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-9-unit-10",
+      "fromNode": "unit-9",
+      "toNode": "unit-10",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-unit-10-unit-11",
+      "fromNode": "unit-10",
+      "toNode": "unit-11",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-11-unit-12",
+      "fromNode": "unit-11",
+      "toNode": "unit-12",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-12-unit-13",
+      "fromNode": "unit-12",
+      "toNode": "unit-13",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-unit-13-unit-14",
+      "fromNode": "unit-13",
+      "toNode": "unit-14",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-moc-guide-0",
+      "fromNode": "moc",
+      "toNode": "guide-0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-guide-1",
+      "fromNode": "moc",
+      "toNode": "guide-1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-moc-guide-2",
+      "fromNode": "moc",
+      "toNode": "guide-2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

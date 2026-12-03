@@ -1,0 +1,26 @@
+---
+title: "Chapter 7 - Exercises - Answers"
+tags: [book-notes, practice, exercises, answers]
+---
+
+# Chapter 7 — Exercises — Answers
+
+See questions in [[Chapter 7 - Exercises]].
+
+### 1. Preventing resurrection of v1
+First, the update to `v2` is simply appended to the memtable as a new, higher-timestamp record for `k1` — no lookup of `v1` happens. When the delete arrives, it must be recorded as an explicit **tombstone** for `k1` in the memtable (not just an in-memory removal of the `v2` entry), since simply erasing `v2` from the memtable and flushing would leave `v1` on disk as the only remaining value for `k1` — silently resurrecting it. The tombstone, once flushed to disk, must then be preserved through compaction (not dropped immediately) until the engine can prove no other table (here, the one holding `v1`) still holds an older record for `k1` — only once that's certain (e.g., RocksDB's "reached the bottommost level" rule) can the tombstone itself finally be discarded, at which point `v1` has also been safely dropped by the same compaction pass.
+
+### 2. Reconciling k1 from three sources with different timestamps
+All three records arrive in the merge priority queue with the same key `k1`, which (per the chapter's invariant) means they must have come from three different sources, since no single iterator holds more than one record per key. Reconciliation resolves this by timestamp precedence: the record with the **highest timestamp wins**. Here, Iterator B's `v2@t3` has the latest timestamp (t3 > t2 > t1), so the final reconciled result is `k1=v2`; the other two records (`v1@t1` from Iterator A and `v3@t2` from Iterator C) are shadowed and dropped — never returned to a client, never rewritten by subsequent compaction.
+
+### 3. Why level 0 overlaps but level 1+ doesn't
+Level-0 tables are created directly from memtable flushes, and each flush simply writes out whatever happens to be in the memtable at that moment — there's no cross-flush coordination forcing one flush's key range to avoid another's, so overlap at level 0 is an unavoidable, accepted starting condition. Compaction is precisely the process that imposes order on this: when level-0 tables are merged into level 1 (or higher), the compaction process explicitly partitions the merged output by key range, producing new tables that each own a distinct, non-overlapping slice of the keyspace. Once a level is non-overlapping, a lookup only ever needs to check (at most) one table per level to find a given key's range, which is the entire point — overlap is confined to level 0 because that's the one level compaction hasn't yet had the chance to reorganize.
+
+### 4. Bloom filter lookup: bits 2, 7, 11 set; query hashes to 2, 7, 9
+The filter reports a **negative** (definitely not present) result, because bit 9 is unset — and a Bloom filter only needs a single unset bit among the queried positions to prove absence with certainty. This is a **true negative**: since Bloom filters never produce false negatives (only false positives are possible), a negative result here is guaranteed correct — the key was genuinely never inserted (or if it was, the filter's invariants would already be violated, which can't happen by construction).
+
+### 5. Why Bitcask can't range-scan but WiscKey can
+Bitcask keeps literally nothing sorted — not the append-only logfiles (insertion order) and not the keydir (an in-memory hashmap, which has no inherent ordering). A range scan fundamentally needs to enumerate keys *in order* within some range, which a hashmap and an insertion-ordered log simply cannot provide without a full scan-and-sort, defeating the purpose. WiscKey specifically keeps the **keys** in an ordinary sorted LSM Tree (only the associated **values** live in the unordered vLog files) — so a range scan can use the sorted key tree exactly the way any ordinary LSM Tree would, to enumerate matching keys in order; it's only the subsequent step of fetching each matching key's actual value from the unordered vLog that costs extra (random) I/O, not the range enumeration itself.
+
+### 6. Fragmentation from interleaved sequential streams
+Even though each individual stream (WAL writes, data-file writes) is logically sequential *within itself*, the two streams are issued **concurrently and interleaved in time** from the database's perspective — so from the hardware's point of view, the actual sequence of writes arriving at the device alternates between WAL blocks and data blocks rather than forming one single, uninterrupted sequential run. Because the underlying SSD (or its FTL) places incoming writes based on arrival order and its own internal page/block allocation, this interleaving causes WAL and data blocks to end up physically interspersed within the same erase blocks — meaning that later discarding or relocating one stream's data (e.g., trimming an old WAL segment) can leave gaps or force relocation of the *other* stream's now-neighboring data, producing exactly the kind of fragmentation sequential writes were supposed to avoid. The fix the chapter names is keeping writes aligned to the hardware's actual page/block size and, where practical, isolating streams onto separate devices so each one's sequential pattern is preserved all the way down to the physical medium.

@@ -132,9 +132,9 @@ Before moving on, write 2-4 sentences here summarizing this unit from memory, wi
 - Should existing notes in this vault (e.g., earlier chapter notes) ever get a "Layer 4" executive-summary treatment, or is the MOC (built at the end, Chapter-by-chapter index) already serving that role at the book level? Worth revisiting once the MOC is built.
 
 ## Practice
-- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
-- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - Exercises]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - Quiz]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - First-Principles Assignments]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 6 - First-Principles Assignments - Answers]]
 - Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch6` — see [[Building a Second Brain - Flashcards]]
 
 ## Video

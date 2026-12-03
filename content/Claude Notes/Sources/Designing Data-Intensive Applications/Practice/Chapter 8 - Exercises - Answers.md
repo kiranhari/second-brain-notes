@@ -1,0 +1,35 @@
+---
+title: "Chapter 8 - Exercises - Answers"
+book: "[[Designing Data-Intensive Applications - MOC|Designing Data-Intensive Applications]]"
+chapter: 8
+tags: [book-notes, exercises, answers, ddia]
+status: done
+---
+
+# Chapter 8 - Exercises - Answers
+
+Detailed answers to [[Chapter 8 - Exercises]]. Try each question yourself first.
+
+## 1. Why "ACID compliant" does not guarantee logical consistency
+
+Atomicity, isolation, and durability are real, checkable engineering mechanisms, a database either aborts cleanly on failure or it doesn't, either hides uncommitted writes or it doesn't, either survives a crash or it doesn't. The "C," consistency, is different in kind: it only refers to an application-specific invariant staying true, and the database can only enforce invariants the team actually declared as schema constraints (foreign keys, uniqueness, check constraints). If the team's real invariant is more complex than what the schema expresses, for example a cross-row rule like "at least one doctor must be on call," the database has no way to know about it or enforce it, no matter how strictly it implements the other three letters. So a database can be perfectly ACID compliant by its own vendor's definition and still allow the team's actual business data to become logically inconsistent, because consistency was never really a database property in the first place, it is a property of how carefully the application declared its invariants.
+
+## 2. Dirty write vs. lost update
+
+A dirty write is one transaction overwriting another transaction's uncommitted value. In the car-sale example, Aaliyah and Bryce each try to buy the same car with two separate writes (the listing table and the invoice table); without dirty-write prevention, the listing write can be won by one buyer while the invoice write is won by the other, splitting one sale across two different people, an outcome read-committed isolation specifically prevents. A lost update is different: it happens between a committed write and a second write that overwrites it, both following a read-modify-write cycle. In the counter example, both clients read 42, both compute 43, and both write 43, so the counter should be 44 but only reaches 43, the second write clobbers the first without incorporating it, even though neither write touched an uncommitted value, this is not a dirty write, it is a lost update, and read-committed isolation alone does nothing to prevent it.
+
+## 3. Read skew in a banking transfer
+
+The user's two balance queries each land on a different side of an in-progress transfer: the first query runs before the transfer's debit has committed, and (by the time the second query runs) after the credit has committed, so the two numbers the user sees were each individually correct and committed, but never true at the same moment in time. Snapshot isolation does not treat this as a bug because its guarantee is about what any single query result is allowed to show (only committed data), not about guaranteeing every query within a session sees the exact same global instant, that would require serializability. Two real cases where this matters: a backup process that runs for hours across a large database (an inconsistency captured mid-backup becomes permanently baked into the restored copy), and a periodic data-integrity check or analytical query that scans large parts of the database and would report nonsensical totals if different rows reflect different moments in time.
+
+## 4. Why SELECT FOR UPDATE cannot fix the booking-overlap case
+
+The on-call doctors example works with row locking because the object being modified (Aaliyah's row, Bryce's row) is the same object the search condition already returned, so locking the rows returned by the first query genuinely prevents the dangerous interleaving. The booking example is structurally different: the first query searches for bookings that overlap the requested time range and finds zero rows, there is nothing to lock, because the row that will cause the conflict (the other transaction's new booking) does not exist yet at the moment the lock would need to be attached. This is exactly what the chapter calls a phantom, a write that changes the result of another transaction's earlier search query, and `SELECT FOR UPDATE` is powerless against it since it can only lock rows that already exist. The chapter's fixes here are serializable isolation (which uses predicate or index-range locks that cover a condition rather than specific existing rows) or, as a last resort, materializing conflicts by pre-creating lockable rows for every room/time-slot combination in advance.
+
+## 5. 2PL vs. SSI: pessimistic vs. optimistic
+
+2PL is pessimistic: it assumes conflict is likely and blocks early, if transaction A holds a shared lock and transaction B wants to write, B must wait until A finishes, before any actual conflict has necessarily happened. This guarantees safety but means one slow transaction (a long read, say) can stall many others waiting on its locks. SSI is optimistic: it lets every transaction run against its own private snapshot with no blocking at all, and only checks for genuine serialization violations when a transaction tries to commit, aborting and forcing a retry only if a real conflict is detected. Under low contention, SSI wins because almost nothing ever actually conflicts, so transactions run at full speed with no lock-waiting overhead at all. Under high contention, SSI loses ground because a large fraction of transactions end up conflicting and getting aborted at commit time, forcing expensive retries, and if the system is already near its throughput limit, that retried work makes the overload worse rather than better, whereas 2PL's blocking behavior, while slower overall, degrades more predictably since it never does wasted work on a transaction destined to fail.
+
+## 6. A participant stuck in doubt after a coordinator crash
+
+Once the participant has voted yes to the prepare request, it has made an irrevocable promise, per the 2PC protocol, that it will commit the transaction whenever asked, so it has already given up the right to unilaterally abort on its own. At the same time, it cannot unilaterally commit either, because some other participant might have voted no, or might itself be unreachable, and committing without knowing the coordinator's actual decision risks becoming permanently inconsistent with whatever the other participants end up doing. With the coordinator down and no way for participants to communicate directly with each other under the 2PC protocol, the participant genuinely has no information that would let it safely decide either way. All it can do is wait, continuing to hold every lock acquired during the transaction, until the coordinator recovers and reads its own durably logged decision from before the crash, or, in the worst case where that log itself is lost, until a human administrator manually reconciles the outcome across every participant by hand.

@@ -1,0 +1,22 @@
+---
+title: "Chapter 11 - First-Principles Assignments - Answers"
+tags: [book-notes, practice, first-principles, answers]
+---
+
+# Chapter 11 — First-Principles Assignments — Answers
+
+Model answers for [[Chapter 11 - First-Principles Assignments]].
+
+### Assignment 1 — CAP as really just CP-vs-AP
+1. **Restate:** since networks can and do fail to deliver messages between otherwise-healthy nodes, the only real design decision CAP leaves you is how to behave when that happens.
+2. **Assumption:** that real, physical networks are not perfectly reliable over any sufficiently long operating period — cables get cut, switches fail, routing misconfigurations happen, and these are not avoidable through better software alone.
+3. **Ground truths:** a network partition is fundamentally a hardware/infrastructure-level event (physical or logical disconnection between nodes), not a software behavior a database's own code can opt out of — no amount of clever application logic prevents a cable from being cut or a router from failing, so any sufficiently long-running distributed system will eventually face a partition regardless of its design choices elsewhere.
+4. **Rebuild.** The "CAP triangle" visual implies you can dial in any mix of all three properties, as if partition tolerance were a slider like the other two — but since partitions are an environmental fact you can't negotiate with (you can't choose for the network to never fail), the only genuine decision is what to do *given that a partition will eventually happen*: fail (CP) or serve potentially stale data (AP). Representing this as a three-way triangle overstates the actual degrees of freedom available to a system designer.
+5. **Boundary:** a system deployed entirely within a single, tightly-controlled environment with redundant, monitored network paths and no WAN/geo-distributed component (e.g., a tightly coupled cluster within one rack, with duplicated switches and NICs) could reasonably treat partitions as rare enough to not be the primary design driver, though even then, the possibility isn't eliminated — this would be a pragmatic risk-acceptance decision (accepting some residual exposure) rather than a genuine escape from the underlying structural fact that physical partitions remain possible.
+
+### Assignment 2 — Do CRDTs make conflict resolution unnecessary?
+1. **Restate:** using a CRDT means you never have to think about how to reconcile divergent replica states.
+2. **Assumption:** that "conflict" only ever means "two replicas have structurally different copies of the same data type" — a data-structure-level conflict — rather than a conflict in what the application or business logic actually wants to have happened.
+3. **Ground truths:** CRDTs are specifically designed so that merging the underlying data structure (a counter, a set, a register) is commutative — the merge *always* produces one well-defined, correct result regardless of arrival order, which is exactly why no manual reconciliation step is needed at the data-structure level.
+4. **Rebuild:** a more precise claim is that CRDTs make *data-structure-level* merge conflicts unnecessary to resolve manually — the structure itself guarantees a single correct merged state exists and is always reachable. They say nothing about whether that merged result is what the *application* or *business process* actually wanted — CRDTs guarantee structural consistency, not semantic/business correctness.
+5. **Boundary:** consider a CRDT grow-only set representing "items in a shopping cart," where two replicas (offline devices) each independently add different items while a promotional discount that only applies to carts with fewer than 3 items was active on one device but not the other by the time of divergence. The merged set (a clean, conflict-free union of both devices' added items) might now have 4 items, structurally merging perfectly — but the business question "should the discount still apply?" is a conflict the CRDT's merge function has no way to express or resolve, since it operates purely on the set's structure, not on the application-specific promotional rule that depended on a property (item count) of the set at a particular point in time. This is exactly the kind of business-logic conflict that still requires explicit, application-specific handling, even when the underlying data type merges without any structural conflict at all.

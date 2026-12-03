@@ -164,9 +164,9 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 - Are you more of a "project person" or "area person" per Forte's framing — and does that explain anything about which of your two current Projects is moving faster?
 
 ## Practice
-- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
-- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - Exercises]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - Quiz]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - First-Principles Assignments]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 6 - First-Principles Assignments - Answers]]
 - Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch6` — see [[The PARA Method - Flashcards]]
 
 ## Video

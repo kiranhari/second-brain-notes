@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - First-Principles Assignments - Answers
 
-Model answers to [[Chapter 5 - First-Principles Assignments]]. Try each assignment yourself first.
+Model answers to [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - First-Principles Assignments]]. Try each assignment yourself first.
 
 ## Assignment 1 - "Forward compatibility is harder to achieve than backward compatibility"
 

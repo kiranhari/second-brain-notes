@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - Exercises
 
-Work through these before checking [[Chapter 5 - Exercises - Answers]]. Chapter note: [[Chapter 5 - Encoding and Evolution]].
+Work through these before checking [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Exercises - Answers]]. Chapter note: [[Chapter 5 - Encoding and Evolution]].
 
 1. A team adds a new optional field to their Protocol Buffers schema and assigns it the next unused tag number. Explain why this change is both backward and forward compatible, tracing through what happens when old code reads new data and new code reads old data.
 

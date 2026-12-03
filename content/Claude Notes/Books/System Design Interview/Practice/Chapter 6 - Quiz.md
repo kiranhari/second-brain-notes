@@ -5,7 +5,7 @@ tags: [book-notes, quiz, system-design]
 
 # Chapter 6 quiz
 
-Multiple choice, no answers here — see [[Chapter 6 - Quiz - Answers]].
+Multiple choice, no answers here — see [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Quiz - Answers]].
 
 ## Medium
 

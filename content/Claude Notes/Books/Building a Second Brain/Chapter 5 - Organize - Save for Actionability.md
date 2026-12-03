@@ -147,9 +147,9 @@ Before moving on, write 2-4 sentences here summarizing this unit from memory, wi
 - None new — this chapter's structural question was already resolved by the existing vault layout.
 
 ## Practice
-- Exercises: [[Chapter 5 - Exercises]] · Answers: [[Chapter 5 - Exercises - Answers]]
-- Quiz: [[Chapter 5 - Quiz]] · Answers: [[Chapter 5 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] · Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - Exercises]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - Quiz]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - First-Principles Assignments]] · Answers: [[Claude Notes/Books/Building a Second Brain/Practice/Chapter 5 - First-Principles Assignments - Answers]]
 - Flashcards for this unit are in the book-wide deck, tagged `#flashcards/building-a-second-brain/ch5` — see [[Building a Second Brain - Flashcards]]
 
 ## Video

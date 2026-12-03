@@ -5,7 +5,7 @@ tags: [book-notes, first-principles, system-design]
 
 # Chapter 6 first-principles assignments
 
-No answers here — see [[Chapter 6 - First-Principles Assignments - Answers]]. Each assignment follows: restate the claim, name an assumption, identify the ground truths, rebuild the argument, find the boundary.
+No answers here — see [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - First-Principles Assignments - Answers]]. Each assignment follows: restate the claim, name an assumption, identify the ground truths, rebuild the argument, find the boundary.
 
 ## Assignment 1: CAP theorem
 

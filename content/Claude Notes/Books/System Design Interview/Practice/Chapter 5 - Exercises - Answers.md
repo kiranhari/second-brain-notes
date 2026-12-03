@@ -5,7 +5,7 @@ tags: [book-notes, exercises, answers, system-design]
 
 # Chapter 5 exercises — answers
 
-Questions: [[Chapter 5 - Exercises]].
+Questions: [[Claude Notes/Books/System Design Interview/Practice/Chapter 5 - Exercises]].
 
 ## 1. Removing a server from a 6-server ring, no virtual nodes
 

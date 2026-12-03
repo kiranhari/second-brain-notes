@@ -239,9 +239,9 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 
 ## Practice
 
-- Exercises: [[Chapter 5 - Exercises]] - Answers: [[Chapter 5 - Exercises - Answers]]
-- Quiz: [[Chapter 5 - Quiz]] - Answers: [[Chapter 5 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] - Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Exercises]] - Answers: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Quiz]] - Answers: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - First-Principles Assignments]] - Answers: [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - First-Principles Assignments - Answers]]
 - Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/ddia/ch5`, see [[Designing Data-Intensive Applications - Flashcards]]
 
 ## Video

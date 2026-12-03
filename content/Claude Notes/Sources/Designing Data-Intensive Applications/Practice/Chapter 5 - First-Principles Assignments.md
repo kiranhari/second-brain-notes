@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - First-Principles Assignments
 
-Derive these yourself before checking [[Chapter 5 - First-Principles Assignments - Answers]]. Chapter note: [[Chapter 5 - Encoding and Evolution]].
+Derive these yourself before checking [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - First-Principles Assignments - Answers]]. Chapter note: [[Chapter 5 - Encoding and Evolution]].
 
 ## Assignment 1 - "Forward compatibility is harder to achieve than backward compatibility"
 

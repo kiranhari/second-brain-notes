@@ -98,3 +98,18 @@ Nearly every chapter's research surfaced the same underlying tension in differen
 ## Original scope — now complete
 - [x] [[Practical Obsidian Setup Guide]] — standalone, phased action plan consolidating Ch.1-9
 - [x] [[Second Brain Use Cases Guide]] — student, researcher, PM, writer, developer (Gloss Local-style), personal life admin
+
+## Study tools (added in this update)
+- [[Obsidian Second Brain - Cheat Sheet]] — one-page, low-prose reference pulling every named term, shortcut, and plugin from all 10 chapters
+- [[Obsidian Second Brain - Flashcards]] — a running spaced-repetition deck (Obsidian Spaced Repetition plugin syntax), 8-12 cards per chapter, tagged `#flashcards/obsidian-second-brain/chN`
+- [[Obsidian Second Brain - Links]] — every external source and video cited across all 10 chapters, gathered in one place by chapter
+- [[Obsidian Second Brain - Canvas]] — a curated visual board of the MOC, every unit note, and the guides/trackers above
+
+### Study-coverage overview
+Every chapter (1–9) plus the Conclusion has: a full chapter note, an Exercises set with separate answers, a tiered Quiz with separate answers, a set of First-Principles Assignments with separate answers, and 8–12 flashcards tagged to that chapter. See each chapter note's own "Practice" section for direct links.
+
+## Related
+- Cheat Sheet: [[Obsidian Second Brain - Cheat Sheet]]
+- Flashcards: [[Obsidian Second Brain - Flashcards]]
+- Links: [[Obsidian Second Brain - Links]]
+- Canvas: [[Obsidian Second Brain - Canvas]]

@@ -8,7 +8,7 @@ status: done
 
 # Chapter 6 - First-Principles Assignments - Answers
 
-Model answers to [[Chapter 6 - First-Principles Assignments]]. Try each assignment yourself first.
+Model answers to [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 6 - First-Principles Assignments]]. Try each assignment yourself first.
 
 ## Assignment 1 - "Last write wins achieves consistency at the cost of data loss"
 

@@ -1,0 +1,335 @@
+{
+  "nodes": [
+    {
+      "id": "group-chapters",
+      "type": "group",
+      "x": -40,
+      "y": -80,
+      "width": 2480,
+      "height": 760,
+      "label": "Chapters at a glance"
+    },
+    {
+      "id": "card-ch1",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 1: Introduction to Building AI Applications with Foundation Models**\n\nSelf-supervision scaled language models into foundation models; AI engineering is a distinct discipline now.\n\n- Use cases span 8 categories: coding, writing, chat/Q&A, more.\n- Build-vs-buy and defensibility depend on data/distribution moats, not just model access.\n- Three-layer AI stack: application development, model development, infrastructure."
+    },
+    {
+      "id": "link-ch1",
+      "type": "file",
+      "x": 0,
+      "y": 310,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 1 - Introduction to Building AI Applications with Foundation Models.md"
+    },
+    {
+      "id": "card-ch2",
+      "type": "text",
+      "x": 480,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 2: Understanding Foundation Models**\n\nTraining data, transformer architecture, scaling laws, post-training, and sampling explain both model capability and failure modes.\n\n- Chinchilla scaling laws: compute-optimal data-to-parameter ratio.\n- SFT then RLHF/DPO is the standard post-training recipe.\n- Sampling (temperature/top-k/top-p) is the probabilistic root of hallucination."
+    },
+    {
+      "id": "link-ch2",
+      "type": "file",
+      "x": 480,
+      "y": 310,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 2 - Understanding Foundation Models.md"
+    },
+    {
+      "id": "card-ch3",
+      "type": "text",
+      "x": 960,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 3: Evaluation Methodology**\n\nPerplexity, exact match, embeddings, and AI-as-a-judge are the four evaluation toolkits, each with real failure modes.\n\n- AI judges carry real biases: self-preference, position, verbosity.\n- Comparative evaluation (Elo/Bradley-Terry) ranks models relative to each other.\n- Specialized judges (reward models) can outperform general-purpose judges on narrow tasks."
+    },
+    {
+      "id": "link-ch3",
+      "type": "file",
+      "x": 960,
+      "y": 310,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 3 - Evaluation Methodology.md"
+    },
+    {
+      "id": "card-ch4",
+      "type": "text",
+      "x": 1440,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 4: Evaluate AI Systems**\n\nEvaluation-driven development needs four criteria buckets and a model-selection pipeline before any public benchmark is trusted.\n\n- Criteria: domain capability, generation quality, instruction-following, cost/latency.\n- Public benchmarks suffer contamination; leaderboards need careful aggregation.\n- A 7-axis framework drives build-vs-buy and open-vs-proprietary decisions."
+    },
+    {
+      "id": "link-ch4",
+      "type": "file",
+      "x": 1440,
+      "y": 310,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 4 - Evaluate AI Systems.md"
+    },
+    {
+      "id": "card-ch5",
+      "type": "text",
+      "x": 1920,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 5: Prompt Engineering**\n\nIn-context learning and prompt structure unlock capability; defensive prompt engineering is now a security discipline.\n\n- Chain-of-thought and task decomposition are the highest-leverage techniques.\n- Context length efficiency (NIAH) is not the same as context length limit.\n- Jailbreaking families, indirect injection, and the instruction hierarchy are real production threats."
+    },
+    {
+      "id": "link-ch5",
+      "type": "file",
+      "x": 1920,
+      "y": 310,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 5 - Prompt Engineering.md"
+    },
+    {
+      "id": "card-ch6",
+      "type": "text",
+      "x": 0,
+      "y": 400,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 6: RAG and Agents**\n\nRetrieval (term-based + embedding-based + hybrid) builds context; agents add planning, reflection, tools, and memory on top.\n\n- Chunking, reranking, and query rewriting all materially change retrieval quality.\n- ReAct and Reflexion are the dominant reasoning-then-acting patterns.\n- Agent failure modes compound: planning errors cascade into tool-use errors."
+    },
+    {
+      "id": "link-ch6",
+      "type": "file",
+      "x": 0,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 6 - RAG and Agents.md"
+    },
+    {
+      "id": "card-ch7",
+      "type": "text",
+      "x": 480,
+      "y": 400,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 7: Finetuning**\n\nFinetuning changes weights; it's for teaching form and behavior, not injecting facts (that's RAG's job).\n\n- LoRA's low intrinsic dimension explains why PEFT works so well.\n- QLoRA combines quantization with LoRA to finetune far larger models on less memory.\n- Model merging (summing, layer stacking, concatenation) composes capabilities post hoc."
+    },
+    {
+      "id": "link-ch7",
+      "type": "file",
+      "x": 480,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 7 - Finetuning.md"
+    },
+    {
+      "id": "card-ch8",
+      "type": "text",
+      "x": 960,
+      "y": 400,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 8: Dataset Engineering**\n\nData-centric AI: curation (quality, coverage, quantity), synthesis, verification, and the real risk of model collapse.\n\n- Six characteristics of quality data recur across every curation framework.\n- AI-powered synthesis (per the Llama 3 case study) now rivals human annotation at scale.\n- Model collapse and superficial imitation are the two biggest synthetic-data risks."
+    },
+    {
+      "id": "link-ch8",
+      "type": "file",
+      "x": 960,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 8 - Dataset Engineering.md"
+    },
+    {
+      "id": "card-ch9",
+      "type": "text",
+      "x": 1440,
+      "y": 400,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 9: Inference Optimization**\n\nPrefill is compute-bound, decode is memory-bandwidth-bound; every optimization technique targets one or the other.\n\n- TTFT, TPOT, goodput, MFU, and MBU are the metrics that actually matter.\n- Speculative decoding and KV cache optimization are the two highest-impact techniques.\n- Prompt caching and prefill/decode decoupling are standard in production serving stacks."
+    },
+    {
+      "id": "link-ch9",
+      "type": "file",
+      "x": 1440,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 9 - Inference Optimization.md"
+    },
+    {
+      "id": "card-ch10",
+      "type": "text",
+      "x": 1920,
+      "y": 400,
+      "width": 440,
+      "height": 300,
+      "text": "**Chapter 10: AI Engineering Architecture and User Feedback**\n\nThe five-step production architecture (context, guardrails, router/gateway, caching, agent patterns) ties the whole book together.\n\n- Observability needs MTTD/MTTR/CFR tracking, not just logs.\n- User feedback design has a whole taxonomy of explicit vs. implicit signals.\n- Feedback loops carry real risks: bias, degenerate loops, sycophancy."
+    },
+    {
+      "id": "link-ch10",
+      "type": "file",
+      "x": 1920,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 10 - AI Engineering Architecture and User Feedback.md"
+    },
+    {
+      "id": "card-epilogue",
+      "type": "text",
+      "x": 0,
+      "y": 800,
+      "width": 440,
+      "height": 160,
+      "text": "**Epilogue**\n\nThe author's closing reflection: the book as a set of frameworks for asking better questions, not just supplying answers."
+    },
+    {
+      "id": "link-epilogue",
+      "type": "file",
+      "x": 0,
+      "y": 970,
+      "width": 440,
+      "height": 60,
+      "file": "Epilogue.md"
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "x": 600,
+      "y": 800,
+      "width": 1600,
+      "height": 220,
+      "label": "Guides & Trackers"
+    },
+    {
+      "id": "link-moc",
+      "type": "file",
+      "x": 640,
+      "y": 860,
+      "width": 320,
+      "height": 100,
+      "file": "AI Engineering - MOC.md"
+    },
+    {
+      "id": "link-cheatsheet",
+      "type": "file",
+      "x": 1000,
+      "y": 860,
+      "width": 320,
+      "height": 100,
+      "file": "AI Engineering - Cheat Sheet.md"
+    },
+    {
+      "id": "link-flashcards",
+      "type": "file",
+      "x": 1360,
+      "y": 860,
+      "width": 320,
+      "height": 100,
+      "file": "Flashcards/AI Engineering - Flashcards.md"
+    },
+    {
+      "id": "link-links",
+      "type": "file",
+      "x": 1720,
+      "y": 860,
+      "width": 320,
+      "height": 100,
+      "file": "AI Engineering - Links.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-ch1",
+      "fromNode": "card-ch1",
+      "fromSide": "bottom",
+      "toNode": "link-ch1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch2",
+      "fromNode": "card-ch2",
+      "fromSide": "bottom",
+      "toNode": "link-ch2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch3",
+      "fromNode": "card-ch3",
+      "fromSide": "bottom",
+      "toNode": "link-ch3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch4",
+      "fromNode": "card-ch4",
+      "fromSide": "bottom",
+      "toNode": "link-ch4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch5",
+      "fromNode": "card-ch5",
+      "fromSide": "bottom",
+      "toNode": "link-ch5",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch6",
+      "fromNode": "card-ch6",
+      "fromSide": "bottom",
+      "toNode": "link-ch6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch7",
+      "fromNode": "card-ch7",
+      "fromSide": "bottom",
+      "toNode": "link-ch7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch8",
+      "fromNode": "card-ch8",
+      "fromSide": "bottom",
+      "toNode": "link-ch8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch9",
+      "fromNode": "card-ch9",
+      "fromSide": "bottom",
+      "toNode": "link-ch9",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch10",
+      "fromNode": "card-ch10",
+      "fromSide": "bottom",
+      "toNode": "link-ch10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-epilogue",
+      "fromNode": "card-epilogue",
+      "fromSide": "bottom",
+      "toNode": "link-epilogue",
+      "toSide": "top"
+    }
+  ]
+}

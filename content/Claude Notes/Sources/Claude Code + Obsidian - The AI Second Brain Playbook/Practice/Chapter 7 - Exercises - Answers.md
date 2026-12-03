@@ -1,0 +1,25 @@
+Back to chapter: [[Chapter 7 - Skills That Pay Rent (-capture, -daily, -plan, -process-inbox)]]
+
+# Chapter 7 - Exercises - Answers
+
+**1. Trace a `/capture` invocation.**
+Example invocation: `/capture idea: the chapter's "pays rent" framing could work as a chapter title for a different book`. The skill generates a 3-5 word kebab-case slug, for example `pays-rent-framing-title`. Assuming today is 2026-11-29, the file lands at `_inbox/2026-11-29-pays-rent-framing-title.md`. The body, per the skill's steps: an H1 of the original input text; a blank line; "Captured: November 29, 2026"; a blank line; the original `$ARGUMENTS` text again as a paragraph. Claude's reply is a single line: "Captured: _inbox/2026-11-29-pays-rent-framing-title.md" — no summary, no commentary, per the skill's explicit instruction.
+
+**2. The two instructions that fixed `/plan`'s hedging, plus a third.**
+The chapter names them directly: "Be opinionated about priority" and "If there are obvious conflicts (two projects with the same deadline, both needing significant time), name them." A plausible third instruction to push further: "If a project has had no activity in decisions.md for more than two weeks, say so explicitly and recommend either reactivating or archiving it" — this forces the skill to make a stale/active judgment call rather than listing every project as equally live, which is a second place hedging commonly creeps back in.
+
+**3. Arguing for auto-move in `/process-inbox`.**
+A defensible case for allowing auto-move exists only under a narrow condition: the destination folder already has an unambiguous, exact-match signal — for example, the file's own frontmatter names a `project:` field that matches an existing `projects/<slug>/` folder exactly, with no fuzzy matching involved. Even then, the safer middle ground the chapter does not take, but could, is a two-tier table: rows with an exact structural match get a "would auto-move if enabled" flag, and everything else stays manual-only. The row-level signal required would have to be something deterministic and checkable (an exact folder-name match, a date that maps to an existing `daily/<date>.md`), never a semantic guess, since semantic guesses are exactly the failure mode the chapter is protecting against.
+
+**4. Applying the "more than twice" rule to a real task.**
+Answers will vary by reader. A worked example: if someone finds themselves asking Claude Code to "summarize this week's standup notes into three bullets for my manager" three separate times, that clears the bar. A new skill, say `/standup-summary`, would need frontmatter with a one-line `description`, then an instruction body naming the input (today's `daily/<date>.md` or a range), the exact output format (three bullets), and the destination (reply to stdout, or append to a specific file) — following the chapter's own contract discipline: name the input, the output location, and the format, with no hedging.
+
+**5. One real-life violation per named limit.**
+- *No cross-invocation state*: a job search that has "apply this week, follow up in 10 days, decline or accept by day 20" cannot be one skill holding state across three weeks; the correct fix is three separate skill invocations (or three distinct skills) each triggered manually at the right time, exactly as the chapter prescribes.
+- *No scheduling*: wanting a daily 7am reminder to run `/daily` automatically cannot be solved inside the skill file itself, since skills are invoked, not scheduled; the fix is an external cron job (or OS-level scheduled task) that types the slash command for you, per the chapter's explicit example about `/weekly-review` and Fridays.
+- *No novel judgment*: deciding whether to take a new client whose timeline conflicts with an existing commitment is a one-off, high-stakes judgment call with no stable "shape" yet; the chapter's answer holds here too — write the context down and think it through directly, rather than writing a `/decide-new-client` skill.
+
+**6. Legacy commands vs. SKILL.md format, and which to pick.**
+The chapter itself frames the legacy `.claude/commands/<name>.md` format as simpler and matching its own outline, reserving `.claude/skills/<name>/SKILL.md` for skills that need automatic invocation, attached supporting files, or restricted tool access via `allowed-tools`. The "community perspective" research adds that the two have since merged into one system, that a SKILL.md takes precedence over a same-named legacy command, and that SKILL.md lazy-loads its body (cheaper on context as skill count grows) while legacy commands insert their full content every time. For five starter skills that are always typed manually and never need auto-invocation, the legacy format remains a reasonable, lower-ceremony choice exactly as the chapter argues; the SKILL.md format becomes the better default once a vault's skill count grows well past the chapter's "five is usually enough for six months" guidance, or once any one skill needs to auto-fire from its description rather than from a typed command.
+
+Back to chapter: [[Chapter 7 - Skills That Pay Rent (-capture, -daily, -plan, -process-inbox)]]

@@ -228,9 +228,9 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 
 ## Practice
 
-- Exercises: [[Chapter 6 - Exercises]] · Answers: [[Chapter 6 - Exercises - Answers]]
-- Quiz: [[Chapter 6 - Quiz]] · Answers: [[Chapter 6 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 6 - First-Principles Assignments]] · Answers: [[Chapter 6 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Exercises]] · Answers: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Quiz]] · Answers: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - First-Principles Assignments]] · Answers: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - First-Principles Assignments - Answers]]
 - Flashcards for this chapter are in the book-wide deck, tagged `#flashcards/system-design-interview/ch6` — see [[System Design Interview - Flashcards]]
 
 ## Video

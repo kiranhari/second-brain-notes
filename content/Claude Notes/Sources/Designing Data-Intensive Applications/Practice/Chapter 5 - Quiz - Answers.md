@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - Quiz - Answers
 
-Answer key and explanations for [[Chapter 5 - Quiz]].
+Answer key and explanations for [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Quiz]].
 
 ## Medium
 

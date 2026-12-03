@@ -8,7 +8,7 @@ status: done
 
 # Chapter 6 - Exercises - Answers
 
-Detailed answers to [[Chapter 6 - Exercises]]. Try each question yourself first.
+Detailed answers to [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 6 - Exercises]]. Try each question yourself first.
 
 ## 1. User doesn't see their own comment after posting
 

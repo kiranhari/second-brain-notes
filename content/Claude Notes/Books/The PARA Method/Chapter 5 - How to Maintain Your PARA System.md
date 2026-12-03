@@ -161,9 +161,9 @@ Before moving on, write 2-4 sentences here summarizing this chapter from memory,
 - Does `Claude Notes/` get resolved into `03-Resources/Obsidian and PKM/` at the moment Second Brain Build-Out archives (per this chapter's "scan before archiving" trigger), or does it stay permanently separate as previously decided?
 
 ## Practice
-- Exercises: [[Chapter 5 - Exercises]] · Answers: [[Chapter 5 - Exercises - Answers]]
-- Quiz: [[Chapter 5 - Quiz]] · Answers: [[Chapter 5 - Quiz - Answers]]
-- First-principles assignments: [[Chapter 5 - First-Principles Assignments]] · Answers: [[Chapter 5 - First-Principles Assignments - Answers]]
+- Exercises: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - Exercises]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - Exercises - Answers]]
+- Quiz: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - Quiz]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - Quiz - Answers]]
+- First-principles assignments: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - First-Principles Assignments]] · Answers: [[Claude Notes/Books/The PARA Method/Practice/Chapter 5 - First-Principles Assignments - Answers]]
 - Flashcards for this chapter are in the source-wide deck, tagged `#flashcards/para-method/ch5` — see [[The PARA Method - Flashcards]]
 
 ## Sources (external, beyond the book)

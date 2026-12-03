@@ -1,0 +1,276 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Hands-On Large Language Models - MOC.md",
+      "x": 0,
+      "y": -200,
+      "width": 420,
+      "height": 120,
+      "color": "1"
+    },
+    {
+      "id": "n2",
+      "type": "group",
+      "label": "Chapter units",
+      "x": -200,
+      "y": 0,
+      "width": 1900,
+      "height": 900,
+      "color": "5"
+    },
+    {
+      "id": "n3",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 1 - An Introduction to Large Language Models.md",
+      "x": -150,
+      "y": 40,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n4",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 2 - Tokens and Embeddings.md",
+      "x": 310,
+      "y": 40,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n5",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 3 - Looking Inside Large Language Models.md",
+      "x": 770,
+      "y": 40,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n6",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 4 - Text Classification.md",
+      "x": 1230,
+      "y": 40,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n7",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 5 - Text Clustering and Topic Modeling.md",
+      "x": -150,
+      "y": 300,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n8",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 6 - Prompt Engineering.md",
+      "x": 310,
+      "y": 300,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n9",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 7 - Advanced Text Generation Techniques and Tools.md",
+      "x": 770,
+      "y": 300,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n10",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 8 - Semantic Search and Retrieval-Augmented Generation.md",
+      "x": 1230,
+      "y": 300,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n11",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 9 - Multimodal Large Language Models.md",
+      "x": -150,
+      "y": 560,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n12",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 10 - Creating Text Embedding Models.md",
+      "x": 310,
+      "y": 560,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n13",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 11 - Fine-Tuning Representation Models for Classification.md",
+      "x": 770,
+      "y": 560,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n14",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Chapter 12 - Fine-Tuning Generation Models.md",
+      "x": 1230,
+      "y": 560,
+      "width": 420,
+      "height": 140
+    },
+    {
+      "id": "n27",
+      "type": "group",
+      "label": "Guides and trackers",
+      "x": -200,
+      "y": 950,
+      "width": 1900,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "n28",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Hands-On Large Language Models - Cheat Sheet.md",
+      "x": -150,
+      "y": 1000,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "id": "n30",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Hands-On Large Language Models - Links.md",
+      "x": 310,
+      "y": 1000,
+      "width": 420,
+      "height": 120
+    },
+    {
+      "id": "n32",
+      "type": "file",
+      "file": "Claude Notes/Sources/Hands-On Large Language Models/Flashcards/Hands-On Large Language Models - Flashcards.md",
+      "x": 770,
+      "y": 1000,
+      "width": 420,
+      "height": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "n15",
+      "fromNode": "n1",
+      "toNode": "n3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "n16",
+      "fromNode": "n3",
+      "toNode": "n4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n17",
+      "fromNode": "n4",
+      "toNode": "n5",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n18",
+      "fromNode": "n5",
+      "toNode": "n6",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n19",
+      "fromNode": "n6",
+      "toNode": "n7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n20",
+      "fromNode": "n7",
+      "toNode": "n8",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n21",
+      "fromNode": "n8",
+      "toNode": "n9",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n22",
+      "fromNode": "n9",
+      "toNode": "n10",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n23",
+      "fromNode": "n10",
+      "toNode": "n11",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n24",
+      "fromNode": "n11",
+      "toNode": "n12",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n25",
+      "fromNode": "n12",
+      "toNode": "n13",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n26",
+      "fromNode": "n13",
+      "toNode": "n14",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "n29",
+      "fromNode": "n1",
+      "toNode": "n28",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "n31",
+      "fromNode": "n1",
+      "toNode": "n30",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "n33",
+      "fromNode": "n1",
+      "toNode": "n32",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

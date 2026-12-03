@@ -5,7 +5,7 @@ tags: [book-notes, first-principles, answers, system-design]
 
 # Chapter 5 first-principles assignments — answers
 
-Assignments: [[Chapter 5 - First-Principles Assignments]].
+Assignments: [[Claude Notes/Books/System Design Interview/Practice/Chapter 5 - First-Principles Assignments]].
 
 ## Assignment 1: locality of change
 

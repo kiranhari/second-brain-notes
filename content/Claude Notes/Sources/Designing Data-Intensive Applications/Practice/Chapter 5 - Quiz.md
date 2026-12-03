@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - Quiz
 
-Multiple choice. No answers here, check [[Chapter 5 - Quiz - Answers]] once you've picked an answer for each. Chapter note: [[Chapter 5 - Encoding and Evolution]].
+Multiple choice. No answers here, check [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Quiz - Answers]] once you've picked an answer for each. Chapter note: [[Chapter 5 - Encoding and Evolution]].
 
 ## Medium
 

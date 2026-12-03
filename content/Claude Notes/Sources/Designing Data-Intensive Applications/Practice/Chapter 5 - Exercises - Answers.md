@@ -8,7 +8,7 @@ status: done
 
 # Chapter 5 - Exercises - Answers
 
-Detailed answers to [[Chapter 5 - Exercises]]. Try each question yourself first.
+Detailed answers to [[Claude Notes/Sources/Designing Data-Intensive Applications/Practice/Chapter 5 - Exercises]]. Try each question yourself first.
 
 ## 1. Adding an optional field with a new tag number in Protobuf
 

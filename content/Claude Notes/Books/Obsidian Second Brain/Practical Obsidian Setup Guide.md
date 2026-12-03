@@ -13,12 +13,12 @@ This is the action plan, not the explanation — for the reasoning behind any st
 
 ## Phase 0 — Already done (nothing to do here)
 Built during this project, verify it exists rather than redo it:
-- [x] Vault at `SecondBrain/`, PARA folders (`00-Inbox` through `07-Periodic-Notes`), `Dashboards/`
-- [x] Templates: Daily Note, Book Note, Meeting Note, Article Summary, Weekly Review, Monthly Review, Project Note
-- [x] Two dashboards, each with a working native-Bases version: `Reading Dashboard`, `Project Dashboard`
-- [x] One real project tracked properly: `01-Projects/Gloss Local`
-- [x] A CSS snippet ready (not yet enabled): `.obsidian/snippets/second-brain-starter.css`
-- [x] Nine chapter notes + Conclusion + MOC in `Claude Notes/`, with every open decision logged in one place
+- [ ] Vault at `SecondBrain/`, PARA folders (`00-Inbox` through `07-Periodic-Notes`), `Dashboards/`
+- [ ] Templates: Daily Note, Book Note, Meeting Note, Article Summary, Weekly Review, Monthly Review, Project Note
+- [ ] Two dashboards, each with a working native-Bases version: `Reading Dashboard`, `Project Dashboard`
+- [ ] One real project tracked properly: `01-Projects/Gloss Local`
+- [ ] A CSS snippet ready (not yet enabled): `.obsidian/snippets/second-brain-starter.css`
+- [ ] Nine chapter notes + Conclusion + MOC in `Claude Notes/`, with every open decision logged in one place
 
 ---
 

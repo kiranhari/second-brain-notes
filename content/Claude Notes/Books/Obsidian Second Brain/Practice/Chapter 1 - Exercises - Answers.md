@@ -1,0 +1,14 @@
+---
+tags: [practice, exercises, answers]
+---
+# Chapter 1 — Exercises — Answers
+
+**1.** The chapter's own rule: avoid nesting the vault inside a cloud-sync folder *only if* you plan to use the Obsidian Git plugin later, because Git and cloud-sync clients can conflict over the same files (both want to manage the same file changes). If you're not planning to use Git, placing the vault inside iCloud is "perfectly safe," per the book (said about Dropbox/Drive, but the same logic applies to iCloud). So: if Git is a real future plan, keep the vault outside iCloud now and add Git later; if Git is unlikely, just put it in iCloud today — the structure/workflows work identically either way.
+
+**2.** The book's reasoning is about *compounding friction*: Quick Open is faster than clicking through the File Explorer for every single note you open, and the Command Palette replaces hunting through menus for *any* action. Over "dozens of times a day," even a one-second saving compounds into real time and, more importantly, keeps you in flow rather than breaking your train of thought to navigate the UI. A concrete scenario: mid-sentence, you want to check a related note — with Quick Open, that's `Cmd+O`, three letters, Enter, back to typing in under two seconds; with a mouse, it's find-the-folder, click, scroll, click, losing your place in the sentence.
+
+**3.** Example: a "Workout Log — 2026-11-18" note with a `## What I Did` section linking to `[[Exercise - Deadlift]]` and a `## How I Felt` section linking to `[[Sleep Tracking]]`. Once both target notes exist, opening `[[Exercise - Deadlift]]` shows the workout log in its Backlinks panel automatically — same mechanism as the book's meeting-note example, just applied to fitness tracking instead of work.
+
+**4.** This week: place the vault inside Google Drive or Dropbox (whichever you already use), let the desktop client handle syncing — zero extra setup, matches the book's explicit "perfectly safe for most users" guidance. When ready for Git: move the vault out of the cloud-synced folder first (to avoid the conflict the book warns about), initialize it as a Git repo, connect it to a private GitHub/GitLab repo, and install the Obsidian Git plugin (full steps in Ch.9). The switch is a one-time migration, not a redesign of your folder structure.
+
+**5.** A folder of plain Markdown files means any text editor, any programming language, or even just `cat` in a terminal can read your notes with zero dependency on Obsidian continuing to exist or stay compatible. A proprietary binary format ties your decades of thinking to one company's software staying available, maintained, and willing to export your data — if that company disappears or changes its format, your "second brain" becomes unreadable. This is the structural argument behind the whole book's local-first philosophy (see also the Chapter 1 note's First-Principles Breakdown section).

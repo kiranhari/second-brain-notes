@@ -2,7 +2,7 @@
 title: "Designing Data-Intensive Applications - Cheat Sheet"
 book: "[[Designing Data-Intensive Applications - MOC|Designing Data-Intensive Applications]]"
 tags: [book-notes, cheat-sheet, ddia]
-status: in-progress
+status: complete
 ---
 
 # Designing Data-Intensive Applications - Cheat Sheet
@@ -163,7 +163,206 @@ See [[Chapter 6 - Replication]] for full explanations.
 - Guarantee a user sees their own just-made write → read-your-writes consistency, Ch. 6
 - Maximize resilience to gray failures and network partitions → leaderless + quorum reads/writes, Ch. 6
 
+## Chapter 7 - Sharding
+
+See [[Chapter 7 - Sharding]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Sharding (partitioning) | Splitting a dataset across nodes to scale beyond one node's capacity |
+| Partition key | The field that determines which shard a record belongs to |
+| Hot shard | A shard with disproportionately high load relative to other shards |
+| Key-range sharding | Shards own contiguous key ranges; supports range queries, risks hot spots |
+| Hash-mod-N sharding | `hash(key) % N`; simple, but rebalances most keys whenever N changes |
+| Fixed number of shards | Key-to-shard mapping is fixed forever; only shard-to-node mapping changes |
+| Consistent hashing | Keys tend to stay mapped to the same shard as the shard count changes (not ACID/replica consistency) |
+| Automatic vs. manual rebalancing | System-triggered vs. human-triggered shard reassignment |
+| Local secondary index | Index scoped to one shard's own records; cheap writes, scatter-gather reads |
+| Global secondary index | Index partitioned by indexed value across all shards; cheap reads, multi-shard writes |
+| Coordination service (ZooKeeper, etcd) | Tracks the authoritative shard-to-node mapping and notifies routing components |
+
+**If you're trying to...** → see technique
+- Scale a dataset past one node's disk or write-throughput limit → shard it, Ch. 7
+- Support efficient range scans (e.g. by timestamp) → key-range sharding, Ch. 7
+- Avoid most keys moving every time you add/remove a node → fixed number of shards, Ch. 7
+- Search by a field that isn't the partition key → secondary index, local (write-cheap) or global (read-cheap), Ch. 7
+- Avoid a rebalance storm from a flapping node → separate automatic failure detection from automatic rebalancing, Ch. 7
+
+## Chapter 8 - Transactions
+
+See [[Chapter 8 - Transactions]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| ACID | Atomicity, consistency, isolation, durability; consistency depends on the application, not the database |
+| Dirty read / dirty write | Reading / overwriting another transaction's uncommitted data |
+| Read committed | Prevents dirty reads and dirty writes only |
+| Snapshot isolation | Each transaction reads one consistent point-in-time view; prevents read skew |
+| MVCC | Keeping multiple committed row versions side by side to implement snapshot isolation |
+| Lost update | Two concurrent read-modify-write cycles; one write clobbers the other |
+| Write skew | Two transactions read overlapping data, write to different objects, break a cross-object invariant |
+| Phantom | A write changes the result of another transaction's earlier search query |
+| Serializability | Strongest isolation; result equivalent to transactions run one at a time |
+| Two-phase locking (2PL) | Pessimistic serializability via shared/exclusive locks held until commit |
+| Serializable snapshot isolation (SSI) | Optimistic serializability; checks and aborts only at commit time |
+| Two-phase commit (2PC) | Coordinator-driven prepare-then-commit protocol for atomic cross-node commit |
+| In doubt | A prepared participant waiting on a crashed coordinator's final decision |
+
+**If you're trying to...** → see technique
+- Enforce a cross-row invariant (balance sum, uniqueness, "at least one of N") → explicit row locks or serializable isolation, Ch. 8
+- Avoid losing a concurrent counter increment → atomic database operation, not a read-modify-write cycle, Ch. 8
+- Guarantee a message is processed exactly once → idempotent processed-ID table in the same database transaction, Ch. 8
+- Get serializability without 2PL's blocking cost → serializable snapshot isolation (SSI), if contention is low, Ch. 8
+
+## Chapter 9 - The Trouble with Distributed Systems
+
+See [[Chapter 9 - The Trouble with Distributed Systems]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Partial failure | Some parts of a distributed system break unpredictably while the rest keeps working |
+| Asynchronous packet network | A network giving no guarantee about when, or whether, a message arrives |
+| Time-of-day clock | Wall-clock time, NTP-synchronized, can jump forward or backward |
+| Monotonic clock | Only moves forward; good for elapsed time, meaningless across machines |
+| Clock confidence interval | A clock reading treated as a range (earliest/latest), not a single point |
+| Process pause | An unbounded, unannounced suspension of a node's execution (GC, VM pause, swap, etc.) |
+| Quorum | Majority-vote decision so no single unreliable node is trusted alone |
+| Zombie | A client that lost its lease without realizing it and still acts as the holder |
+| Fencing token | A monotonically increasing number used to reject writes from a superseded lease holder |
+| Byzantine fault | A node that actively lies, not just fails or slows down; out of scope for most server systems |
+| Safety property | Must always hold; a violation is permanent once it happens |
+| Liveness property | "Eventually" something good happens; allowed caveats |
+| Deterministic simulation testing (DST) | Running real code through many randomized, fully replayable simulated executions |
+
+**If you're trying to...** → see technique
+- Decide how long a timeout should be → measure real round-trip variability experimentally, there is no universal correct value, Ch. 9
+- Order events across nodes correctly → prefer logical clocks over physical clock timestamps, Ch. 9
+- Protect shared storage from a paused or delayed lease holder → fencing tokens, Ch. 9
+- Find distributed-systems bugs before production → fault injection (Jepsen) or deterministic simulation testing, Ch. 9
+
+## Chapter 10 - Consistency and Consensus
+
+See [[Chapter 10 - Consistency and Consensus]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Linearizability | A recency guarantee: behaves as if there is one copy of the data, operations are atomic |
+| Register | The abstract single object (key, row, document) linearizability is defined over |
+| Serializability vs. linearizability | Serial transaction order (no recency requirement) vs. single-object recency (no transaction grouping) |
+| Strict serializability | Serializability + linearizability together |
+| CAP theorem | Consistent (CP) or available (AP) during a partition; narrow scope, mostly historical today |
+| Lamport clock | (counter, node ID); total order consistent with causality, not linearizable |
+| Hybrid logical clock | Physical time + Lamport-style forward jump; used by CockroachDB |
+| Vector clock | Per-node counters; can detect true concurrency unlike Lamport/hybrid clocks |
+| Consensus | Multiple nodes agreeing on one value despite faults; requires a majority |
+| FLP impossibility result | No guaranteed termination in pure async model if a node may crash; timeouts/randomness fix this in practice |
+| Epoch / ballot / term number | Ensures only one leader is valid per epoch in Raft/Paxos/VR/Zab |
+| Coordination service | Consensus-backed service (ZooKeeper, etcd, Consul) for locks, leases, fencing, discovery |
+
+**If you're trying to...** → see technique
+- Decide whether quorum reads/writes alone give you strong consistency → no, per Figure 10-6; add synchronous read repair or use consensus, Ch. 10
+- Generate ordered, causally-consistent IDs across nodes without a single point of failure → Lamport or hybrid logical clocks, Ch. 10
+- Implement a fault-tolerant lock, lease, or uniqueness constraint → consensus (not logical clocks alone), Ch. 10
+- Decide whether to pay for consensus → use it for locks/fencing, prefer a cache with TTL for service discovery, Ch. 10
+
+## Chapter 11 - Batch Processing
+
+See [[Chapter 11 - Batch Processing]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Batch vs. online vs. stream | Bounded-input-run-once vs. request/response vs. never-finishing continuous processing |
+| Human fault tolerance | Bugs are cheap to fix because batch output is regenerated from scratch each run |
+| Working set | The number of distinct keys needing random access, not the total record count |
+| Distributed filesystem (DFS) | Large, replicated blocks spread across machines (HDFS, GlusterFS) |
+| Object store | Bucket + key storage (S3, GCS); immutable objects, no true directories |
+| Mapper / reducer | Extract key-value per record, independently / process all values sharing one key |
+| Shuffle | Distributed sort that groups same-key records together (not random, despite the name) |
+| Sort-merge join | Joining two pre-sorted-by-key streams via merge, no network requests mid-join |
+| Secondary sort | Ordering records within one key's group (e.g., profile before events) |
+| Dataflow engine | Spark/Flink-style engine treating a whole workflow as one job, more flexible than MapReduce |
+| Workflow / DAG | A dependency graph of batch jobs (Airflow, Dagster, Prefect) |
+
+**If you're trying to...** → see technique
+- Count or group values too large to fit in memory → sort first (spills to disk gracefully), don't rely on an in-memory hash table, Ch. 11
+- Join two large, sharded datasets → shuffle both by join key, sort-merge at the reducer, Ch. 11
+- Get a batch job's output into a live production system → push to a stream (Kafka), not direct per-record writes, Ch. 11
+- Speed up a slow chain of MapReduce jobs → migrate to a dataflow engine (Spark, Flink) for operator fusion and locality, Ch. 11
+
+## Chapter 12 - Stream Processing
+
+See [[Chapter 12 - Stream Processing]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Event | A small, immutable, timestamped record of something that happened |
+| Load balancing vs. fan-out | One consumer per message, splitting work / every consumer gets every message |
+| Log-based broker | Kafka/Kinesis-style durable, append-only, offset-tracked, replayable broker |
+| Offset | Monotonically increasing per-partition sequence number, tracked per consumer |
+| Change data capture (CDC) | Streaming a database's own change log to keep other systems in sync |
+| Outbox pattern | A dedicated, stable table exposed to CDC, decoupling internal schema from the change stream |
+| Log compaction | Keeping only the latest event per key; disk usage tracks current size, not full history |
+| Event time vs. processing time | When an event happened vs. when it was actually processed |
+| Straggler event | An event arriving after its time window was declared complete |
+| Stream-stream / stream-table / table-table join | Window join / table-enriched stream / materialized view maintenance |
+| Effectively-once | The honest name for "exactly-once": effect looks singular even if processing retried |
+
+**If you're trying to...** → see technique
+- Keep a search index or cache in sync with a database, without dual writes → change data capture (CDC), Ch. 12
+- Decouple your internal schema from a CDC consumer's public contract → outbox pattern, Ch. 12
+- Rebuild a derived system's full state from a bounded-size topic → log compaction, Ch. 12
+- Avoid a restart looking like a traffic spike in your metrics → window by event time, not processing time, Ch. 12
+
+## Chapter 13 - A Philosophy of Streaming Systems
+
+See [[Chapter 13 - A Philosophy of Streaming Systems]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| System of record | The single authoritative source every derived system traces back to |
+| Total order broadcast | Deciding one global event order; formally equivalent to consensus |
+| Kappa architecture | Batch and stream unified in one engine (replay + exactly-once + event-time windows) |
+| Federated database (polystore) | Unifying reads across many storage engines via one query interface |
+| Unbundled database | Unifying writes across systems via CDC/event logs, Unix-style composition |
+| Write path / read path | Eager precomputed derivation / lazy on-demand querying; they meet at the derived dataset |
+| End-to-end argument | A function is only fully, correctly implemented by the application at the true endpoints |
+| Timeliness vs. integrity | Up-to-date-ness (self-correcting) vs. absence of corruption (permanent until repaired) |
+| Compensating transaction | A later corrective fix-up after a constraint was optimistically violated |
+| Coordination-avoiding system | Strong integrity, deliberately weak timeliness, no synchronous cross-region coordination |
+| Auditing | Actively checking data for corruption rather than assuming correctness |
+
+**If you're trying to...** → see technique
+- Keep several derived systems (index, cache, warehouse) consistent without distributed transactions → one system of record + CDC, Ch. 13
+- Prevent a user's duplicate form submission from double-charging them → end-to-end request ID with a uniqueness constraint, Ch. 13
+- Decide whether a guarantee can be relaxed → ask if it's timeliness (often yes) or integrity (usually no), Ch. 13
+- Enforce a constraint without synchronous cross-shard coordination → compensating transaction (apologize and fix up), if the business accepts it, Ch. 13
+
+## Chapter 14 - Doing the Right Thing
+
+See [[Chapter 14 - Doing the Right Thing]] for full explanations.
+
+| Term | One-line definition |
+|---|---|
+| Algorithmic prison | Systematic exclusion from jobs/housing/insurance by automated "no" decisions, little appeal |
+| "ML is money laundering for bias" | Biased historical data in, falsely "objective" discriminatory output out |
+| Feedback loop (predictive analytics) | A decision that worsens the very conditions influencing its own future decisions |
+| Systems thinking | Reasoning about the whole system, including the humans in it, not just the code |
+| Surveillance (reframing of data collection) | Tracking people as a side effect, serving the collector's interests over the user's |
+| Privacy as a decision right | Freedom to choose what to reveal, to whom, in what context; not the same as secrecy |
+| Data exhaust | Misleading framing of tracking data as worthless byproduct rather than a valuable asset |
+| Data as a toxic asset | Holding personal data is a liability to actively minimize, not just a benefit to maximize |
+| GDPR consent standard | Freely given, specific, informed, unambiguous; silence/pre-ticked boxes don't count |
+| Data minimization | Collect, retain, and process only what is actually necessary for a stated purpose |
+
+**If you're trying to...** → see technique
+- Check whether a predictive/scoring system is ethically sound → ask if there's a real appeal path and whether inputs correlate with protected traits, Ch. 14
+- Decide whether tracking is ethically justified → ask whether it serves the user directly or primarily serves an advertiser, Ch. 14
+- Evaluate whether a privacy policy's consent is meaningful → check for genuine understanding, real alternatives, and real negotiation, Ch. 14
+- Decide what data to collect and retain → minimize collection, purge when no longer needed, consider all possible future governments, Ch. 14
+
 ## Cross-chapter patterns worth noticing
 
-- The OLTP/OLAP split (Ch. 1) and the percentile-vs-mean distinction (Ch. 2) are both instances of the same deeper idea: a single summary number (one database design, one average) hides exactly the information that matters for real decisions (the tail, the minority access pattern).
-- "Don't build for load/scale/complexity you don't have yet" recurs in both chapters (cloud vs. self-host in Ch. 1, premature scalability in Ch. 2), and will likely keep recurring, flag it if it shows up again in later chapters.
+- **A single summary number hides what matters:** OLTP vs. OLAP (Ch. 1), percentile vs. mean (Ch. 2), and timeliness vs. integrity (Ch. 13) all show why collapsing distinct guarantees into one average or one tool fails under real-world edge cases.
+- **Don't build for scale you don't have yet:** Cloud vs. self-host (Ch. 1), premature scalability (Ch. 2), manual sharding (Ch. 7), and unbundling databases (Ch. 13) all repeat the same advice: start with the simplest single-node design until a concrete bottleneck forces complexity.
+- **Asynchrony & determinism beat fragile synchronous locks:** Replication lag (Ch. 6), fencing tokens (Ch. 9), Lamport clocks (Ch. 10), and CDC over 2PC/dual-writes (Ch. 12–13) show how append-only logs and deterministic replay make fault tolerance tractable.
+- Need to pick a tool for a real scenario? See [[Where Does This Go - Quick Reference]].

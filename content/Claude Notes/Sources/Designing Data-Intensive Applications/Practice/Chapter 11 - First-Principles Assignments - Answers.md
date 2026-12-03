@@ -1,0 +1,27 @@
+---
+title: "Chapter 11 - First-Principles Assignments - Answers"
+book: "[[Designing Data-Intensive Applications - MOC|Designing Data-Intensive Applications]]"
+chapter: 11
+tags: [book-notes, first-principles, answers, ddia]
+status: done
+---
+
+# Chapter 11 - First-Principles Assignments - Answers
+
+Model answers to [[Chapter 11 - First-Principles Assignments]]. Compare your own reasoning against this, do not just read it as the "correct" answer.
+
+## Assignment 1
+
+Immutable input and regenerated output protect specifically against bugs in the transformation logic itself, if the code that computes the output is wrong, the fix is simply to correct the code and rerun, since the original input was never touched and the previous output can be discarded or rolled back to a prior version. This property says nothing at all about errors upstream of the batch job, in the data that was captured as input in the first place. Example: imagine an upstream instrumentation bug silently logs every user's timestamp in the wrong time zone for three months before anyone notices. A perfectly correct batch job, run and rerun as many times as you like, will faithfully reprocess that wrong input into equally wrong output every single time, since human fault tolerance only guarantees that *the transformation* is cheap to fix and rerun, not that *the input data itself* is correct. Fixing this requires going back and correcting or regenerating the upstream data, which is an entirely different, often much harder problem than anything human fault tolerance addresses.
+
+## Assignment 2
+
+A reducer's entire efficiency rests on one specific guarantee: that once it has moved past a given key, it will never again see that key, because all records sharing that key are guaranteed to already be grouped together, consecutively, by the time they reach the reducer. Sorting is what produces this guarantee as a natural side effect, once a sequence is sorted by key, every occurrence of a given key is, by definition, adjacent to every other occurrence of that same key, with no other key's records interleaved in between. Hashing alone, without the sorting step, could tell you which reducer a key's records should go to, but it does not establish any ordering guarantee about when those records arrive relative to each other at that reducer, records for the same key could still arrive scattered, intermixed with records for other keys. The single structural reason this lets a reducer avoid random access or unbounded memory: because the reducer can process records in strict arrival order and knows, the moment it sees a new key value, that every record for the previous key has already been seen in full, it only ever needs to hold the current key's accumulated state in memory, never the entire dataset, and it never needs to jump backward to revisit an earlier key.
+
+## Assignment 3
+
+The true part of the claim: MapReduce's specific execution strategy, its rigid map-then-sort-then-reduce staging, its mandatory synchronous write of every intermediate result to the distributed filesystem, and its one-new-process-per-task startup overhead, genuinely has been superseded and is no longer the state of the art. The misleading part: this does not mean the underlying algorithmic idea MapReduce was built around became obsolete too. The shuffle, sorting records by key to bring every occurrence of a key together so it can be processed with only local, bounded memory, is exactly what dataflow engines like Spark and Flink still do internally, the book explicitly says systems like BigQuery have merely optimized their own shuffle implementations, not replaced the underlying technique. What dataflow engines kept: the shuffle-based grouping and joining mechanism itself. What they discarded: the forced disk round trip between every map and reduce stage, the rigid alternation between exactly two operator types, and the inability to fuse adjacent operators or start a downstream stage before an upstream one fully finishes.
+
+## Assignment 4
+
+The three problems: (1) per-record network request overhead being far slower than batch throughput, (2) many concurrent batch tasks overwhelming the production database's serving capacity, and (3) loss of the clean all-or-nothing output guarantee, since external writes become visible immediately and can't be undone if the job later fails. A Kafka-style streaming handoff directly solves problem (1), since the batch job now performs fast, sequential, buffered writes to the stream rather than slow, individual, synchronous writes to the database itself. It also substantially addresses problem (2), since the stream acts as a buffer between the batch job and the database, letting the downstream consumer control and throttle its own read rate rather than being forced to absorb the batch job's full write-burst speed directly. Problem (3), however, is not automatically solved by streaming alone, the chapter is explicit that consumers must still implement their own additional mechanism: hiding any data they've consumed from the stream as not-yet-visible, uncommitted state, until the batch job sends an explicit separate "job complete" signal, conceptually identical to how an uncommitted transaction stays invisible under read-committed isolation until it actually commits. Streaming moves the all-or-nothing problem downstream and makes it easier to solve correctly, but it does not eliminate the need to solve it at all.

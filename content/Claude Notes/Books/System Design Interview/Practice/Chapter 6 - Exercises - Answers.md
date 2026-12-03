@@ -5,7 +5,7 @@ tags: [book-notes, exercises, answers, system-design]
 
 # Chapter 6 exercises — answers
 
-Questions: [[Chapter 6 - Exercises]].
+Questions: [[Claude Notes/Books/System Design Interview/Practice/Chapter 6 - Exercises]].
 
 ## 1. N=5, W=2, R=2
 
