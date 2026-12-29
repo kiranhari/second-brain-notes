@@ -1,0 +1,2 @@
+- Put new captures in `00-Inbox/` without classifying, renaming, or tagging them first.
+- Move inactive projects, closed areas, or dead resources to `04-Archive/`; nothing there gets deleted.

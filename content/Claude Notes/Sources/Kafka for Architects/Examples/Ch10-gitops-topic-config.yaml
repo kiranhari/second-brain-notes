@@ -1,0 +1,64 @@
+# Ch10-gitops-topic-config.yaml
+# GitOps-style declarative Kafka topic definition, extending the book's
+# Figure 10.1 example ("Topic: name: profiles, partitions: 8") with the
+# full set of functional requirements described in section 10.1.3.
+#
+# Intended to live in a Git repo as the single source of truth; a CI/CD
+# pipeline (webhook-triggered, as in Figure 10.1) diffs this against the
+# live cluster state and applies only the necessary changes.
+#
+# Format is illustrative/tool-agnostic — adapt field names to whichever
+# GitOps tool you adopt (Kafka-GitOps, Jikkou, Strimzi KafkaTopic CRD, etc.)
+
+topics:
+  - name: profiles
+    partitions: 8
+    replicationFactor: 3
+    config:
+      retention.ms: -1          # permanent retention
+      cleanup.policy: compact   # latest-state-per-key topic
+      min.insync.replicas: 2
+      compression.type: lz4
+
+    # --- Functional requirements (10.1.3) ---
+    businessEvent: ProfileUpdated
+    producer:
+      serviceId: profile-service
+    consumers:
+      - serviceId: customer360-service
+        consumerGroup: customer360-ods-group
+        assignmentStrategy: server-side   # Kafka 3.0+ default
+        consumptionModel: exclusive       # one partition per consumer in group
+    key:
+      field: customerId
+      serializer: string
+    value:
+      format: avro
+      serializer: avro
+      schemaCompatibility: backward
+    headers:
+      - name: correlationId
+        required: true
+      - name: schemaVersion
+        required: true
+    allowNullKeys: false
+    producerAcks: all
+    consumerOffsetCommit: manual
+
+    # --- Nonfunctional requirements (10.1.4) ---
+    nonfunctional:
+      avgMessageSizeBytes: 2048
+      peakMessageSizeBytes: 16384
+      latency:
+        p95Ms: 500
+        p99Ms: 1000
+        maxMs: 3000
+      throughput:
+        expectedVolumePerDay: 300000
+        peakRatePerSec: 50
+        burstRatePerSec: 100
+      dataLossTolerance: critical   # no message loss acceptable
+      encryption:
+        inTransit: tls
+        atRest: true
+      deadLetterTopic: profiles.DLT

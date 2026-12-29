@@ -1,0 +1,223 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/The Algorithm Design Manual - MOC.md",
+      "x": 1200,
+      "y": -220,
+      "width": 480,
+      "height": 140,
+      "color": "1"
+    },
+    {
+      "id": "cheatsheet",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/The Algorithm Design Manual - Cheat Sheet.md",
+      "x": 1760,
+      "y": -220,
+      "width": 440,
+      "height": 140
+    },
+    {
+      "id": "links",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/The Algorithm Design Manual - Links.md",
+      "x": 2260,
+      "y": -220,
+      "width": 320,
+      "height": 140
+    },
+    {
+      "id": "flashcards",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Flashcards/The Algorithm Design Manual - Flashcards.md",
+      "x": 640,
+      "y": -220,
+      "width": 440,
+      "height": 140
+    },
+    {
+      "id": "grp_part1",
+      "type": "group",
+      "label": "Part I — Practical Algorithm Design (full-recipe chapters)",
+      "x": 0,
+      "y": 0,
+      "width": 3100,
+      "height": 420
+    },
+    {
+      "id": "ch1",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 1 - Introduction to Algorithm Design.md",
+      "x": 40, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch2",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 2 - Algorithm Analysis.md",
+      "x": 360, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch3",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 3 - Data Structures.md",
+      "x": 680, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch4",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 4 - Sorting and Searching.md",
+      "x": 1000, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch5",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 5 - Graph Traversal.md",
+      "x": 1320, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch6",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 6 - Weighted Graph Algorithms.md",
+      "x": 1640, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch7",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 7 - Combinatorial Search and Heuristic Methods.md",
+      "x": 1960, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch8",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 8 - Dynamic Programming.md",
+      "x": 2280, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch9",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 9 - Intractable Problems and Approximation Algorithms.md",
+      "x": 2600, "y": 60, "width": 300, "height": 110
+    },
+    {
+      "id": "ch10",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 10 - How to Design Algorithms.md",
+      "x": 2920, "y": 60, "width": 160, "height": 110
+    },
+    {
+      "id": "gist1",
+      "type": "text",
+      "text": "**Ch 1-2**: What's an algorithm vs. heuristic; counter-examples; RAM model; Big-Oh.",
+      "x": 40, "y": 220, "width": 620, "height": 100
+    },
+    {
+      "id": "gist2",
+      "type": "text",
+      "text": "**Ch 3-4**: Data structures, hashing; sorting (heap/merge/quick), binary search, divide-and-conquer.",
+      "x": 680, "y": 220, "width": 620, "height": 100
+    },
+    {
+      "id": "gist3",
+      "type": "text",
+      "text": "**Ch 5-6**: BFS/DFS traversal and applications; MST, shortest paths, network flow.",
+      "x": 1320, "y": 220, "width": 620, "height": 100
+    },
+    {
+      "id": "gist4",
+      "type": "text",
+      "text": "**Ch 7-8**: Backtracking + heuristic search (annealing); dynamic programming.",
+      "x": 1960, "y": 220, "width": 620, "height": 100
+    },
+    {
+      "id": "gist5",
+      "type": "text",
+      "text": "**Ch 9-10**: P vs NP, reductions, approximation algorithms; the book's own 5-step design checklist.",
+      "x": 2600, "y": 220, "width": 480, "height": 100
+    },
+    {
+      "id": "grp_part2",
+      "type": "group",
+      "label": "Part II — The Hitchhiker's Guide to Algorithms (catalog reference notes, lighter treatment — see MOC)",
+      "x": 0,
+      "y": 480,
+      "width": 3100,
+      "height": 300
+    },
+    {
+      "id": "ch12",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 12 - Catalog - Data Structures.md",
+      "x": 40, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch13",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 13 - Catalog - Numerical Problems.md",
+      "x": 440, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch14",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 14 - Catalog - Combinatorial Problems.md",
+      "x": 840, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch15",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 15 - Catalog - Graph Problems Polynomial-Time.md",
+      "x": 1240, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch16",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 16 - Catalog - Graph Problems Hard.md",
+      "x": 1640, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch17",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 17 - Catalog - Computational Geometry.md",
+      "x": 2040, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch18",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 18 - Catalog - Set and String Problems.md",
+      "x": 2440, "y": 540, "width": 360, "height": 100
+    },
+    {
+      "id": "ch19",
+      "type": "file",
+      "file": "Claude Notes/Sources/The Algorithm Design Manual/Chapter 19 - Algorithmic Resources.md",
+      "x": 2840, "y": 540, "width": 220, "height": 100
+    },
+    {
+      "id": "gist6",
+      "type": "text",
+      "text": "**Part II scoping**: ~75 catalog problems compressed into 7 reference notes (one per top-level catalog chapter) instead of 75 full-recipe units — each problem keeps its definition, I/O, key facts, related problems, and implementation pointers. See MOC for the full rationale.",
+      "x": 840, "y": 680, "width": 1560, "height": 80
+    }
+  ],
+  "edges": [
+    { "id": "e1", "fromNode": "ch1", "toNode": "ch2", "fromSide": "right", "toSide": "left" },
+    { "id": "e2", "fromNode": "ch2", "toNode": "ch3", "fromSide": "right", "toSide": "left" },
+    { "id": "e3", "fromNode": "ch3", "toNode": "ch4", "fromSide": "right", "toSide": "left" },
+    { "id": "e4", "fromNode": "ch4", "toNode": "ch5", "fromSide": "right", "toSide": "left" },
+    { "id": "e5", "fromNode": "ch5", "toNode": "ch6", "fromSide": "right", "toSide": "left" },
+    { "id": "e6", "fromNode": "ch6", "toNode": "ch7", "fromSide": "right", "toSide": "left" },
+    { "id": "e7", "fromNode": "ch7", "toNode": "ch8", "fromSide": "right", "toSide": "left" },
+    { "id": "e8", "fromNode": "ch8", "toNode": "ch9", "fromSide": "right", "toSide": "left" },
+    { "id": "e9", "fromNode": "ch9", "toNode": "ch10", "fromSide": "right", "toSide": "left" },
+    { "id": "e10", "fromNode": "ch10", "toNode": "ch12", "fromSide": "bottom", "toSide": "top", "label": "Part II begins" },
+    { "id": "e11", "fromNode": "ch12", "toNode": "ch13", "fromSide": "right", "toSide": "left" },
+    { "id": "e12", "fromNode": "ch13", "toNode": "ch14", "fromSide": "right", "toSide": "left" },
+    { "id": "e13", "fromNode": "ch14", "toNode": "ch15", "fromSide": "right", "toSide": "left" },
+    { "id": "e14", "fromNode": "ch15", "toNode": "ch16", "fromSide": "right", "toSide": "left" },
+    { "id": "e15", "fromNode": "ch16", "toNode": "ch17", "fromSide": "right", "toSide": "left" },
+    { "id": "e16", "fromNode": "ch17", "toNode": "ch18", "fromSide": "right", "toSide": "left" },
+    { "id": "e17", "fromNode": "ch18", "toNode": "ch19", "fromSide": "right", "toSide": "left" },
+    { "id": "e18", "fromNode": "moc", "toNode": "ch1", "fromSide": "bottom", "toSide": "top" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "partitions": [
+    { "topic": "orders", "partition": 0, "replicas": [0, 1] },
+    { "topic": "orders", "partition": 1, "replicas": [1, 2] },
+    { "topic": "orders", "partition": 2, "replicas": [2, 0] },
+    { "topic": "orders", "partition": 3, "replicas": [0, 2] }
+  ]
+}

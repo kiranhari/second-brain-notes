@@ -1,0 +1,16 @@
+---
+title: "Talk 11 Revisited — Exercises — Answers"
+tags: [book-notes, poor-charlies-almanack, exercises, answers]
+---
+
+# Talk 11 Revisited — Exercises — Answers
+
+See [[Talk 11 Revisited]]. Questions: [[Talk 11 Revisited - Exercises]]
+
+1. **The irony, and why Munger highlights it.** Harris won the American Psychological Association's George A. Miller Award for her 1995 paper — and the award is named after George A. Miller, the same Harvard psychology department chair who personally signed the letter dismissing her from the PhD program in 1960. Munger highlights the specific naming detail (rather than a generic "she was vindicated years later") because it makes the authority-misinfluence lesson concrete and verifiable: it's not just that she was eventually proven right in the abstract, it's that the correction came wearing the exact name of the original error, which is a far sharper, more memorable illustration of institutions being wrong than any generic statement could be.
+
+2. **Why the failed letter is informative.** If Munger's letter had succeeded, the story would read as "status and advocacy fix institutional errors" — a comforting but misleading lesson. Because it failed, the actual lesson is sharper and less comfortable: even a highly respected alumnus's direct appeal couldn't move Harvard to formally correct its own decades-old error, which means the real correction mechanism in this story was Harris's own patient, evidence-based work and the APA's separate award process — not personal influence or persuasion. This supports the First-Principles Breakdown's conclusion that institutional self-correction is much harder and rarer than evidence-driven correction through a different channel.
+
+3. **Similarity and difference versus Samuel Johnson/Oxford.** Similarity: both Harris and Johnson were let go by a prestigious institution (Harvard's PhD program; Oxford, without a degree) for reasons tied to the institution's own standards or constraints, and both later achieved enough outside recognition that the originating institution arguably owed them amends. Difference: Oxford eventually did grant Johnson a doctorate once he became famous, directly correcting its earlier outcome, while Harvard never granted Harris a PhD despite Munger's direct advocacy — making the Harris case a story of correction happening *around* the institution (via the APA award, via Steven Pinker's later arrival and admiration) rather than *through* it, unlike the full-circle Johnson/Oxford story.
+
+4. **Restated three-part claim, and which parts are most/least convincing.** Munger's claim: (1) academic psychology matters a great deal; (2) despite that, most of its PhD practitioners present it poorly; (3) his own framing of the subject is often more practically useful than standard textbooks. Open-ended for the reader's own judgment, but a reasonable answer notes that part (1) is least controversial and easiest to accept, part (2) is plausible given the "25 tendencies rarely studied in combination" critique running through this whole talk, and part (3) is the hardest to fully verify independently, since it's a comparative claim about Munger's own work that he himself is making — the kind of self-assessment that's worth holding to the same skeptical standard as any other claim in the book.

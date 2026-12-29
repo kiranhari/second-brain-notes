@@ -1,0 +1,58 @@
+---
+title: "Lecture 13 - First-Principles Assignments - Answers"
+tags: [practice, first-principles, answers, cs329z, lecture13]
+---
+
+# Lecture 13 — First-Principles Assignments — Answers
+
+See the assignments in [[Lecture 13 - First-Principles Assignments]]. Compare your own answers against these before reading the main note's "First-principles breakdown" section, if you haven't already.
+
+## Assignment 1 — The interchangeable-judge claim
+
+1. **Plain restatement**: if a system uses a language model to produce a judgment, that judgment can always be trusted at the same level, no matter what specifically it's judging.
+2. **One assumption**: that "being a language model" is the operative property determining trustworthiness, rather than what the model was trained or validated on and what kind of artifact it's judging.
+3. **Ground truths needed**: a G-Eval-style judge, a reward model, and an agent-as-a-judge system would all need to be trained/validated on comparably representative data for the artifact type they're each asked to judge, and that artifact type would need to be comparably easy to reason about (a static block of text vs. a multi-step trajectory with implicit intent and partial failures).
+4. **Rebuilt plainly**: the lecture's own three-phase lineage shows these are progressively harder tasks sharing only the surface mechanism. G-Eval judges a bounded artifact against an explicit rubric. Reward models are trained end-to-end on tens of thousands of explicit preference tuples for exactly the distribution they'll be used on. Agent-as-a-judge must additionally parse an unbounded multi-step process with no fixed rubric and reason about intent and recoverable failure — and the lecture reports directly that this phase's trust has *not* transferred from the earlier phases' validated trust ("did not work as well as we thought immediately").
+5. **Boundary**: using an LLM judge validated only on summarization quality (G-Eval's domain) to grade whether a 50-step coding-agent trajectory actually solved its task, with no separate trajectory-specific validation, is a realistic failure drawn directly from this lecture's own section 10 finding.
+
+**Claude's own first-principles breakdown found**: the specific textual detail that the lecture frames trajectory judging's weakness as a current, repeatedly-corroborated empirical finding (echoed in both the GUI/OS-agent paper and coding-agent trajectories independently) rather than a hypothetical concern — if your answer treated the trust gap as speculative rather than already-observed, that's worth sharpening.
+
+## Assignment 2 — Unit tests as strictly inferior
+
+1. **Plain restatement**: because LLM judges can handle flexible, open-ended cases that unit tests can't, unit tests have no advantage worth keeping.
+2. **One assumption**: that flexibility is the only property that matters for a good grader, with determinism, reproducibility, and bias-immunity treated as negligible by comparison.
+3. **Ground truths needed**: for this to hold, LLM judges would need to be at least as deterministic and bias-free as unit tests are — but section 11 directly documents the opposite: position bias and length bias are real, measurable, and require active correction, properties no unit test has in the first place.
+4. **Rebuilt plainly**: rigidity is not purely a cost — it's exactly what buys zero-marginal-cost re-running, full determinism, and complete immunity to the position/length/self-preference biases this lecture spends its back half documenting for LLM judges. ProgramBench's abstraction-level trick (section 4) shows you can often buy back meaningful flexibility *from within* the unit-testing paradigm (checking compiled behavior instead of literal source structure) before ever needing to introduce judge-specific bias risk at all. The real trade is "rigid and bias-free" vs. "flexible and bias-prone," not "worse" vs. "better" outright.
+5. **Boundary**: a benchmark that replaces a well-designed unit test (e.g., "does the patch make this specific failing test pass") with an LLM judge purely because judges sound more flexible would be trading a bias-free, free-to-rerun check for a bias-prone one on a task that never needed the flexibility in the first place — a worse evaluation setup by the lecture's own standards.
+
+**Claude's own first-principles breakdown found**: the lecture's own grader-selection framing (section 6) treats the choice as a spectrum decision per sub-task, not a wholesale replacement — if your answer argued unit tests should simply be replaced wherever possible, revisit that against the lecture's actual "use the right grader for the right part of the task" framing.
+
+## Assignment 3 — Averaging as the honest default
+
+1. **Plain restatement**: summarizing multi-rollout performance as a single average is always the fairest number to report.
+2. **One assumption**: that the task's reward structure doesn't matter to what "fair" summarization means — i.e., that all tasks care equally about typical performance regardless of whether occasional brilliance or consistent reliability is the actual goal.
+3. **Ground truths needed**: for averaging to be the most informative summary in general, a task's cost structure would need to be linear in success rate (each additional success is worth the same regardless of pattern) — true for some tasks, false for both of the lecture's named cases (a hard research problem where only "at least once" matters, and a customer-service setting where only "every single time" matters).
+4. **Rebuilt plainly**: on the lecture's own example — 5 rollouts, 2 successes, 3 failures — the average (40%) tells you the typical per-run outcome, pass@k (rising toward 1.0 as k grows) tells you the probability of landing at least one win if you get multiple tries, and pass^k (falling toward 0 as k grows) tells you the probability every one of several uses in a row succeeds. These are three genuinely different questions answered from identical raw data; none is more "honest" than the others, but at most one matches what a given stakeholder actually needs to know.
+5. **Boundary**: averaging is the most informative single number specifically when the per-run reward is already continuous and the task's real cost structure genuinely is close to linear in outcome (e.g., a benchmark measuring average code golf solution length, where there's no meaningful "at least once" or "every time" framing at all) — for binary, repeated-use, or reliability-sensitive tasks (the vast majority the lecture discusses), averaging is a convenient default, not a principled choice.
+
+**Claude's own first-principles breakdown found**: Yang's explicit closing statement ("there's not actually one right answer for which metric to report... very catered to the type of task") as the lecture's own direct rejection of a single universal "most honest" metric — if your answer tried to declare one metric universally best, revisit against this framing.
+
+## Assignment 4 — Validated-once, trusted-forever
+
+1. **Plain restatement**: bias-checking a judge once is enough to establish its trustworthiness permanently, across whatever it's later asked to judge.
+2. **One assumption**: that position bias and length bias are fixed properties of the judge model itself, independent of the task and artifact type it's evaluating.
+3. **Ground truths needed**: for this to hold, bias would need to be a context-independent property purely of model weights — but the lecture's own evidence (bias corrected via task-specific swapped/length-matched training data, section 11) implies bias is at least partly a property of the *training distribution relative to a given task*, not a fixed universal constant of the model.
+4. **Rebuilt plainly**: the lecture's trajectory-judging finding is the sharpest available counter-case — a judge demonstrably capable of handling static text comparisons well (validated, bias-corrected) is reported to perform poorly on an entirely different artifact type (multi-step trajectories) that was never part of the original validation. The skill and the bias profile needed to judge "which of these two sentences is better" doesn't obviously transfer to "did this 50-step sequence of clicks accomplish the stated goal," and the lecture shows it empirically doesn't.
+5. **Boundary**: some findings likely do generalize at least qualitatively — e.g., the *existence* of position bias as a phenomenon to check for when any two items are compared side-by-side is a reasonable prior to carry into a new pairwise-comparison task, even though the *magnitude* and whether length bias specifically applies would still need task-specific re-measurement. The lecture's methodology (swap-test, length-control) generalizes as a *procedure* even where specific validation *results* don't.
+
+**Claude's own first-principles breakdown found**: the specific detail that the lecture's bias fixes are described as data-level interventions (augmenting training data with swapped/length-matched examples) rather than a single global model-level fix — if your answer treated bias correction as a one-time model property, that data-dependence detail is worth adding.
+
+## Assignment 5 — Pairwise is the more reliable format
+
+1. **Plain restatement**: directly comparing two outputs is inherently a more trustworthy judging method than scoring one output alone, because comparison is cognitively easier.
+2. **One assumption**: that ease of the underlying cognitive task (comparison vs. absolute scoring) straightforwardly translates into measurement reliability, with no offsetting new failure modes introduced by the comparison format itself.
+3. **Ground truths needed**: for this to be more than intuition, there would need to be a direct empirical study showing pairwise formats achieve higher agreement with ground-truth human judgment than pointwise formats on matched tasks — which the lecture explicitly says it hasn't seen ("I haven't seen clear evidence that one format is better").
+4. **Rebuilt plainly**: the claim's own premise cuts against it once you note that *pairwise comparison is exactly the format that introduces position bias* (section 11) — a failure mode that cannot exist for pointwise scoring at all, since there's no "first" or "second" slot when scoring a single item. So pairwise format buys a (claimed) easier cognitive task at the cost of introducing a documented, measurable new bias that pointwise scoring structurally avoids — not an unambiguous net win.
+5. **Boundary**: pairwise comparison has a genuine, defensible advantage specifically for **collecting preference-training data at scale** (it's what Chatbot Arena and the reward-model lineage both use, because relative judgments are cheaper to collect from large crowds and compose naturally into Elo-style rankings), while pointwise/rubric scoring has a genuine advantage for **producing an absolute, auditable score against a fixed standard** (useful when you need a number that means something on its own, like a pass/fail threshold, rather than only relative to whatever else happened to be compared). Neither advantage is about raw reliability — they're about fit to different downstream uses, exactly the distinction Yang draws when he says both formats mainly show "preferences can be collected in different forms for downstream training."
+
+**Claude's own first-principles breakdown found**: Yang's exact stated position, quoted directly in the main note ("I haven't seen clear evidence that one format is better"), as the lecture's own explicit refusal to endorse this claim — if your answer argued pairwise is simply better based on intuition alone, revisit against the instructor's own stated uncertainty.

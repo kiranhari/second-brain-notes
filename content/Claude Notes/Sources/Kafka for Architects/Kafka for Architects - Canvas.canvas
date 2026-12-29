@@ -1,0 +1,457 @@
+{
+  "nodes": [
+    {
+      "id": "group-chapters",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 1420,
+      "height": 1760,
+      "label": "Chapters at a glance"
+    },
+    {
+      "id": "gist-ch1",
+      "type": "text",
+      "x": 20,
+      "y": 60,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 1 \u2014 Getting to know Kafka as an architect**\n\nOne-line takeaway: Kafka replaces brittle, synchronous service coupling with a durable, replayable event log that decouples producers from consumers \u2014 but the architect still owns consistency, schema, and operational trade-offs.\n\n- Event-driven architecture (EDA) swaps request-response calls for publish-subscribe: producers fire events, independent consumers react, trading tight coupling for eventual consistency, idempotency, and ordering concerns.\n- Kafka's core players are brokers (store/distribute messages), producers/consumers (push/pull clients), and KRaft controllers (manage cluster metadata and detect broker failures).\n- The commit log \u2014 an append-only, immutable, ordered log \u2014 is what makes messages replayable and lets consumers scale independently of producers and each other.\n- A supporting trio extends plain messaging into full data-flow management: Schema Registry (data contracts), Kafka Connect (config-driven integration), and streaming frameworks like Kafka Streams/Flink (real-time transformation).\n- Kafka supports two big enterprise use cases \u2014 transient message delivery and long-retention event sourcing/state storage \u2014 but is explicitly not a database replacement for ad hoc queries.\n- Running case study: Northwind Insurance's Customer 360 project, which will recur across chapters as the worked example for applying these concepts."
+    },
+    {
+      "id": "file-ch1",
+      "type": "file",
+      "x": 20,
+      "y": 390,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 1 - Getting to know Kafka as an architect.md"
+    },
+    {
+      "id": "gist-ch2",
+      "type": "text",
+      "x": 480,
+      "y": 60,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 2 \u2014 Kafka cluster data architecture**\n\nA Kafka topic is a named, partitioned commit log. Partitions (immutable, append-only, offset-indexed) give parallelism \u2014 but ordering only holds *within* one partition, so the message **key** (not the topic) is what actually decides ordering scope. Replication copies each partition onto different brokers (one **leader**, rest **followers**); **min.insync.replicas** (not replication factor alone) is what turns \"copies exist\" into \"writes are durably acknowledged.\" Partition count and replication factor are both near-impossible to change safely later \u2014 size them deliberately (book defaults: RF=3, min ISR=2, 9/12/15 partitions, avoid primes). **Compacted topics** (`cleanup.policy: compact`) keep only the latest value per key via async background cleaning \u2014 still a sequential log, never a lookup store. Retention defaults to 7 days, time- or size-based. AsyncAPI documents all of this (topics = channels) in version control.\n\n*Key terms: partition, offset, leader/follower, ISR, min.insync.replicas, segment, compaction, tombstone, AsyncAPI channel.*"
+    },
+    {
+      "id": "file-ch2",
+      "type": "file",
+      "x": 480,
+      "y": 390,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 2 - Kafka cluster data architecture.md"
+    },
+    {
+      "id": "gist-ch3",
+      "type": "text",
+      "x": 940,
+      "y": 60,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 3 \u2014 Kafka clients and message production**\n\nA Kafka producer's send path \u2014 serialize, pick a partition, batch, ship, wait for (or skip) an acknowledgment, retry \u2014 is almost entirely library-driven; architects control it through configuration, not code.\n\n- Connecting: `bootstrap.servers` + named `listeners`/`advertised.listeners` let one broker serve internal, external, and inter-broker traffic with different security postures.\n- Partitioning: key-hash (ordering, same-key co-location) vs. sticky/round-robin (load balance, no ordering) \u2014 pick based on whether consumers depend on sequence.\n- Acknowledgment: `acks=0/1/all` trades latency for durability; `acks=all` only means \"all in-sync replicas,\" and with default `min.insync.replicas=1` it can silently behave like `acks=1`.\n- Batching: `batch.size` (16 KB default) and `linger.ms` (0 default) control throughput vs. latency; `delivery.timeout.ms` \u2014 not the huge `retries` default \u2014 is the real bound on give-up time.\n- `enable.idempotence=true` + `acks=all` + bounded in-flight requests = exactly-once, in-order, no duplicates.\n- Common pitfalls: wrong partitioning choice, memory pressure from unacknowledged batches, bad timestamps, cross-producer ordering, and no built-in cross-system transactions.\n- Case study: Customer 360 ODS \u2014 3-broker on-prem PoC, JSON-as-string serialization, keyed partitioning, `acks=all`, client.id prefixes \u2014 this setup recurs through chapters 4, 6, 7, 8, 9."
+    },
+    {
+      "id": "file-ch3",
+      "type": "file",
+      "x": 940,
+      "y": 390,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 3 - Kafka clients and message production.md"
+    },
+    {
+      "id": "gist-ch4",
+      "type": "text",
+      "x": 20,
+      "y": 480,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 4 covers Kafka consumers: the pull-based poll loop (request, deserialize, process, commit) and the consumer group that lets multiple instances read a topic in parallel, with the hard rule that each partition belongs to exactly one consumer in a group at a time. A broker-side group coordinator and client-side group leader (classic protocol) cooperate to assign partitions; rebalances redivide them whenever membership changes, either eagerly (stop-the-world, the RangeAssignor default) or cooperatively/incrementally (Sticky/CooperativeSticky). Timeouts (heartbeat.interval.ms, session.timeout.ms, max.poll.interval.ms) detect failure and trigger rebalances; static group membership avoids them on routine restarts. The next-gen KIP-848 protocol moves assignment to the broker entirely, dropping the group leader concept. Offset commits mark \"read,\" not \"processed\" \u2014 manual vs. auto commit, auto.offset.reset, and offset.retention.minutes all shape data-loss vs. duplication trade-offs, especially when coordinating with an external system (no distributed transactions). The Customer 360 ODS case study configures manual commits, earliest reset, and optimistic locking to prevent concurrent-update overwrites. The chapter closes with batch-size tuning, compression (producer-side recommended, text formats compress best), and the Confluent REST Proxy as an HTTP fallback for Kafka access."
+    },
+    {
+      "id": "file-ch4",
+      "type": "file",
+      "x": 20,
+      "y": 810,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 4 - Creating consumer applications.md"
+    },
+    {
+      "id": "gist-ch5",
+      "type": "text",
+      "x": 480,
+      "y": 480,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 5 \u2014 Kafka in real-world use cases**\n\nOne-line takeaway: Kafka's pull-based, partitioned, broker-dumb log design makes it excellent for event-driven microservices, data integration (Kafka Connect/CDC), log collection, and real-time processing \u2014 but a poor fit for point-to-point delivery, content-based routing, global ordering, large messages, or ad-hoc batch jobs, which is exactly where RabbitMQ, Pulsar, or a cloud-native service should be considered.\n\n- Four use cases walked through via the Customer 360 ODS case study: event-driven microservices (plain topic vs. compacted \"source of truth\" pattern), data integration via Kafka Connect (source/sink connectors, CDC via Debezium), log collection (Fluentd \u2192 Kafka \u2192 Elasticsearch/Kibana), and real-time processing (Kafka Streams, fraud-detection example).\n- Ten named differences from other messaging platforms: pub-sub only, partitioned data, no broker-side logic, sequential access, always-persistent, ~1 MiB message-size limit, high throughput, replication-based fault tolerance, batch-processing friction, and no global ordering.\n- Three alternative categories compared directly: RabbitMQ (\"dumb endpoints/smart pipes\" vs. Kafka's \"smart endpoints/dumb pipes\"), Apache Pulsar (stateless brokers + separate Apache Bookkeeper storage), and cloud-native managed services (Kinesis, Google Pub/Sub, Azure Event Hubs).\n- ELI5: Kafka is a wall of numbered pigeonholes anyone can read from repeatedly; RabbitMQ has a smart sorting clerk that routes and removes mail on pickup; Pulsar splits the clerk and the wall into separate rentable companies."
+    },
+    {
+      "id": "file-ch5",
+      "type": "file",
+      "x": 480,
+      "y": 810,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 5 - Kafka in real-world use cases.md"
+    },
+    {
+      "id": "gist-ch6",
+      "type": "text",
+      "x": 940,
+      "y": 480,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 6 covers the real contract in a Kafka system: the event schema, since brokers never validate anything themselves \u2014 all checks happen client-side. Events are designed as fact (full state, every time) or delta (only changes, replayed in sequence) and sliced as composite, atomic, or aggregate; the Customer 360 ODS picks fact events in Avro for its broadly-consumed profile/transaction data. Schema Registry stores versioned schemas in a compacted `_schemas` topic, exposing them via REST; each message carries only a schema ID, not the schema itself. Subjects (not topics) are the real unit of versioning, via TopicNameStrategy (default, one schema per topic), RecordNameStrategy (polyglot topics, type-scoped subjects), or a hybrid. Compatibility modes \u2014 BACKWARD (consumers upgrade first), FORWARD (producers first), FULL (either order), and their transitive variants \u2014 mechanically allow only add/delete-optional-field changes, never renames or type changes. Because brokers don't validate, \"poison pill\" messages crash-loop consumers unless routed to a dead-letter topic; compacted-topic migrations need a dedicated MigrationService that preserves keys/timestamps. The chapter's sharpest edge: compatibility checks are syntactic, not semantic \u2014 a field can keep its exact name and type while its meaning silently drifts, and no compatibility mode will ever catch that."
+    },
+    {
+      "id": "file-ch6",
+      "type": "file",
+      "x": 940,
+      "y": 810,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 6 - Defining data contracts.md"
+    },
+    {
+      "id": "gist-ch7",
+      "type": "text",
+      "x": 20,
+      "y": 900,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 7 asks which microservice interaction patterns Kafka actually fits. \"Smart endpoints, dumb pipes\" is forced on you \u2014 brokers only transport, so logic lives at endpoints, which sits awkwardly with the service-mesh/sidecar model since Kafka's client libraries already own what a sidecar would. Request-response over Kafka is called an outright antipattern (no guaranteed reply, painful correlation/routing). CQRS and event sourcing (with snapshotting to avoid full-history replay) are Kafka's strong suits, especially combined. A data mesh decentralizes analytical ownership via domain ownership, data-as-a-product, federated governance, and a self-serve platform \u2014 Kafka supports the pattern but stays just an exposure layer, never the system of record. Kafka Connect gets a full architectural tour: workers/tasks, converters, SMTs, source vs. sink connectors, JDBC tracking modes, and the recurring operational pain points (schema drift, poison pills, unmonitored dead-letter topics). The chapter closes on delivery guarantees: producer idempotence (per-partition correctness) is necessary but not sufficient for Kafka's transactional exactly-once semantics (cross-topic atomicity for read-process-write pipelines); and since Kafka still lacks 2PC across external systems, the transactional outbox pattern is the production answer to the dual-write problem \u2014 though it only relocates the atomicity gap to an idempotency requirement on downstream consumers, it doesn't erase it."
+    },
+    {
+      "id": "file-ch7",
+      "type": "file",
+      "x": 20,
+      "y": 1230,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 7 - Kafka interaction patterns.md"
+    },
+    {
+      "id": "gist-ch8",
+      "type": "text",
+      "x": 480,
+      "y": 900,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 8 closes Part 2 by introducing stream processing, framed against ETL/ELT: same extract-transform-load steps, but per-event and low-latency rather than periodic batches. Kafka Streams is a Java library (not a separate cluster) built on two abstractions \u2014 KStream (unbounded event flow) and KTable (current state per key, backed by a changelog topic) \u2014 giving a DSL for stateless ops (filter/map/route), stateful ops backed by RocksDB state stores and changelog topics, windowing (tumbling/hopping/session/sliding), and joins (stream-stream, stream-table, table-table), plus a lower-level Processor API and exactly-once semantics. Internally, work is split into immutable tasks (partition + state store + topology) that move atomically on failure. The Customer 360 ODS case study's CustomerJoinService settles on aggregating Transactions into a table, then a table-to-table join against Profiles \u2014 because a stream-table join wouldn't propagate standalone profile updates, letting the aggregate go stale. ksqlDB offers the same logic declaratively via SQL on a shared ksqlDB server cluster (weaker isolation than dedicated apps); Apache Flink trades Kafka-centricity for a dedicated cluster, broader connectors, unified batch+streaming, and online ML, with its own JobManager/TaskManager architecture and logical (non-Kafka) partitioning. The chapter closes with operational hazards: capacity planning for state stores and changelog/repartition topics, incorrect partitioning that's never validated, out-of-order and late data (silently dropped past a window's grace period \u2014 no exception raised), slow state-store restoration on failover (mitigated by standby tasks), and monitoring/debugging gaps addressed with distributed tracing."
+    },
+    {
+      "id": "file-ch8",
+      "type": "file",
+      "x": 480,
+      "y": 1230,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 8 - Designing streaming applications.md"
+    },
+    {
+      "id": "gist-ch9",
+      "type": "text",
+      "x": 940,
+      "y": 900,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 9 opens Part 3 (\"Delivering projects with Kafka\") by turning from Kafka's mechanics to its enterprise operations: metadata management, deployment, and security. KRaft controllers replace legacy ZooKeeper as a dedicated control-plane quorum that stores all cluster metadata (topics, partition leadership, ACLs, consumer groups, quotas) in a Raft-replicated log, committing updates only once a majority of controllers acknowledge \u2014 the same 2N+1 majority rule that requires at least three independent data centers to survive a full DC outage. Failover scenarios for leader, follower, and broker failures are all driven by heartbeat/fetch timeouts and automatic re-election or ISR-based leader reassignment. Choosing a deployment solution weighs on-prem (full control, steep ops burden) against managed cloud (less ops work, vendor lock-in risk, limited tuning) against hybrid models \u2014 three concrete hybrid architectures (dual-cluster+replication, Connect-bridge, all-cloud) trade off cost, latency, and network dependency differently; the Customer 360 ODS lands on a hybrid model keeping core systems on-prem. Security rests on three independently configurable pillars \u2014 authentication (mTLS or SASL: PLAIN/SCRAM/GSSAPI/OAUTHBEARER), authorization (topic-level ACLs, with deny taking precedence), and encryption (TLS in transit only \u2014 Kafka never encrypts data at rest natively, requiring disk encryption or custom end-to-end encryption with a KMS). The ODS team's chosen pattern \u2014 mTLS on exposed client-broker traffic, cheaper SASL_PLAINTEXT on network-segmented internal traffic \u2014 is presented as a deliberate, defensible security-architecture decision rather than a uniform default."
+    },
+    {
+      "id": "file-ch9",
+      "type": "file",
+      "x": 940,
+      "y": 1230,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 9 - Managing Kafka within the enterprise.md"
+    },
+    {
+      "id": "gist-ch10",
+      "type": "text",
+      "x": 20,
+      "y": 1320,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 10 shifts from Kafka mechanics to project organization: keeping a growing Kafka adoption from becoming an unmanageable \"spaghetti server.\" It starts with requirements: business discovery first, then an event catalogue (producer/consumer/meaning/trigger/owner), then functional topic requirements (ordering, partitioning key, retention, schema, acks) and nonfunctional ones (message size, percentile latency, throughput, encryption, data-loss tolerance) \u2014 all before any topic exists. Cluster structure maintenance then pushes GitOps: CLI/UI tools don't scale (unaudited, unregistered config), so desired topic/schema state is stored declaratively in Git, reconciled by CI/CD, with producer teams owning artifacts and consumer pull requests under review \u2014 via custom YAML tools or Kubernetes operators (Strimzi/CFK with Argo CD/Flux). Testing closes the chapter as a three-layer pyramid: mocked unit tests isolate logic; EmbeddedKafkaBroker or Testcontainers validate real producer/consumer wiring; performance tests (perf-test scripts, JMeter/Gatling/K6, Trogdor) validate the nonfunctional requirements against real infrastructure."
+    },
+    {
+      "id": "file-ch10",
+      "type": "file",
+      "x": 20,
+      "y": 1650,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 10 - Organizing a Kafka project.md"
+    },
+    {
+      "id": "gist-ch11",
+      "type": "text",
+      "x": 480,
+      "y": 1320,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "Chapter 11 covers day-2 Kafka operations: upgrades, monitoring, performance tuning, and disaster recovery. Upgrading a cluster means a strict order (controllers \u2192 brokers \u2192 ecosystem), rolling one node at a time, with staging validation first. Adding a broker doesn't auto-rebalance old topics onto it \u2014 the partition reassignment tool must be run manually; removing one requires reassigning leadership away first, then shutting down, then cleaning up metadata. Monitoring layers into host, JVM, and Kafka-specific metrics, with free disk space, GC pause time, under-replicated partitions, and consumer lag flagged as the highest-signal ones \u2014 commonly collected via Prometheus/Grafana/Alertmanager through a JMX exporter. Performance tuning is a deliberate trade-off exercise: throughput (more partitions, bigger batches) fights latency (immediate sends, smaller batches), and durability (acks=all, high ISR counts) fights availability (relaxed acks, faster recovery). Disaster recovery is engineered around two numbers \u2014 RTO (downtime) and RPO (data loss) \u2014 with three architectures offering different profiles: a stretched cluster across 3+ data centers (RTO=0, RPO=0, but needs KRaft quorum majority), active-passive (simpler, two data centers, but RTO>0 and RPO>0 from async replication), and active-active (RTO=0 since both sites are live, but RPO>0 from async bidirectional writes). No setting is universally \"correct\" \u2014 every trade-off in this chapter is a deliberate choice tied to what a specific workload actually needs."
+    },
+    {
+      "id": "file-ch11",
+      "type": "file",
+      "x": 480,
+      "y": 1650,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 11 - Operating Kafka.md"
+    },
+    {
+      "id": "gist-ch12",
+      "type": "text",
+      "x": 940,
+      "y": 1320,
+      "width": 420,
+      "height": 320,
+      "color": "4",
+      "text": "The book's closing chapter is deliberately speculative: Kafka moving from \"messaging layer\" to a general backbone. 12.1 covers low-code/declarative orchestration platforms (Nussknacker, Quix, StreamPipes) that auto-provision Kafka topics, schemas, and jobs from a modeled workflow. 12.2 explores new runtimes: WASM-Kafka integration is blocked by browsers' lack of raw-TCP support (REST Proxy / WebSocket proxies as workarounds, still experimental); serverless Kafka is real Kafka with usage-based billing but structurally mismatched for stateful, long-lived consumption; edge Kafka runs small constrained clusters near sensors, replicating centrally via MirrorMaker or Cluster Linking. 12.3 covers diskless Kafka (KIP-1150): data lives only in remote object storage, a new batch coordinator replaces the local log's ordering role, partition leaders and inter-broker replication disappear \u2014 trading lower cost/better elasticity for higher read latency. 12.4 covers Kafka in AI/ML: incremental (online) learning updates models continuously from streaming batches (with concept-drift and auditability risks); compacted topics serve as a feature store (latest value per entity key); and AI agents map their observe-decide-act loop onto Kafka's consume-process-produce pattern, with Kafka framed as agents' shared memory/coordination layer. Community research update: KIP-1150 was accepted as direction in March 2026, but its implementation KIPs remain under discussion \u2014 production diskless Kafka today runs through vendor forks (Aiven Inkless, WarpStream, AutoMQ), not stock Apache Kafka."
+    },
+    {
+      "id": "file-ch12",
+      "type": "file",
+      "x": 940,
+      "y": 1650,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Kafka for Architects/Chapter 12 - What's next for Kafka.md"
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "x": 0,
+      "y": 1820,
+      "width": 1420,
+      "height": 260,
+      "label": "Guides & Trackers"
+    },
+    {
+      "id": "guide-moc",
+      "type": "file",
+      "x": 20.0,
+      "y": 1870,
+      "width": 500,
+      "height": 60,
+      "file": "Claude Notes/Sources/Kafka for Architects/Kafka for Architects - MOC.md",
+      "color": "1"
+    },
+    {
+      "id": "guide-cheatsheet",
+      "type": "file",
+      "x": 710.0,
+      "y": 1870,
+      "width": 500,
+      "height": 60,
+      "file": "Claude Notes/Sources/Kafka for Architects/Kafka for Architects - Cheat Sheet.md"
+    },
+    {
+      "id": "guide-links",
+      "type": "file",
+      "x": 20.0,
+      "y": 1970,
+      "width": 500,
+      "height": 60,
+      "file": "Claude Notes/Sources/Kafka for Architects/Kafka for Architects - Links.md"
+    },
+    {
+      "id": "guide-flashcards",
+      "type": "file",
+      "x": 710.0,
+      "y": 1970,
+      "width": 500,
+      "height": 60,
+      "file": "Claude Notes/Sources/Kafka for Architects/Flashcards/Kafka for Architects - Flashcards.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-gist-file-1",
+      "fromNode": "gist-ch1",
+      "fromSide": "bottom",
+      "toNode": "file-ch1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-2",
+      "fromNode": "gist-ch2",
+      "fromSide": "bottom",
+      "toNode": "file-ch2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-2",
+      "fromNode": "gist-ch1",
+      "fromSide": "right",
+      "toNode": "gist-ch2",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-3",
+      "fromNode": "gist-ch3",
+      "fromSide": "bottom",
+      "toNode": "file-ch3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-3",
+      "fromNode": "gist-ch2",
+      "fromSide": "right",
+      "toNode": "gist-ch3",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-4",
+      "fromNode": "gist-ch4",
+      "fromSide": "bottom",
+      "toNode": "file-ch4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-4",
+      "fromNode": "gist-ch3",
+      "fromSide": "bottom",
+      "toNode": "gist-ch4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-5",
+      "fromNode": "gist-ch5",
+      "fromSide": "bottom",
+      "toNode": "file-ch5",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-5",
+      "fromNode": "gist-ch4",
+      "fromSide": "right",
+      "toNode": "gist-ch5",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-6",
+      "fromNode": "gist-ch6",
+      "fromSide": "bottom",
+      "toNode": "file-ch6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-6",
+      "fromNode": "gist-ch5",
+      "fromSide": "right",
+      "toNode": "gist-ch6",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-7",
+      "fromNode": "gist-ch7",
+      "fromSide": "bottom",
+      "toNode": "file-ch7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-7",
+      "fromNode": "gist-ch6",
+      "fromSide": "bottom",
+      "toNode": "gist-ch7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-8",
+      "fromNode": "gist-ch8",
+      "fromSide": "bottom",
+      "toNode": "file-ch8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-8",
+      "fromNode": "gist-ch7",
+      "fromSide": "right",
+      "toNode": "gist-ch8",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-9",
+      "fromNode": "gist-ch9",
+      "fromSide": "bottom",
+      "toNode": "file-ch9",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-9",
+      "fromNode": "gist-ch8",
+      "fromSide": "right",
+      "toNode": "gist-ch9",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-10",
+      "fromNode": "gist-ch10",
+      "fromSide": "bottom",
+      "toNode": "file-ch10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-10",
+      "fromNode": "gist-ch9",
+      "fromSide": "bottom",
+      "toNode": "gist-ch10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-11",
+      "fromNode": "gist-ch11",
+      "fromSide": "bottom",
+      "toNode": "file-ch11",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-11",
+      "fromNode": "gist-ch10",
+      "fromSide": "right",
+      "toNode": "gist-ch11",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-12",
+      "fromNode": "gist-ch12",
+      "fromSide": "bottom",
+      "toNode": "file-ch12",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-12",
+      "fromNode": "gist-ch11",
+      "fromSide": "right",
+      "toNode": "gist-ch12",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-moc-ch1",
+      "fromNode": "guide-moc",
+      "fromSide": "top",
+      "toNode": "gist-ch1",
+      "toSide": "bottom"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+---
+title: "5.5 - Quiz - Answers"
+source: "Algorithms, 4th Edition"
+tags: [algorithms, strings, data-compression, practice, quiz, answers]
+---
+
+# Chapter 5.5 Quiz — Answers
+
+## Medium
+
+1. Small fixed alphabets (fixed-width genomic coding), long runs of identical bits (run-length encoding), skewed/frequent character distributions (Huffman coding), and long reused substrings (LZW).
+2. Because standard output is ultimately a bytestream, and the final partial byte written must be padded with 0 bits to reach a full byte boundary — without `close()`, those trailing bits (and possibly the whole last byte) would never be flushed/written correctly.
+3. Lossless compression guarantees that compress-then-expand reproduces the original bitstream exactly, bit for bit; lossy compression allows the expanded result to be only an approximation of the original, evaluated by a subjective quality standard rather than exact equality.
+4. The priority queue (min-heap ordered by frequency) lets the algorithm efficiently and repeatedly extract the two lowest-frequency nodes (`delMin()` twice) and reinsert their merged parent, which is exactly the "always merge the two cheapest" greedy step the algorithm needs, in O(log r) per operation.
+
+## Hard
+
+5. Proposition T shows that for any prefix-free code, the total encoded bit length equals the sum over leaves of (frequency × depth) — precisely the definition of weighted external path length. So "minimize the number of bits in the output" and "minimize the trie's weighted external path length" are the exact same optimization problem, not just related — which is why an algorithm that provably minimizes weighted external path length (Huffman's) provably minimizes encoded length too.
+6. LZW's core compression step needs `longestPrefixOf()` — finding the longest dictionary key that is a prefix of the remaining input — which a TST supports efficiently and directly (it's literally one of the three operations the string symbol-table API from 5.2 is built around). A hash table has no notion of "prefix of," so finding the longest matching prefix would require checking every possible prefix length separately, which is far less efficient.
+7. `ABRACADABRA!` is only 12 characters with no significant frequency skew advantage large enough to pay for overhead: the Huffman-optimal code for this particular tiny input still costs some number of data bits close to what a hand-picked code would need, but on top of that, the compressed stream must also include the serialized trie (59 bits for this example) and the input length (32 bits) — for a string this short, that fixed overhead (91 bits) outweighs any savings the variable-length codes achieve on only 12 characters, producing 120 total bits versus 96 bits of plain 8-bit ASCII.
+
+## Very Hard
+
+8. In any optimal trie, if the two globally lowest-frequency symbols were NOT siblings at the maximum depth, you could always perform a swap: take whichever symbols currently occupy two sibling positions at the maximum depth and exchange them with the two lowest-frequency symbols (wherever those currently sit, necessarily at depth ≤ maximum depth). Because depth can only increase or stay the same for the two lowest-frequency symbols in this swap, and decrease or stay the same for the symbols they displace (which have frequency ≥ the two lowest), the weighted sum (frequency × depth) cannot increase — multiplying the smallest frequencies by the largest depth, and vice versa for the displaced symbols, is never worse than any other pairing, by a standard rearrangement-inequality argument. Hence an optimal trie with this sibling property always exists, which is exactly what the induction needs to assume without loss of generality.
+9. They are related but distinct claims operating at different levels. Proposition S is a counting/pigeonhole argument: it's impossible for a *fixed* algorithm to shrink *every* input, simply because there aren't enough shorter bitstrings to go around. Undecidability of optimal compression is a stronger and different claim: even restricting to a *single specific* input string, there is no algorithm that can always determine the shortest program (hence the best possible compression) for that string — not because of a counting shortage, but because the question itself ("is there a program shorter than length k that outputs this exact string") is provably unanswerable in general (it reduces to the halting problem). Proposition S says "you can't win on every input"; undecidability says "you can't even always know what winning would look like for one given input."
+10. Random-looking 4-letter genomic data has little or no long repeated substring structure (by assumption, since it looks random) — LZW's entire mechanism (building a dictionary of increasingly long repeated substrings and replacing them with short codewords) depends on substrings recurring often enough to amortize the cost of each new codeword. When data looks random, LZW keeps adding dictionary entries that are rarely or never reused, so its 12-bit codewords for still-mostly-single/double-character matches cost *more* per character than a plain, custom-tuned 2-bit fixed-width code that exploits the small (4-symbol) alphabet directly, with zero dictionary overhead at all.

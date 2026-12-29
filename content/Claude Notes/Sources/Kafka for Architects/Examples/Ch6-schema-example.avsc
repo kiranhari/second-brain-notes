@@ -1,0 +1,58 @@
+{
+  "type": "record",
+  "name": "UserProfileUpdated",
+  "namespace": "com.customer360",
+  "doc": "Fact event for the Customer 360 ODS: carries the FULL current state of a UserProfile every time any attribute changes (Event-Carried State Transfer). Reproduced/adapted from the book's Listing 6.1 (JSON) and Listing 6.3 (Avro Client schema), combined into a single runnable Avro schema matching the ODS's chosen format (Avro, chosen in 6.3.2) and fact-event strategy (chosen in 6.2.7 and 6.3.5).",
+  "fields": [
+    { "name": "eventId", "type": "string", "doc": "Unique identifier for the event" },
+    { "name": "eventType", "type": "string", "doc": "e.g. 'UserProfileUpdated'" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis", "doc": "Event timestamp in milliseconds" },
+    {
+      "name": "userProfile",
+      "type": {
+        "type": "record",
+        "name": "UserProfile",
+        "fields": [
+          { "name": "userId", "type": "string" },
+          { "name": "name", "type": "string" },
+          { "name": "email", "type": ["null", "string"], "default": null },
+          { "name": "preferredLanguage", "type": ["null", "string"], "default": null },
+          { "name": "phoneNumber", "type": ["null", "string"], "default": null },
+          {
+            "name": "addresses",
+            "type": {
+              "type": "array",
+              "items": {
+                "type": "record",
+                "name": "Address",
+                "fields": [
+                  { "name": "addressId", "type": "string" },
+                  { "name": "street", "type": "string" },
+                  { "name": "city", "type": "string" },
+                  { "name": "state", "type": "string" },
+                  { "name": "zipCode", "type": "string" }
+                ]
+              }
+            },
+            "default": []
+          },
+          {
+            "name": "socialAccounts",
+            "type": {
+              "type": "array",
+              "items": {
+                "type": "record",
+                "name": "SocialAccount",
+                "fields": [
+                  { "name": "type", "type": "string" },
+                  { "name": "handle", "type": "string" }
+                ]
+              }
+            },
+            "default": []
+          }
+        ]
+      }
+    }
+  ]
+}

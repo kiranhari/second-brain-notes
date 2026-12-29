@@ -1,0 +1,36 @@
+---
+title: "Chapter 6 - First-Principles Assignments - Answers"
+tags: [book-notes, algorithms, practice, first-principles]
+---
+
+# Chapter 6 — First-Principles Assignments — Answers
+
+Model answers for [[Chapter 6 - First-Principles Assignments]]. Check which assumptions/boundaries you found yourself against the ones the note's own first-principles breakdown surfaced.
+
+### Assignment 1 — BFS's shortest-path guarantee
+1. **Plain restatement**: if you check everything one step away before checking anything two steps away, then whatever you find first is guaranteed to be as close as possible.
+2. **Assumption**: every single step (edge) counts as exactly the same "distance" — there's no such thing as a longer or shorter step.
+3. **If false**: if some steps are "longer" than others (different edge weights), the first match found by hop-count could easily not be the cheapest/closest match by real distance — you'd need to track and compare actual accumulated cost per path (Dijkstra's algorithm), not just hop count.
+4. **Ground truths**: (a) a queue enforces strict first-in-first-out processing order; (b) every node is discovered via some specific earlier node, so its "ring number" is one more than whichever ring discovered it; (c) a node is finalized (checked) exactly once, so an earlier (shorter) discovery of it can't be overwritten by a later, longer rediscovery.
+5. **Where the guarantee shrinks/misleads**: real road networks, where "shortest path" by number of turns/intersections (BFS-style hop count) can be a dramatically worse route than the shortest path by actual distance or time (which requires weighted-graph algorithms) — exactly the GPS-routing boundary case the chapter note's community-perspective section surfaces.
+
+### Assignment 2 — Queue as correctness requirement
+1. **Plain restatement**: you must finish looking at everyone you found earlier before looking at anyone you found later, with no exceptions and no jumping ahead.
+2. **Implicit assumption**: that "found earlier" reliably means "found via a shorter path" — i.e., that the order things entered the search list actually tracks how many hops away they are.
+3. **Ground truth**: a node can only be discovered by being listed as an out-neighbor of some node currently being processed — so a node discovered while processing ring *k* must be exactly ring *k*+1 (it wasn't in any earlier ring, since no earlier-ring processing step listed it as a neighbor; it can't be more than one ring farther, since it's a direct out-neighbor of a ring-*k* node). Insertion order IS ring order, mechanically, as long as processing itself stays FIFO.
+4. **Rebuild**: a stack reverses this — it processes the *most recently* added node first, meaning a node discovered far later (potentially many rings out) could be processed before nodes discovered much earlier (closer rings) that are still sitting lower in the stack. This directly breaks the "finish ring k before starting ring k+1" invariant, so there's no guarantee the first match found is the closest one.
+5. **Boundary where a stack coincidentally still gets it right**: a graph shaped like a single unbranching chain (a "path graph," `A → B → C → D → ...`) where every node has exactly one out-neighbor — there's only one possible order to discover and process nodes regardless of queue-vs-stack, so a stack would happen to produce the same (and only possible) result as a queue, purely because there's no branching for the ordering choice to matter on.
+
+### Assignment 3 — `searched` set as correctness, not optimization
+1. **Plain restatement**: without a `searched` set, a cycle in the graph can make the algorithm add the same nodes to the queue forever and never finish.
+2. **Assumption**: that the graph being searched can contain a cycle — a chain of edges that eventually loops back to a node already visited (directly, as in you↔Peggy, or indirectly through a longer chain).
+3. **Ground truths**: a directed graph's edges only need to form *some* closed loop (not necessarily symmetric — `A → B → C → A` is a cycle even without any single two-way edge) for re-enqueueing to recur indefinitely; and because the book's first-pass algorithm has no memory of what it already checked, any such loop guarantees the queue is replenished forever, since each cycle traversal re-adds exactly the nodes needed to traverse it again.
+4. **Rebuild**: checking `searched` membership *before* processing a dequeued node is what actually breaks the cycle — if you only recorded `searched` after processing but never consulted it before deciding whether to process, you'd still process (and re-enqueue from) every repeat occurrence, which doesn't stop the loop; the guard has to gate entry into processing, not just record history for later.
+5. **Boundary case — a graph you might assume is acyclic but isn't**: an org chart modeled as "reports to" edges, assumed to be a clean tree pointing toward a CEO — but a dotted-line / matrix-management relationship (someone reporting to two managers, one of whom indirectly reports back through a cross-functional project lead) can silently introduce a cycle that wouldn't exist in a strict single-manager hierarchy, making a "surely this is a tree" assumption dangerous without actually verifying it.
+
+### Assignment 4 — O(V+E) as necessary complexity
+1. **Plain restatement**: BFS's total work scales with both how many nodes exist and how many connections between them exist, added together.
+2. **Assumption**: that each unit of "follow one edge" and "enqueue/dequeue one node" costs a small, bounded (O(1)) amount of work, so the total is just a straightforward sum of how many times each of those operations happens — not that `person_is_seller` or any other per-node check is free or dominant.
+3. **Ground truth**: in an adjacency-list representation (a dict mapping each node to exactly its own out-neighbors), looking up a node's neighbors costs time proportional only to *that node's* out-neighbor count, not to the whole graph — so summed across every node, the total neighbor-lookup cost is exactly the total number of edges, no more, no less (each edge is "touched" exactly once, when its source node is processed).
+4. **Rebuild**: in a dense graph (E close to V²), the E term can be vastly larger than the V term, so edge-following work dominates total cost; in a sparse graph (E close to V, e.g., each node has only 1-2 out-neighbors), V and E are comparable in magnitude, so neither term dominates and both contribute meaningfully to the total — this is exactly why the book writes the complexity as a sum (V+E) rather than picking just one term to report.
+5. **Boundary where O(V+E) undersells real cost**: if `person_is_seller` (or whatever the per-node target-check function is) itself does non-constant work — e.g., it makes a network call, queries a database, or does a substring search over a long string for every node checked — then the true per-node cost is no longer O(1), and the algorithm's real running time becomes O((V+E) × cost-of-check), not simply O(V+E). The chapter's own toy `name[-1] == 'm'` check is O(1) and hides this risk, but it's a real consideration the moment BFS is applied to a production system with expensive per-node checks.

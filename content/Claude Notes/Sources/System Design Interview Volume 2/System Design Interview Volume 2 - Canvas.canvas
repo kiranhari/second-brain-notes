@@ -1,0 +1,490 @@
+{
+ "nodes": [
+  {
+   "id": "group-chapters",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "width": 1560,
+   "height": 2480,
+   "label": "Chapters at a glance"
+  },
+  {
+   "id": "gist-ch1",
+   "type": "text",
+   "x": 60,
+   "y": 120,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 1 \u2014 Proximity Service**\n\nCollapse a 2D lat/long search into a 1D index (geohash, quadtree, or Google S2) \u2014 a plain 2D range query over two separately-indexed columns forces an expensive intersection.\n\n- Geohash: base32, prefix match \u2248 proximity, has edge bugs\n- Quadtree: adapts cell size to data density\n- Google S2: Hilbert curve on a cube, avoids pole distortion\n- Don't shard reflexively \u2014 check real working-set size first\n\nELI5: it's like sorting books on one shelf by a code that puts nearby places next to each other, instead of searching two separate shelves (lat, long) and cross-checking.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch1",
+   "type": "file",
+   "x": 60,
+   "y": 480,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 1 - Proximity Service.md"
+  },
+  {
+   "id": "gist-ch2",
+   "type": "text",
+   "x": 560,
+   "y": 120,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 2 \u2014 Nearby Friends**\n\nLooks like Ch1 but is push-based and stateful: friend locations change every few seconds, forcing a pub/sub fan-out design instead of a cacheable read.\n\n- Fan-out math (333K x 400 x 10% \u2248 13M/sec) drives every downstream decision\n- Stateless messages, but a stateful subscriber registry \u2014 the key generalizable distinction\n- WebSocket for server-push real-time delivery\n\nELI5: instead of everyone checking a map repeatedly, the server taps you on the shoulder the instant a friend gets close.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch2",
+   "type": "file",
+   "x": 560,
+   "y": 480,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 2 - Nearby Friends.md"
+  },
+  {
+   "id": "gist-ch3",
+   "type": "text",
+   "x": 1060,
+   "y": 120,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 3 \u2014 Google Maps**\n\nThree loosely-coupled problems (location ingestion, tile rendering, pathfinding) under one UI, solved with Ch1's same trick: subdivide the world into geohash-addressable tiles.\n\n- Map tiles: cacheable, pre-rendered squares per zoom level\n- Routing tiles: fine/medium/coarse hierarchy matched to query scope\n- Discretizing continuous space into a grid is what makes caching possible at all\n\nELI5: a huge map gets cut into small cacheable squares, like puzzle pieces, so no single request ever has to touch the whole world.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch3",
+   "type": "file",
+   "x": 1060,
+   "y": 480,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 3 - Google Maps.md"
+  },
+  {
+   "id": "gist-ch4",
+   "type": "text",
+   "x": 60,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 4 \u2014 Distributed Message Queue**\n\nA Kafka-grade queue is really an append-only, replicated, partitioned log store \u2014 every design choice maximizes sequential disk I/O and network batching.\n\n- Write-ahead log: sequential, durable, fast\n- ISR (in-sync replicas): eligible pool for leader election\n- ACK levels (0/1/all): a durability/latency/cost dial, not fixed\n- At-most-once vs. at-least-once: commit offset before vs. after processing\n\nELI5: it's a notebook everyone writes to in order, and copies of the notebook (replicas) keep each other honest.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch4",
+   "type": "file",
+   "x": 60,
+   "y": 940,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 4 - Distributed Message Queue.md"
+  },
+  {
+   "id": "gist-ch5",
+   "type": "text",
+   "x": 560,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 5 \u2014 Metrics Monitoring and Alerting**\n\nA production metrics system is less about new architecture, more about recognizing metrics as write-heavy, read-spiky time-series data \u2014 which should steer you toward a TSDB and toward buying, not building, alerting/visualization.\n\n- Time-series database: purpose-built for this exact access pattern\n- Push vs. pull collection: pull scales better than commonly assumed\n- Build vs. buy: knowing when not to build is a seniority signal\n\nELI5: metrics are less like a filing cabinet and more like a fire hose \u2014 pick tools built for fire hoses, not filing cabinets.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch5",
+   "type": "file",
+   "x": 560,
+   "y": 940,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 5 - Metrics Monitoring and Alerting System.md"
+  },
+  {
+   "id": "gist-ch6",
+   "type": "text",
+   "x": 1060,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 6 \u2014 Aggregate Ad Click Events**\n\nCount ad clicks exactly-once and near-real-time: stream through Kafka into a Map/Aggregate/Reduce pipeline writing into Cassandra, using watermarks for late data and a full distributed transaction for exactness.\n\n- Watermark: threshold below which late events are dropped\n- Map -> Aggregate -> Reduce: the streaming pipeline shape\n- Exactly-once here uses a heavier mechanism than Ch11's idempotency-key approach\n- Standout: the chapter shows *why* two plausible intermediate fixes still fail before the correct one\n\nELI5: a tally clerk who waits a little before closing each hour's count, so late-arriving votes still get counted.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch6",
+   "type": "file",
+   "x": 1060,
+   "y": 940,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 6 - Aggregate Ad Click Events.md"
+  },
+  {
+   "id": "gist-ch7",
+   "type": "text",
+   "x": 60,
+   "y": 1040,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 7 \u2014 Hotel Reservation System**\n\nA relational DB (ACID), a per-date-per-room-type inventory table, an idempotency key, and optimistic locking solve booking and overbooking cleanly at 5,000 hotels / 1M rooms / 10% overbooking.\n\n- Inventory table makes availability/overbooking a one-line comparison\n- Idempotency key kills double-booking from double-clicks\n- Optimistic locking (not pessimistic) fits this low-contention race\n- Standout: explicitly argues against over-engineering a cache-consistency fix that turns out harmless\n\nELI5: the hotel keeps one master ledger of room counts per night, and a sticky note (idempotency key) so clicking \"book\" twice doesn't book twice.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch7",
+   "type": "file",
+   "x": 60,
+   "y": 1400,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 7 - Hotel Reservation System.md"
+  },
+  {
+   "id": "gist-ch8",
+   "type": "text",
+   "x": 560,
+   "y": 1040,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 8 \u2014 Distributed Email Service**\n\nGmail-scale email needs a custom, denormalized NoSQL metadata store partitioned by user_id, S3 for attachments, an LSM-tree search index, and decoupled send/receive queues \u2014 the real challenge is per-user storage scale and deliverability, not throughput.\n\n- Never relational, never a general blob store for metadata\n- LSM-tree index (RocksDB-style) for full-text search\n- Standout: deliverability is honestly framed as reputational, not architectural\n\nELI5: every user's mailbox is its own drawer, so one person's huge inbox never slows down anyone else's.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch8",
+   "type": "file",
+   "x": 560,
+   "y": 1400,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 8 - Distributed Email Service.md"
+  },
+  {
+   "id": "gist-ch9",
+   "type": "text",
+   "x": 1060,
+   "y": 1040,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 9 \u2014 S3-like Object Storage**\n\nSplit into an immutable data store (UUID-addressed bytes) and a mutable metadata store (name -> UUID), mirroring the UNIX inode/data-block split \u2014 100PB scale, 6-nines durability, 4-nines availability.\n\n- Erasure coding (8+4): 11 nines durability at ~50% overhead, vs. 3x replication's 6 nines at 200%\n- Denormalized listing table solves efficient prefix-listing over a flat sharded namespace\n- Standout: a rare, fully quantified replication-vs-erasure-coding comparison\n\nELI5: the file's actual bytes live in one place, and a separate address book tells you where to find them by name.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch9",
+   "type": "file",
+   "x": 1060,
+   "y": 1400,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 9 - S3-like Object Storage.md"
+  },
+  {
+   "id": "gist-ch10",
+   "type": "text",
+   "x": 60,
+   "y": 1500,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 10 \u2014 Real-time Gaming Leaderboard**\n\nReject relational-DB ranking (too slow over millions of rows) for Redis sorted sets (hash table + skip list, O(log n)), then scale via fixed-range partitioning \u2014 the only scheme keeping both \"top 10\" and \"my rank\" cheap.\n\n- ZSET: O(log n) insert, update, rank-lookup\n- Fixed-range, not consistent hashing, preserves exact rank\n- Standout: percentile-instead-of-exact-rank is an explicit \"the hard problem doesn't need a hard solution\" moment\n\nELI5: a sorted line of players that re-sorts itself instantly whenever anyone's score changes.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch10",
+   "type": "file",
+   "x": 60,
+   "y": 1860,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 10 - Real-time Gaming Leaderboard.md"
+  },
+  {
+   "id": "gist-ch11",
+   "type": "text",
+   "x": 560,
+   "y": 1500,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 11 \u2014 Payment System**\n\nThe challenge is correctness under failure, not scale (1M tx/day, deliberately modest): exactly-once = at-least-once (retry) + at-most-once (idempotency key), a double-entry ledger as system of record, async reconciliation as the last line of defense.\n\n- Idempotency key = DB primary/unique constraint\n- Double-entry ledger: zero-sum invariant\n- Standout: the formal exactly-once decomposition is the chapter's single most reusable insight\n\nELI5: every payment gets a unique claim ticket, so resending the same request twice never charges twice.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch11",
+   "type": "file",
+   "x": 560,
+   "y": 1860,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 11 - Payment System.md"
+  },
+  {
+   "id": "gist-ch12",
+   "type": "text",
+   "x": 1060,
+   "y": 1500,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 12 \u2014 Digital Wallet**\n\n1M TPS balance transfers with reproducibility: naive in-memory sharding (fails) -> 2PC/TC/C/Saga (fixes atomicity, loses auditability) -> Event Sourcing (replayable Command->Event->State) -> Raft-replicated, CQRS-fronted, Saga-coordinated final design.\n\n- Only the Event list needs strong (Raft) reliability \u2014 State/Snapshots are regenerable\n- CQRS: one write-side State Machine, many read-only ones\n- Standout: a rare, explicit worked example of *deciding* replication scope via regenerability\n\nELI5: a bank that keeps every receipt ever issued, so it can always explain why your balance is what it is.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch12",
+   "type": "file",
+   "x": 1060,
+   "y": 1860,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 12 - Digital Wallet.md"
+  },
+  {
+   "id": "gist-ch13",
+   "type": "text",
+   "x": 60,
+   "y": 1960,
+   "width": 440,
+   "height": 340,
+   "text": "**Chapter 13 \u2014 Stock Exchange**\n\nMicrosecond, 99th-percentile latency inverts the book's usual \"scale out\" instinct: collapse the critical trading path onto one server, use `mmap` instead of network, reuse Ch12's Event Sourcing + Raft pattern over shared memory instead of RPC.\n\n- Sequencer stamps sequence IDs, makes matching deterministic and replayable\n- CPU-pinned single-threaded application loops eliminate context switches and lock contention\n- Standout: the one chapter where \"scale out\" is explicitly the wrong tool, and the book explains why\n\nELI5: one very fast clerk at one desk beats many clerks phoning each other across town.",
+   "color": "4"
+  },
+  {
+   "id": "file-ch13",
+   "type": "file",
+   "x": 60,
+   "y": 2320,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Chapter 13 - Stock Exchange.md"
+  },
+  {
+   "id": "group-guides",
+   "type": "group",
+   "x": 0,
+   "y": 2580,
+   "width": 2060,
+   "height": 160,
+   "label": "Guides & Trackers"
+  },
+  {
+   "id": "file-moc",
+   "type": "file",
+   "x": 60,
+   "y": 2680,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/System Design Interview Volume 2 - MOC.md",
+   "color": "1"
+  },
+  {
+   "id": "file-cheatsheet",
+   "type": "file",
+   "x": 560,
+   "y": 2680,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/System Design Interview Volume 2 - Cheat Sheet.md"
+  },
+  {
+   "id": "file-flashcards",
+   "type": "file",
+   "x": 1060,
+   "y": 2680,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/Flashcards/System Design Interview Volume 2 - Flashcards.md"
+  },
+  {
+   "id": "file-links",
+   "type": "file",
+   "x": 1560,
+   "y": 2680,
+   "width": 440,
+   "height": 40,
+   "file": "Claude Notes/Sources/System Design Interview Volume 2/System Design Interview Volume 2 - Links.md"
+  }
+ ],
+ "edges": [
+  {
+   "id": "edge-gist-ch1-file-ch1",
+   "fromNode": "gist-ch1",
+   "fromSide": "bottom",
+   "toNode": "file-ch1",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch2-file-ch2",
+   "fromNode": "gist-ch2",
+   "fromSide": "bottom",
+   "toNode": "file-ch2",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch1-gist-ch2",
+   "fromNode": "gist-ch1",
+   "fromSide": "right",
+   "toNode": "gist-ch2",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch3-file-ch3",
+   "fromNode": "gist-ch3",
+   "fromSide": "bottom",
+   "toNode": "file-ch3",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch2-gist-ch3",
+   "fromNode": "gist-ch2",
+   "fromSide": "right",
+   "toNode": "gist-ch3",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch4-file-ch4",
+   "fromNode": "gist-ch4",
+   "fromSide": "bottom",
+   "toNode": "file-ch4",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch3-gist-ch4",
+   "fromNode": "gist-ch3",
+   "fromSide": "bottom",
+   "toNode": "gist-ch4",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch5-file-ch5",
+   "fromNode": "gist-ch5",
+   "fromSide": "bottom",
+   "toNode": "file-ch5",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch4-gist-ch5",
+   "fromNode": "gist-ch4",
+   "fromSide": "right",
+   "toNode": "gist-ch5",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch6-file-ch6",
+   "fromNode": "gist-ch6",
+   "fromSide": "bottom",
+   "toNode": "file-ch6",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch5-gist-ch6",
+   "fromNode": "gist-ch5",
+   "fromSide": "right",
+   "toNode": "gist-ch6",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch7-file-ch7",
+   "fromNode": "gist-ch7",
+   "fromSide": "bottom",
+   "toNode": "file-ch7",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch6-gist-ch7",
+   "fromNode": "gist-ch6",
+   "fromSide": "bottom",
+   "toNode": "gist-ch7",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch8-file-ch8",
+   "fromNode": "gist-ch8",
+   "fromSide": "bottom",
+   "toNode": "file-ch8",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch7-gist-ch8",
+   "fromNode": "gist-ch7",
+   "fromSide": "right",
+   "toNode": "gist-ch8",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch9-file-ch9",
+   "fromNode": "gist-ch9",
+   "fromSide": "bottom",
+   "toNode": "file-ch9",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch8-gist-ch9",
+   "fromNode": "gist-ch8",
+   "fromSide": "right",
+   "toNode": "gist-ch9",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch10-file-ch10",
+   "fromNode": "gist-ch10",
+   "fromSide": "bottom",
+   "toNode": "file-ch10",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch9-gist-ch10",
+   "fromNode": "gist-ch9",
+   "fromSide": "bottom",
+   "toNode": "gist-ch10",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch11-file-ch11",
+   "fromNode": "gist-ch11",
+   "fromSide": "bottom",
+   "toNode": "file-ch11",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch10-gist-ch11",
+   "fromNode": "gist-ch10",
+   "fromSide": "right",
+   "toNode": "gist-ch11",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch12-file-ch12",
+   "fromNode": "gist-ch12",
+   "fromSide": "bottom",
+   "toNode": "file-ch12",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch11-gist-ch12",
+   "fromNode": "gist-ch11",
+   "fromSide": "right",
+   "toNode": "gist-ch12",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gist-ch13-file-ch13",
+   "fromNode": "gist-ch13",
+   "fromSide": "bottom",
+   "toNode": "file-ch13",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gist-ch12-gist-ch13",
+   "fromNode": "gist-ch12",
+   "fromSide": "bottom",
+   "toNode": "gist-ch13",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-moc-ch1",
+   "fromNode": "file-moc",
+   "fromSide": "top",
+   "toNode": "gist-ch1",
+   "toSide": "left"
+  }
+ ]
+}

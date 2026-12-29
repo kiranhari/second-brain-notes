@@ -1,0 +1,500 @@
+{
+  "nodes": [
+    {
+      "id": "moc",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Grokking Algorithms - MOC.md",
+      "x": 820,
+      "y": 0,
+      "width": 440,
+      "height": 120,
+      "color": "1"
+    },
+    {
+      "id": "grp_chapters",
+      "type": "group",
+      "label": "Chapters at a glance",
+      "x": -40,
+      "y": 160,
+      "width": 2040,
+      "height": 2020
+    },
+    {
+      "id": "ch1_gist",
+      "type": "text",
+      "x": 0,
+      "y": 220,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 1 \u2014 Introduction to Algorithms**\n\nBinary search halves a sorted list each step (O(log n)) vs. linear search's O(n). Big O measures how operation count grows with input size, not elapsed seconds, and is always a worst-case guarantee.\n- Precondition: the list must already be sorted\n- Five run times: O(log n), O(n), O(n log n), O(n^2), O(n!)\n- Traveling salesperson is O(n!) - brute force, unsolved exactly at scale\n- Claude's pick: the Bob/NASA story is the best teaching device for why 'X times faster, measured once' is a dangerous way to reason about algorithms"
+    },
+    {
+      "id": "ch1_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 1 - Introduction to Algorithms.md",
+      "x": 40,
+      "y": 560,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch2_gist",
+      "type": "text",
+      "x": 500,
+      "y": 220,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 2 \u2014 Selection Sort**\n\nArrays give O(1) random-access reads but O(n) inserts/deletes; linked lists flip that trade-off. Selection sort repeatedly scans the remaining list for the extreme element - simple but O(n^2).\n- Array reads O(1), linked-list reads O(n)\n- Array insert/delete O(n), linked-list insert/delete O(1) with a reference\n- Array-of-linked-lists hybrid foreshadows chapter 5's hash tables\n- Claude's pick: selection sort always does the same work regardless of input order - the cleanest setup for appreciating quicksort's input-sensitivity later"
+    },
+    {
+      "id": "ch2_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 2 - Selection Sort.md",
+      "x": 540,
+      "y": 560,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch3_gist",
+      "type": "text",
+      "x": 1000,
+      "y": 220,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 3 \u2014 Recursion**\n\nA function calling itself, stopped by a base case; every call gets its own frame on the call stack, which is why deep recursion costs memory and can overflow.\n- Base case stops it, recursive case moves toward the base case\n- Each call's local variables are a separate, never-shared copy\n- Recursion's benefit is clarity, not raw speed - loops can be faster\n- Claude's pick: the fact(3) stack-frame trace, showing each call owns its own copy of x, is the detail that makes recursion correct, not just clever"
+    },
+    {
+      "id": "ch3_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 3 - Recursion.md",
+      "x": 1040,
+      "y": 560,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch4_gist",
+      "type": "text",
+      "x": 1500,
+      "y": 220,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 4 \u2014 Quicksort**\n\nDivide and conquer shrinks a problem toward a base case each recursive call. Quicksort - D&C's flagship - partitions around a pivot: O(n log n) average/best, O(n^2) worst case.\n- Base case: arrays of length 0 or 1\n- Worst case when the pivot is always smallest/largest remaining element\n- Random pivoting makes average case equal to best case in practice\n- Claude's pick: levels x work-per-level is the first mechanical (not asserted) derivation of where an O(n log n) or O(n^2) total actually comes from"
+    },
+    {
+      "id": "ch4_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 4 - Quicksort.md",
+      "x": 1540,
+      "y": 560,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch5_gist",
+      "type": "text",
+      "x": 0,
+      "y": 700,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 5 \u2014 Hash Tables**\n\nA hash table is an array plus a hash function converting any key into an index - O(1) average lookup/insert/delete, but collisions are mathematically unavoidable.\n- Separate chaining: a linked list per slot handles collisions\n- Load factor = occupied/total slots; resize once it passes ~0.7\n- Worst case O(n) from a bad hash function or high load factor\n- Claude's pick: collisions are a pigeonhole-principle guarantee, not an occasional annoyance - every hash table needs a strategy for them, full stop"
+    },
+    {
+      "id": "ch5_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 5 - Hash Tables.md",
+      "x": 40,
+      "y": 1040,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch6_gist",
+      "type": "text",
+      "x": 500,
+      "y": 700,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 6 \u2014 Breadth-First Search**\n\nA graph (nodes + edges) models connections. BFS explores outward in expanding rings using a FIFO queue and a 'searched' set, guaranteeing the first path found to a target is the shortest.\n- Queue (FIFO) is BFS's core structure, vs. DFS's stack (LIFO)\n- Graph stored as a dict of adjacency lists\n- Running time O(V+E)\n- Claude's pick: the queue-vs-stack distinction is the literal mechanism making BFS's shortest-path guarantee true, not a minor implementation detail"
+    },
+    {
+      "id": "ch6_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 6 - Breadth-First Search.md",
+      "x": 540,
+      "y": 1040,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch7_gist",
+      "type": "text",
+      "x": 1000,
+      "y": 700,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 7 \u2014 Trees**\n\nA tree is a connected, acyclic, rooted graph. DFS descends into a branch immediately instead of queuing it; Huffman coding builds a binary tree from character frequencies for unambiguous, size-optimal compression.\n- DFS cannot guarantee the shortest path, unlike BFS\n- Letters live only at leaf nodes - no code is ever a prefix of another\n- Decoding happens one bit at a time, walking from the root\n- Claude's pick: Huffman coding is a template for 'optimize the common case even at the rare case's expense' - a habit far beyond compression"
+    },
+    {
+      "id": "ch7_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 7 - Trees.md",
+      "x": 1040,
+      "y": 1040,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch8_gist",
+      "type": "text",
+      "x": 1500,
+      "y": 700,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 8 \u2014 Balanced Trees**\n\nA BST gives O(log n) search and insert - but only if it stays short. AVL trees, splay trees, and B-trees are three different fixes for a BST that degenerates toward O(n) height.\n- AVL: strict rebalancing via rotations, balance factor in {-1,0,1}\n- Splay: self-adjusting, amortized O(log n), good for temporal locality\n- B-tree: minimizes disk seeks, not comparisons - the default DB index structure\n- Claude's pick: 'shorter trees are faster' is the one sentence unifying all three mechanisms as answers to the same question"
+    },
+    {
+      "id": "ch8_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 8 - Balanced Trees.md",
+      "x": 1540,
+      "y": 1040,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch9_gist",
+      "type": "text",
+      "x": 0,
+      "y": 1180,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 9 \u2014 Dijkstra's Algorithm**\n\nDijkstra's algorithm finds the shortest weighted path by greedily locking in the cheapest unvisited node and relaxing its neighbors' costs - which is exactly why it breaks on negative edge weights.\n- Four steps: find cheapest unprocessed node, relax neighbors, repeat, reconstruct from parents\n- Key invariant requires all weights >= 0\n- O(V^2) array-scan version; O((V+E) log V) with a heap (ch. 13)\n- Claude's pick: once you can state precisely why the key invariant holds, you understand both why it works and exactly where it breaks"
+    },
+    {
+      "id": "ch9_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 9 - Dijkstra's Algorithm.md",
+      "x": 40,
+      "y": 1520,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch10_gist",
+      "type": "text",
+      "x": 500,
+      "y": 1180,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 10 \u2014 Greedy Algorithms**\n\nA greedy algorithm picks the locally best choice every step - provably exact for classroom scheduling, only approximate for knapsack, and the only practical option for NP-hard set-covering.\n- Greedy set-covering is O(n^2) vs. brute force's infeasible O(2^n)\n- Knapsack's greedy failure: it can't see combinations beating one big item\n- NP-complete: hard to solve, easy to verify\n- Claude's pick: the exact/approximate/only-feasible-option spectrum is the diagnostic question for which kind of problem you're facing"
+    },
+    {
+      "id": "ch10_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 10 - Greedy Algorithms.md",
+      "x": 540,
+      "y": 1520,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch11_gist",
+      "type": "text",
+      "x": 1000,
+      "y": 1180,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 11 \u2014 Dynamic Programming**\n\nDP solves a hard optimization problem exactly by filling a grid of subproblem solutions, each cell built from one formula, until the final or largest cell holds the answer.\n- 0/1 knapsack cell: max(value without item, value of item + best remaining capacity)\n- Longest common substring resets to 0 on mismatch; subsequence carries max() forward\n- Subproblems must be discrete/independent - DP can't model real dependencies\n- Claude's pick: the laptop-row 'reach back into an already-solved subproblem' move is the one idea the whole chapter is built around"
+    },
+    {
+      "id": "ch11_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 11 - Dynamic Programming.md",
+      "x": 1040,
+      "y": 1520,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch12_gist",
+      "type": "text",
+      "x": 1500,
+      "y": 1180,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 12 \u2014 K-Nearest Neighbors**\n\nKNN classifies or predicts a new point from its k closest labeled neighbors - majority vote for classification, average for regression - and is the book's first statistical, ML algorithm.\n- Feature extraction turns raw items into comparable numeric vectors\n- Euclidean distance: sqrt(sum((a_i - b_i)^2)) across all features\n- Train on labeled data, then validate against held-back known-correct data\n- Claude's pick: 'the algorithm is simple, the features are everything' is transferable to virtually every distance-based system you'll build"
+    },
+    {
+      "id": "ch12_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 12 - K-Nearest Neighbors.md",
+      "x": 1540,
+      "y": 1520,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "ch13_gist",
+      "type": "text",
+      "x": 0,
+      "y": 1660,
+      "width": 440,
+      "height": 320,
+      "color": "4",
+      "text": "**Chapter 13 \u2014 Where to Go Next**\n\nA deliberate appetizer tray, not a tutorial: 11 quick tastes - linear regression, inverted indexes, Fourier transform, parallel algorithms, map/reduce, Bloom filters/HyperLogLog, Diffie-Hellman, LSH, min heaps, linear programming, epilogue.\n- Bloom filter: false positives possible, false negatives impossible\n- Min heap -> priority queue speeds Dijkstra from O(n) to O(log n) per step\n- Linear programming generalizes the graph/greedy/DP techniques from chapters 9-11\n- Claude's pick: Amdahl's law's painting analogy generalizes far beyond parallel computing - optimize what dominates total time, not what's easiest"
+    },
+    {
+      "id": "ch13_file",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Chapter 13 - Where to Go Next.md",
+      "x": 40,
+      "y": 2000,
+      "width": 360,
+      "height": 80
+    },
+    {
+      "id": "grp_guides",
+      "type": "group",
+      "label": "Guides & Trackers",
+      "x": -40,
+      "y": 2240,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "guide_moc",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Grokking Algorithms - MOC.md",
+      "x": 0,
+      "y": 2300,
+      "width": 420,
+      "height": 110,
+      "color": "1"
+    },
+    {
+      "id": "guide_cheatsheet",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Grokking Algorithms - Cheat Sheet.md",
+      "x": 0,
+      "y": 2440,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "guide_flashcards",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Flashcards/Grokking Algorithms - Flashcards.md",
+      "x": 0,
+      "y": 2580,
+      "width": 420,
+      "height": 110
+    },
+    {
+      "id": "guide_links",
+      "type": "file",
+      "file": "Claude Notes/Sources/Grokking Algorithms/Grokking Algorithms - Links.md",
+      "x": 0,
+      "y": 2720,
+      "width": 420,
+      "height": 110
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ch1_gist_ch1_file",
+      "fromNode": "ch1_gist",
+      "fromSide": "bottom",
+      "toNode": "ch1_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch2_gist_ch2_file",
+      "fromNode": "ch2_gist",
+      "fromSide": "bottom",
+      "toNode": "ch2_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch3_gist_ch3_file",
+      "fromNode": "ch3_gist",
+      "fromSide": "bottom",
+      "toNode": "ch3_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch4_gist_ch4_file",
+      "fromNode": "ch4_gist",
+      "fromSide": "bottom",
+      "toNode": "ch4_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch5_gist_ch5_file",
+      "fromNode": "ch5_gist",
+      "fromSide": "bottom",
+      "toNode": "ch5_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch6_gist_ch6_file",
+      "fromNode": "ch6_gist",
+      "fromSide": "bottom",
+      "toNode": "ch6_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch7_gist_ch7_file",
+      "fromNode": "ch7_gist",
+      "fromSide": "bottom",
+      "toNode": "ch7_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch8_gist_ch8_file",
+      "fromNode": "ch8_gist",
+      "fromSide": "bottom",
+      "toNode": "ch8_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch9_gist_ch9_file",
+      "fromNode": "ch9_gist",
+      "fromSide": "bottom",
+      "toNode": "ch9_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch10_gist_ch10_file",
+      "fromNode": "ch10_gist",
+      "fromSide": "bottom",
+      "toNode": "ch10_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch11_gist_ch11_file",
+      "fromNode": "ch11_gist",
+      "fromSide": "bottom",
+      "toNode": "ch11_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch12_gist_ch12_file",
+      "fromNode": "ch12_gist",
+      "fromSide": "bottom",
+      "toNode": "ch12_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch13_gist_ch13_file",
+      "fromNode": "ch13_gist",
+      "fromSide": "bottom",
+      "toNode": "ch13_file",
+      "toSide": "top"
+    },
+    {
+      "id": "e_ch1_gist_ch2_gist",
+      "fromNode": "ch1_gist",
+      "fromSide": "right",
+      "toNode": "ch2_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch2_gist_ch3_gist",
+      "fromNode": "ch2_gist",
+      "fromSide": "right",
+      "toNode": "ch3_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch3_gist_ch4_gist",
+      "fromNode": "ch3_gist",
+      "fromSide": "right",
+      "toNode": "ch4_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch4_gist_ch5_gist",
+      "fromNode": "ch4_gist",
+      "fromSide": "right",
+      "toNode": "ch5_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch5_gist_ch6_gist",
+      "fromNode": "ch5_gist",
+      "fromSide": "right",
+      "toNode": "ch6_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch6_gist_ch7_gist",
+      "fromNode": "ch6_gist",
+      "fromSide": "right",
+      "toNode": "ch7_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch7_gist_ch8_gist",
+      "fromNode": "ch7_gist",
+      "fromSide": "right",
+      "toNode": "ch8_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch8_gist_ch9_gist",
+      "fromNode": "ch8_gist",
+      "fromSide": "right",
+      "toNode": "ch9_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch9_gist_ch10_gist",
+      "fromNode": "ch9_gist",
+      "fromSide": "right",
+      "toNode": "ch10_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch10_gist_ch11_gist",
+      "fromNode": "ch10_gist",
+      "fromSide": "right",
+      "toNode": "ch11_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch11_gist_ch12_gist",
+      "fromNode": "ch11_gist",
+      "fromSide": "right",
+      "toNode": "ch12_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_ch12_gist_ch13_gist",
+      "fromNode": "ch12_gist",
+      "fromSide": "right",
+      "toNode": "ch13_gist",
+      "toSide": "left"
+    },
+    {
+      "id": "e_moc_ch1",
+      "fromNode": "moc",
+      "fromSide": "bottom",
+      "toNode": "ch1_gist",
+      "toSide": "top"
+    }
+  ]
+}

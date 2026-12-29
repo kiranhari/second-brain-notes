@@ -1,0 +1,663 @@
+{
+  "nodes": [
+    {
+      "id": "group-chapters",
+      "type": "group",
+      "x": -40,
+      "y": -80,
+      "width": 2140,
+      "height": 1120,
+      "label": "Chapters at a glance"
+    },
+    {
+      "id": "gist-ch1",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 1: The ONE Thing**\n\nGoing small beats going big: extraordinary results come from doing fewer things, not more."
+    },
+    {
+      "id": "file-ch1",
+      "type": "file",
+      "x": 0,
+      "y": 175,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 1 - The ONE Thing.md"
+    },
+    {
+      "id": "gist-ch2",
+      "type": "text",
+      "x": 420,
+      "y": 0,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 2: The Domino Effect**\n\nSuccess is sequential, not simultaneous \u2014 line up and tip dominoes one at a time."
+    },
+    {
+      "id": "file-ch2",
+      "type": "file",
+      "x": 420,
+      "y": 175,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 2 - The Domino Effect.md"
+    },
+    {
+      "id": "gist-ch3",
+      "type": "text",
+      "x": 840,
+      "y": 0,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 3: Success Leaves Clues**\n\nHigh achievers' patterns are worth studying, but survivorship bias limits generalization."
+    },
+    {
+      "id": "file-ch3",
+      "type": "file",
+      "x": 840,
+      "y": 175,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 3 - Success Leaves Clues.md"
+    },
+    {
+      "id": "gist-ch4",
+      "type": "text",
+      "x": 1260,
+      "y": 0,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 4: Everything Matters Equally**\n\nThe lie that all tasks deserve equal weight; the 80/20 principle argues otherwise."
+    },
+    {
+      "id": "file-ch4",
+      "type": "file",
+      "x": 1260,
+      "y": 175,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 4 - Everything Matters Equally.md"
+    },
+    {
+      "id": "gist-ch5",
+      "type": "text",
+      "x": 1680,
+      "y": 0,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 5: Multitasking**\n\nMultitasking is a myth \u2014 the brain task-switches, with a real cognitive cost."
+    },
+    {
+      "id": "file-ch5",
+      "type": "file",
+      "x": 1680,
+      "y": 175,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 5 - Multitasking.md"
+    },
+    {
+      "id": "gist-ch6",
+      "type": "text",
+      "x": 0,
+      "y": 260,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 6: A Disciplined Life**\n\n'Selected discipline' (one habit at a time, ~66 days) beats general discipline."
+    },
+    {
+      "id": "file-ch6",
+      "type": "file",
+      "x": 0,
+      "y": 435,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 6 - A Disciplined Life.md"
+    },
+    {
+      "id": "gist-ch7",
+      "type": "text",
+      "x": 420,
+      "y": 260,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 7: Willpower Is Always on Will-Call**\n\nWillpower depletes through the day \u2014 though ego depletion has since failed replication."
+    },
+    {
+      "id": "file-ch7",
+      "type": "file",
+      "x": 420,
+      "y": 435,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 7 - Willpower Is Always on Will-Call.md"
+    },
+    {
+      "id": "gist-ch8",
+      "type": "text",
+      "x": 840,
+      "y": 260,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 8: A Balanced Life**\n\nBalance is a myth; 'counterbalancing' (long cycles at work, short in personal life) is real."
+    },
+    {
+      "id": "file-ch8",
+      "type": "file",
+      "x": 840,
+      "y": 435,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 8 - A Balanced Life.md"
+    },
+    {
+      "id": "gist-ch9",
+      "type": "text",
+      "x": 1260,
+      "y": 260,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 9: Big Is Bad**\n\nFear of 'big' caps what you attempt; thinking bigger grows the capability to match it."
+    },
+    {
+      "id": "file-ch9",
+      "type": "file",
+      "x": 1260,
+      "y": 435,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 9 - Big Is Bad.md"
+    },
+    {
+      "id": "gist-ch10",
+      "type": "text",
+      "x": 1680,
+      "y": 260,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 10: The Focusing Question**\n\n'What's the ONE Thing I can do such that everything else becomes easier or unnecessary?'"
+    },
+    {
+      "id": "file-ch10",
+      "type": "file",
+      "x": 1680,
+      "y": 435,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 10 - The Focusing Question.md"
+    },
+    {
+      "id": "gist-ch11",
+      "type": "text",
+      "x": 0,
+      "y": 520,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 11: The Success Habit**\n\nTurning the Focusing Question into a daily habit across seven life cornerstones, in order."
+    },
+    {
+      "id": "file-ch11",
+      "type": "file",
+      "x": 0,
+      "y": 695,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 11 - The Success Habit.md"
+    },
+    {
+      "id": "gist-ch12",
+      "type": "text",
+      "x": 420,
+      "y": 520,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 12: The Path to Great Answers**\n\nGreat questions are Big AND Specific; best answers come from benchmark-and-trend."
+    },
+    {
+      "id": "file-ch12",
+      "type": "file",
+      "x": 420,
+      "y": 695,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 12 - The Path to Great Answers.md"
+    },
+    {
+      "id": "gist-ch13",
+      "type": "text",
+      "x": 840,
+      "y": 520,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 13: Live with Purpose**\n\nPurpose determines priority, which determines productivity; happiness follows meaning, not acquisition."
+    },
+    {
+      "id": "file-ch13",
+      "type": "file",
+      "x": 840,
+      "y": 695,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 13 - Live with Purpose.md"
+    },
+    {
+      "id": "gist-ch14",
+      "type": "text",
+      "x": 1260,
+      "y": 520,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 14: Live by Priority**\n\n'Goal Setting to the Now' chains a someday goal down to your present-moment priority."
+    },
+    {
+      "id": "file-ch14",
+      "type": "file",
+      "x": 1260,
+      "y": 695,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 14 - Live by Priority.md"
+    },
+    {
+      "id": "gist-ch15",
+      "type": "text",
+      "x": 1680,
+      "y": 520,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 15: Live for Productivity**\n\nTime blocking \u2014 protect a daily appointment for your ONE Thing, 4+ hours, in a specific order."
+    },
+    {
+      "id": "file-ch15",
+      "type": "file",
+      "x": 1680,
+      "y": 695,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 15 - Live for Productivity.md"
+    },
+    {
+      "id": "gist-ch16",
+      "type": "text",
+      "x": 0,
+      "y": 780,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 16: The Three Commitments**\n\nMastery, moving from 'E' to 'P', and the accountability cycle sustain time blocking long-term."
+    },
+    {
+      "id": "file-ch16",
+      "type": "file",
+      "x": 0,
+      "y": 955,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 16 - The Three Commitments.md"
+    },
+    {
+      "id": "gist-ch17",
+      "type": "text",
+      "x": 420,
+      "y": 780,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 17: The Four Thieves**\n\nFour forces steal productivity: can't say no, fear of chaos, poor health, unsupportive environment."
+    },
+    {
+      "id": "file-ch17",
+      "type": "file",
+      "x": 420,
+      "y": 955,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 17 - The Four Thieves.md"
+    },
+    {
+      "id": "gist-ch18",
+      "type": "text",
+      "x": 840,
+      "y": 780,
+      "width": 380,
+      "height": 160,
+      "text": "**Chapter 18: The Journey**\n\nThink big, still go small to act, feed faith over fear, aim at a life with no regrets."
+    },
+    {
+      "id": "file-ch18",
+      "type": "file",
+      "x": 840,
+      "y": 955,
+      "width": 380,
+      "height": 50,
+      "file": "Claude Notes/Sources/The One Thing/Chapter 18 - The Journey.md"
+    },
+    {
+      "id": "node-moc",
+      "type": "file",
+      "x": -40,
+      "y": -200,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - MOC.md"
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "x": -40,
+      "y": 1100,
+      "width": 2140,
+      "height": 260,
+      "label": "Guides & Trackers"
+    },
+    {
+      "id": "guide-cheatsheet",
+      "type": "file",
+      "x": -20,
+      "y": 1160,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - Cheat Sheet.md"
+    },
+    {
+      "id": "guide-flashcards",
+      "type": "file",
+      "x": 400,
+      "y": 1160,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/Flashcards/The One Thing - Flashcards.md"
+    },
+    {
+      "id": "guide-links",
+      "type": "file",
+      "x": 820,
+      "y": 1160,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - Links.md"
+    },
+    {
+      "id": "guide-setup",
+      "type": "file",
+      "x": -20,
+      "y": 1270,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - Practical Setup Guide.md"
+    },
+    {
+      "id": "guide-usecase",
+      "type": "file",
+      "x": 400,
+      "y": 1270,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - Use-Case Guide.md"
+    },
+    {
+      "id": "guide-studyplan",
+      "type": "file",
+      "x": 820,
+      "y": 1270,
+      "width": 380,
+      "height": 60,
+      "file": "Claude Notes/Sources/The One Thing/The One Thing - Study Plan.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-gist-file-ch1",
+      "fromNode": "gist-ch1",
+      "fromSide": "bottom",
+      "toNode": "file-ch1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-ch2",
+      "fromNode": "gist-ch2",
+      "fromSide": "bottom",
+      "toNode": "file-ch2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch2",
+      "fromNode": "file-ch1",
+      "fromSide": "right",
+      "toNode": "file-ch2",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch3",
+      "fromNode": "gist-ch3",
+      "fromSide": "bottom",
+      "toNode": "file-ch3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch3",
+      "fromNode": "file-ch2",
+      "fromSide": "right",
+      "toNode": "file-ch3",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch4",
+      "fromNode": "gist-ch4",
+      "fromSide": "bottom",
+      "toNode": "file-ch4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch4",
+      "fromNode": "file-ch3",
+      "fromSide": "right",
+      "toNode": "file-ch4",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch5",
+      "fromNode": "gist-ch5",
+      "fromSide": "bottom",
+      "toNode": "file-ch5",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch5",
+      "fromNode": "file-ch4",
+      "fromSide": "right",
+      "toNode": "file-ch5",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch6",
+      "fromNode": "gist-ch6",
+      "fromSide": "bottom",
+      "toNode": "file-ch6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch6",
+      "fromNode": "file-ch5",
+      "fromSide": "bottom",
+      "toNode": "file-ch6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-ch7",
+      "fromNode": "gist-ch7",
+      "fromSide": "bottom",
+      "toNode": "file-ch7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch7",
+      "fromNode": "file-ch6",
+      "fromSide": "right",
+      "toNode": "file-ch7",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch8",
+      "fromNode": "gist-ch8",
+      "fromSide": "bottom",
+      "toNode": "file-ch8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch8",
+      "fromNode": "file-ch7",
+      "fromSide": "right",
+      "toNode": "file-ch8",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch9",
+      "fromNode": "gist-ch9",
+      "fromSide": "bottom",
+      "toNode": "file-ch9",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch9",
+      "fromNode": "file-ch8",
+      "fromSide": "right",
+      "toNode": "file-ch9",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch10",
+      "fromNode": "gist-ch10",
+      "fromSide": "bottom",
+      "toNode": "file-ch10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch10",
+      "fromNode": "file-ch9",
+      "fromSide": "right",
+      "toNode": "file-ch10",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch11",
+      "fromNode": "gist-ch11",
+      "fromSide": "bottom",
+      "toNode": "file-ch11",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch11",
+      "fromNode": "file-ch10",
+      "fromSide": "bottom",
+      "toNode": "file-ch11",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-ch12",
+      "fromNode": "gist-ch12",
+      "fromSide": "bottom",
+      "toNode": "file-ch12",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch12",
+      "fromNode": "file-ch11",
+      "fromSide": "right",
+      "toNode": "file-ch12",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch13",
+      "fromNode": "gist-ch13",
+      "fromSide": "bottom",
+      "toNode": "file-ch13",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch13",
+      "fromNode": "file-ch12",
+      "fromSide": "right",
+      "toNode": "file-ch13",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch14",
+      "fromNode": "gist-ch14",
+      "fromSide": "bottom",
+      "toNode": "file-ch14",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch14",
+      "fromNode": "file-ch13",
+      "fromSide": "right",
+      "toNode": "file-ch14",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch15",
+      "fromNode": "gist-ch15",
+      "fromSide": "bottom",
+      "toNode": "file-ch15",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch15",
+      "fromNode": "file-ch14",
+      "fromSide": "right",
+      "toNode": "file-ch15",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch16",
+      "fromNode": "gist-ch16",
+      "fromSide": "bottom",
+      "toNode": "file-ch16",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch16",
+      "fromNode": "file-ch15",
+      "fromSide": "bottom",
+      "toNode": "file-ch16",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gist-file-ch17",
+      "fromNode": "gist-ch17",
+      "fromSide": "bottom",
+      "toNode": "file-ch17",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch17",
+      "fromNode": "file-ch16",
+      "fromSide": "right",
+      "toNode": "file-ch17",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gist-file-ch18",
+      "fromNode": "gist-ch18",
+      "fromSide": "bottom",
+      "toNode": "file-ch18",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-ch18",
+      "fromNode": "file-ch17",
+      "fromSide": "right",
+      "toNode": "file-ch18",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-moc-ch1",
+      "fromNode": "node-moc",
+      "fromSide": "bottom",
+      "toNode": "file-ch1",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+title: "Chapter 1 — First-Principles Assignments — Answers"
+tags: [book-notes, habits, practice, first-principles, answers]
+---
+
+# Chapter 1 — First-Principles Assignments — Answers
+
+Back to [[Chapter 1 - The Surprising Power of Atomic Habits]]. Questions: [[Chapter 1 - First-Principles Assignments]]
+
+**1.** A repeated, specific action you can do today will get you further, and keep you there longer, than wanting a particular end result without a repeated action behind it.
+
+**2.** One load-bearing assumption: that the repeated action, applied consistently, actually moves you toward the desired outcome (i.e., the system is well-designed, not just repeated). If this were false — if someone diligently repeats an action that doesn't actually produce the outcome they want (e.g., "studying" by re-reading notes passively, which research shows is weak for retention compared to active recall) — then "focus on systems, not goals" would produce consistent effort toward nothing, which is arguably worse than goal-focus, because the person feels productive without making real progress. This means the advice silently assumes the system was chosen correctly in the first place; the chapter doesn't address how to validate that a given system actually works before committing to it.
+
+**3.** Two ground truths: (a) a mathematical one — any process with a roughly constant per-repetition multiplicative improvement rate produces compounding (non-linear, accelerating) growth over enough repetitions, which is just the definition of exponential growth, true regardless of domain; (b) a psychological one — from habit-formation and behavioral-change research (e.g., automaticity research following Lally et al., 2010), repeated behavior in a stable context becomes increasingly effortless and resistant to lapses in motivation over time, meaning the "repetition" required to reach compounding gains becomes cheaper to sustain the longer it continues, rather than staying equally hard forever.
+
+**4.** Rebuilt without the book's examples: any outcome that depends on an accumulating quantity (skill, knowledge, fitness, savings, relationship trust) is more reliably produced by a fixed, repeated contribution to that quantity than by periodically aiming at a target level of it. This is true for the same reason compound interest outperforms occasional large deposits with long gaps between them: the quantity being built keeps earning off of itself between contributions, so a steady small contribution schedule out-produces an irregular effort schedule of equal total size, provided the thing being accumulated doesn't decay faster than it's being replenished.
+
+**5.** Boundary case: a one-time, non-repeatable opportunity with a hard external deadline (passing a specific licensing exam offered only once this year, submitting a grant proposal due next week). There is no "system" to build that pays off in time — the correct response is a concentrated, goal-focused sprint, because there is no subsequent cycle for a system to compound across before the deadline matters. "Focus on systems, not goals" implicitly assumes you have enough repeated cycles ahead of you for compounding to occur; when the clock runs out before any meaningful number of cycles can happen, goal-focused effort is not just acceptable but actually the better choice. [Claude's first-principles breakdown above identified a related boundary: the systems argument weakens for one-time achievements with no maintenance requirement; this assignment's answer sharpens that further by specifying the additional condition of a hard near-term deadline, which rules out systems-building even if the outcome did have some repeatable structure in principle.]

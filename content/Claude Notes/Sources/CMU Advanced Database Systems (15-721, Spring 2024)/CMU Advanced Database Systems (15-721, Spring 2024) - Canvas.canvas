@@ -1,0 +1,767 @@
+{
+ "nodes": [
+  {
+   "id": "ac7a6a529dca6a74",
+   "type": "group",
+   "x": 30,
+   "y": 60,
+   "width": 2420,
+   "height": 2480,
+   "label": "Lectures at a glance",
+   "color": "2"
+  },
+  {
+   "id": "0f42b8c48e15409d",
+   "type": "text",
+   "x": 60,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 0 \u2014 Course Overview and Logistics**\n\nProject-driven grad course: the real deliverable is a from-scratch Rust analytical DB component, built in groups of three; lectures supply the state-of-the-art techniques those components need.\n\n- Scope: analytical (OLAP) workloads only \u2014 no transactions/writes\n- Reading synopsis due before every class (3 free skips)\n- Semester project: 5 components \u2014 scheduler, execution engine, catalog, I/O service, optimizer\n- Scheduler/engine/catalog/I-O are built competitively (2 groups, shared API); optimizer is one collaborative codebase\n- Final exam is take-home, synthesis-focused, not paper recall"
+  },
+  {
+   "id": "38a0f77e57528588",
+   "type": "file",
+   "x": 60,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 0 - Course Overview and Logistics.md"
+  },
+  {
+   "id": "e33e1552580b56e1",
+   "type": "text",
+   "x": 540,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 1 \u2014 Modern OLAP Database Systems**\n\nModern OLAP converged on shared-disk/shared-storage (compute separated from an object store) because operational flexibility beats the raw speed of shared-nothing \u2014 and the whole system decomposes into a service pipeline mirroring this course's 5 projects.\n\n- Shared-nothing: each node owns its own CPU/disk/memory (Stonebraker, 1980s)\n- Shared-disk/storage: stateless compute nodes, scaling compute needs no data move \u2014 now dominant\n- Data lake = files dumped in object storage, no built-in catalog automation\n- Lakehouse = data lake + unified ingestion/catalog + incremental updates\n- Pipeline: parser \u2192 planner/optimizer \u2192 scheduler \u2192 execution engine \u2192 I/O service \u2192 catalog"
+  },
+  {
+   "id": "4a8e107143ff3689",
+   "type": "file",
+   "x": 540,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 1 - Modern OLAP Database Systems.md"
+  },
+  {
+   "id": "4410b183f1e3f36a",
+   "type": "text",
+   "x": 1020,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 2 \u2014 Data Formats and Encoding, Part 1**\n\nOLAP systems should use columnar, self-describing binary formats (PAX-style row groups + column chunks, as in Parquet/ORC) and lean on cheap lightweight encodings \u2014 above all dictionary encoding \u2014 since CPU decompression, not disk/network bandwidth, is today's real bottleneck.\n\n- NSM (row store): great for OLTP, bad for OLAP (reads whole rows)\n- DSM (pure column store): great for scans/compression, needs fixed-length values\n- PAX: hybrid \u2014 row groups partitioned horizontally, columnar within each (Ailamaki, 2002)\n- Self-describing files carry their own schema/type/encoding metadata, no external catalog needed\n- Footer-at-the-end metadata lets writers stream data before knowing final stats"
+  },
+  {
+   "id": "b1b25f4260459a2a",
+   "type": "file",
+   "x": 1020,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 2 - Data Formats and Encoding, Part 1.md"
+  },
+  {
+   "id": "929bfde24309136a",
+   "type": "text",
+   "x": 1500,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 3 \u2014 Data Formats and Encoding, Part 2**\n\nParquet/ORC were tuned for 2011-era network/disk bottlenecks; this lecture covers newer, CPU-bound-era ideas \u2014 BtrBlocks' adaptive cascading encodings, FastLanes' SIMD-first tuple reordering, bit-slicing \u2014 plus a deep dive on Dremel-style record shredding for nested data.\n\n- Record shredding: one column per nested-schema path + definition/repetition level ints\n- Definition level: how many optional/repeated fields on a path are actually present\n- Repetition level: which repeated ancestor field restarted a repetition\n- SIMD: one instruction operates on a packed \"lane\" of values at once (AVX-512 = 512 bits)\n- ELI5: shredding a JSON document is like filing every field in its own labeled drawer instead of keeping the whole form stapled together"
+  },
+  {
+   "id": "cdcb83ad81c30af0",
+   "type": "file",
+   "x": 1500,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 3 - Data Formats and Encoding, Part 2.md"
+  },
+  {
+   "id": "4159e02b3e46896c",
+   "type": "text",
+   "x": 1980,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 4 \u2014 Query Execution and Processing, Part 1**\n\nHow data moves between operators \u2014 one tuple (iterator/Volcano), all at once (materialization), or in batches (vectorized) \u2014 and which direction control flows (pull vs. push) determines whether the CPU can actually execute your plan efficiently, independent of which algorithms you picked.\n\n- Three hardware goals: fewer instructions, fewer cycles/instruction, more parallelism\n- Plan vocabulary: operator \u2192 operator instance \u2192 task \u2192 task set \u2192 pipeline\n- MonetDB/X100 (2005): in-memory OLAP systems were mismatched to superscalar CPUs\n- Branch misprediction: a wrong speculative guess forces a costly pipeline flush\n- Branchless scanning: compute the predicate as 0/1 and overwrite instead of branching"
+  },
+  {
+   "id": "9c43778c14d83900",
+   "type": "file",
+   "x": 1980,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 4 - Query Execution and Processing, Part 1.md"
+  },
+  {
+   "id": "3e443bfb5be11b9f",
+   "type": "text",
+   "x": 60,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 5 \u2014 Query Execution and Processing, Part 2**\n\nA query engine gets parallelism by cloning operators into instances stitched with exchange operators, decides what to materialize (late materialization of Arrow-shaped batches), then compresses expression evaluation from pointer-chasing tree-walks down to pre-compiled vectorized calls with runtime fast paths.\n\n- Inter-query parallelism: many queries at once; intra-query: one query split across workers\n- Intra-operator (\"horizontal\") parallelism: same op run on different data chunks, no coordination needed\n- Inter-operator (\"vertical\"/pipeline) parallelism: concurrent producer/consumer pipelines, rare in OLAP\n- Exchange operator: collects/redistributes results across parallel instances; acts as a pipeline breaker\n- Fast paths: no-nulls, all-ASCII, buffer-reuse shortcuts layered on compiled expression evaluation"
+  },
+  {
+   "id": "49bf70bf9b0e2239",
+   "type": "file",
+   "x": 60,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 5 - Query Execution and Processing, Part 2.md"
+  },
+  {
+   "id": "a7e82500b1e61467",
+   "type": "text",
+   "x": 540,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 6 \u2014 Vectorized Query Execution Using SIMD**\n\nSIMD lets one instruction operate on several tuples at once (vertical vectorization), and AVX-512's predicate-mask registers apply it only to \"alive\" lanes \u2014 but real speedup is bounded by Amdahl's Law and AVX-512's own downclocking tax, so it's one useful tool, not a silver bullet.\n\n- Data parallelism/SIMD: one instruction, many values, via dedicated SIMD registers\n- Horizontal vectorization: reduce all lanes of one register to a scalar (newer CPUs only)\n- Vertical vectorization: operate across lane-aligned registers \u2014 the database workhorse technique\n- AVX-512 (2017): 512-bit registers + ~32 predicate-mask registers for per-lane control\n- Realistic gains are far below the theoretical ceiling (Pavlo cites as low as 1.4x)"
+  },
+  {
+   "id": "0dd7c071fae59f26",
+   "type": "file",
+   "x": 540,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 6 - Vectorized Query Execution Using SIMD.md"
+  },
+  {
+   "id": "b3e6a8a2d7330036",
+   "type": "text",
+   "x": 1020,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 7 \u2014 JIT Query Compilation and Code Generation**\n\nA database can eliminate most interpretation overhead by generating a specialized program \u2014 transpiling to C/C++ or emitting IR for JIT compilation \u2014 and the technique's whole history is a running argument about paying for that specialization without slow ad hoc compile times or losing debuggability.\n\n- Code specialization: generate code that does exactly what one query plan needs, no dispatch\n- Transpilation (source-to-source): generate C/C++, hand to GCC/clang \u2014 easier to debug, slower to compile\n- Direct-to-IR JIT: generate LLVM/custom IR directly \u2014 faster, harder to debug historically\n- HIQUE (Edinburgh): fork/execs GCC at runtime, ~600ms compile cost at scale factor 1\n- HyPer (2011): generates LLVM IR directly, paired with push-based execution"
+  },
+  {
+   "id": "b982035b58fab4d5",
+   "type": "file",
+   "x": 1020,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 7 - JIT Query Compilation and Code Generation.md"
+  },
+  {
+   "id": "ae9ec527af1da3c8",
+   "type": "text",
+   "x": 1500,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 8 \u2014 Query Scheduling and Coordination**\n\nA scheduler decides which tasks run where and where output goes; HyPer's morsel-driven model, Umbra's self-tuning stride scheduler, and SAP HANA's soft/hard-queue approach are different answers to one tension: simple static assignment is easy but lets stragglers stall everyone, while dynamic assignment fixes that at the cost of bookkeeping complexity.\n\n- Scheduler goals: throughput, fairness, responsiveness (low tail latency), low overhead\n- Push (central dispatcher) vs. pool (workers pull from shared queue) \u2014 pool wins on scalability\n- Work stealing: idle worker takes a task whose data isn't local, rather than sitting idle\n- Morsel-driven parallelism (HyPer, 2014): one worker/core, pool-based queue, NUMA-aware, work stealing\n- Umbra's stride scheduler: dynamic task sizing, exponentially growing morsels targeting ~1ms/task"
+  },
+  {
+   "id": "a6dfae603200c946",
+   "type": "file",
+   "x": 1500,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 8 - Query Scheduling and Coordination.md"
+  },
+  {
+   "id": "f56d28178968b4f3",
+   "type": "text",
+   "x": 1980,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 9 \u2014 Parallel Hash Join Algorithms**\n\nA parallel hash join is partition (optional) \u2192 build \u2192 probe, and nearly every design choice (radix partitioning, which hashing scheme) is the same tradeoff: spend extra instructions up front for cache/NUMA locality later \u2014 though benchmarks show the plain linear-probing hash table is good enough for most workloads, since hash join is rarely more than 10-15% of total query time.\n\n- Three phases: partition (optional), build (hash build-side relation), probe (look up matches)\n- Hardware-oblivious vs. hardware-conscious: portability vs. raw tuned speed\n- Non-blocking private partitioning: per-core mini-partitions, no latches, needs a NUMA-crossing merge pass\n- Radix (blocking) partitioning: histogram + prefix-sum passes precompute offsets, zero-sync write pass\n- Two goals: minimize cross-thread sync, minimize random/remote memory access"
+  },
+  {
+   "id": "1c159cce3882d182",
+   "type": "file",
+   "x": 1980,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 9 - Parallel Hash Join Algorithms.md"
+  },
+  {
+   "id": "a56ce407e70ebac8",
+   "type": "text",
+   "x": 60,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 10 \u2014 Multi-Way Join Algorithms and Worst-Case Optimal Joins**\n\nA binary join tree can force materializing an intermediate result far larger than the inputs or final output; worst-case-optimal multi-way joins (Leapfrog Triejoin, Umbra's hash-trie variant) avoid this by joining on one attribute across all tables at once \u2014 at the cost of being no better (often worse) than an ordinary binary join when data doesn't actually blow up.\n\n- Binary join blowup: happens for cyclic/graph-pattern queries, regardless of join order\n- Worst-case optimal join (WCOJ): runtime never asymptotically worse than any binary ordering\n- Attribute evaluation order: a single global order over join-key attributes, fixed by the optimizer\n- Leapfrog Triejoin: sorted per-attribute iterators that \"leapfrog\" to the next matching value\n- Trie: one attribute per level, de-duplicated, sorted siblings, one trie per table"
+  },
+  {
+   "id": "5bfd9f6426f7ae31",
+   "type": "file",
+   "x": 60,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 10 - Multi-Way Join Algorithms and Worst-Case Optimal Joins.md"
+  },
+  {
+   "id": "11671885da23306b",
+   "type": "text",
+   "x": 540,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 11 \u2014 User-Defined Function Optimizations**\n\nA scalar UDF is invisible to the optimizer \u2014 it hides selectivity, joins, and parallelism inside an opaque black box. Froid's relational-algebra inlining, SSA/ANF-to-recursive-CTE inlining, and CMU's state-table batching all solve this by converting procedural, row-at-a-time UDF logic into something the optimizer can reason about and run set-at-a-time.\n\n- UDF (embedded in SQL) vs. stored procedure (standalone, RPC-style, can modify data)\n- External-language UDF (PL/SQL etc.) is opaque to the optimizer \u2014 the lecture's real focus\n- RBAR (\"Row-By-Agonizing-Row\"): default pattern, UDF invoked once per outer-query row, serially\n- Optimizer opacity: no cost estimate, hidden joins/parallelism, unknowable dynamic SQL\n- Compilation to native code speeds execution but doesn't fix optimizer opacity"
+  },
+  {
+   "id": "04d0d4e19fb26bfe",
+   "type": "file",
+   "x": 540,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 11 - User-Defined Function Optimizations.md"
+  },
+  {
+   "id": "5ebc443b447acd7e",
+   "type": "text",
+   "x": 1020,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 12 \u2014 Database Networking Protocols**\n\nGetting results out of a database is routinely more expensive than running the query \u2014 the fix recurring across this course: stop forcing columnar data through a 1990s row-oriented, text-ish wire format (ODBC/JDBC heritage), and send Arrow batches directly, skipping row-materialization on the server and deserialization on the client.\n\n- ODBC/JDBC: 1990s database-agnostic connectivity standards, row-oriented by historical accident\n- Wire protocol: the actual request/response bytes \u2014 the lecture's real subject\n- Protocol reuse: ~50/50 split building atop Postgres's or MySQL's wire protocol (Snowflake wrote its own)\n- Apache Arrow/ADBC: standard in-memory columnar format sent directly over the wire\n- Everything else (compression, kernel bypass, eBPF) is a smaller optimization on top of that one idea"
+  },
+  {
+   "id": "8f7f57029f1b88fb",
+   "type": "file",
+   "x": 1020,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 12 - Database Networking Protocols.md"
+  },
+  {
+   "id": "8ae5d7bb6fcad53a",
+   "type": "text",
+   "x": 1500,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 13 \u2014 Query Optimizer Implementation 1**\n\nTrue plan optimality is NP-complete (join ordering alone is NP-hard), so every real optimizer is a search problem under a time budget \u2014 a progression from hand-coded if/else heuristics (Ingres, early Oracle) through System R's rigid cost-based DP to optimizer generators (Starburst, Cascades) that compile a declarative rule DSL into the search engine itself.\n\n- Logical plan (what to do) vs. physical plan (concrete algorithm + access method)\n- Cost model: internal, unitless estimate used to compare candidate plans, not measured cost\n- Heuristic-based optimizer: if/else pattern-matching, no cost model \u2014 first thing most new systems build\n- Canonical rewrites: predicate/projection pushdown, conjunctive-predicate splitting, cartesian elimination\n- Ingres's single-value-query rewriting: decompose into a re-planned chain of single-tuple queries"
+  },
+  {
+   "id": "78426c4d9488af70",
+   "type": "file",
+   "x": 1500,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 13 - Query Optimizer Implementation 1.md"
+  },
+  {
+   "id": "165d08e14a794ba2",
+   "type": "text",
+   "x": 1980,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 14 \u2014 Query Optimizer Implementation 2**\n\nA Cascades-style optimizer represents \"what could go here\" as a group of equivalent expressions (bundled into coarser multi-expressions) instead of materializing every alternative, then branch-and-bound searches a memo table to never re-cost the same sub-plan twice; Neumann's dependent join separately gave optimizers a principled way to turn correlated subqueries into ordinary joins.\n\n- Group: container of all known-equivalent logical + physical expressions for one output\n- Multi-expression: a coarser placeholder deferring detail to the search below it\n- Memo table: tracks best cost/plan per multi-expression, avoids recomputation and infinite loops\n- Principle of optimality: any sub-plan of an optimal plan must itself be optimal \u2014 licenses pruning\n- Real systems (SQL Server, Orca, CockroachDB) build on this core with their own rule scheduling"
+  },
+  {
+   "id": "bbd3dbe6d04182b1",
+   "type": "file",
+   "x": 1980,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 14 - Query Optimizer Implementation 2.md"
+  },
+  {
+   "id": "7a670191aba2f3ff",
+   "type": "text",
+   "x": 60,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 15 \u2014 Query Optimizer Implementation 3**\n\nAn optimizer must commit to a plan using statistics often wrong by orders of magnitude, so every adaptive query optimization (AQO) technique answers the same question \u2014 given my plan might be bad, when/how do I use runtime observations to fix it \u2014 ranging from \"remember what worked\" (reversion, plan stitching) to \"fix the running query\" (replanning) to baking multiple paths into the plan itself.\n\n- AQO: using execution-time observations, not just pre-computed stats, to decide/re-decide a plan\n- Three categories: improve future runs; replan the current run; bake pivot points into the plan upfront\n- Reversion-based correction: revert to a historically better plan if a new one performs worse\n- Plan Stitch (VLDB 2018): combines sub-plans from multiple historical plans via bottom-up DP\n- Redshift code-fragment caching: reuses compiled query fragments across customers sharing a scan shape"
+  },
+  {
+   "id": "666ec6898599497a",
+   "type": "file",
+   "x": 60,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 15 - Query Optimizer Implementation 3.md"
+  },
+  {
+   "id": "ca823be586056596",
+   "type": "text",
+   "x": 540,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 17 \u2014 Google BigQuery and Dremel**\n\nBigQuery/Dremel pioneered disaggregated storage/compute and in-situ querying of un-ingested files; its most distinctive contribution \u2014 checkpointing every query stage's output into a dedicated, custom-hardware-accelerated in-memory shuffle service \u2014 enables fine-grained, mid-query adaptive optimization that classic parallel databases, lacking any such checkpoint, could never do.\n\n- In-situ data processing: querying files the system never ingested, only a catalog mapping needed\n- Determinism + idempotence: every task must reproduce identical output \u2014 makes killing/restarting stragglers safe\n- Coordinator (root): one batched catalog lookup up front, avoiding thousands of workers flooding it\n- Stage: a division of the logical plan, roughly corresponding to a pipeline, of many parallel tasks\n- In-memory shuffle service: dedicated partitioned KV store between stages, not direct worker-to-worker"
+  },
+  {
+   "id": "f66a8c616cc835cd",
+   "type": "file",
+   "x": 540,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 17 - Google BigQuery and Dremel.md"
+  },
+  {
+   "id": "3997df85227f8de8",
+   "type": "text",
+   "x": 1020,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 18 \u2014 Databricks Photon and Spark SQL**\n\nPhoton isn't a standalone system the way Dremel or Snowflake are \u2014 it's a narrow, JNI-bridged C++ vectorized execution library Databricks injects operator-by-operator into the existing JVM-based Spark SQL runtime, because a full rewrite was judged too disruptive; precompiled vectorized primitives were chosen over JIT codegen specifically to avoid the debugging/hiring costs Spark SQL and Hyper-style systems already paid.\n\n- Photon: precompiled vectorized operator \"kernels\" injected into an otherwise-unmodified Spark/Catalyst plan\n- JNI: JVM-to-native bridge, ~23-25ns overhead per call, comparable to a C++ virtual call\n- Adapter/transition operator: converts data across the JVM\u2194C++ boundary; crossings are cost-modeled\n- Catalyst optimizer: Spark SQL's Cascades-style optimizer, adds a physical-to-physical stage for Photon injection"
+  },
+  {
+   "id": "f50f043f0b2e1f9d",
+   "type": "file",
+   "x": 1020,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 18 - Databricks Photon and Spark SQL.md"
+  },
+  {
+   "id": "9cd82d393dfc3ca1",
+   "type": "text",
+   "x": 1500,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 19 \u2014 Snowflake Data Warehouse Internals**\n\nSnowflake proved shared-disk/disaggregated storage could be commercially dominant: aggressive worker-side caching claws back S3 latency/cost, a proprietary micro-partitioned PAX format and consistent-hashing data placement support a Cascades-style optimizer that assumes its own stats are always stale, and pragmatic choices (kill-and-restart on failure, no explicit shuffle service) only make sense at Snowflake's scale.\n\n- Virtual warehouse: customer-facing compute abstraction \u2014 a capacity tier, not a node count\n- Cloud services layer: coordinator, scheduler, catalog, optimizer \u2014 entry point for every query\n- Worker-side caching: local-SSD cache of intermediate results + recent data, cuts S3 round-trips\n- Kill-and-restart failure model: restart the whole query rather than retry one failed task\n- Work stealing: idle workers pull extra input files, always re-fetched from S3, never a struggling peer's cache"
+  },
+  {
+   "id": "804a5c91534a5a62",
+   "type": "file",
+   "x": 1500,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 19 - Snowflake Data Warehouse Internals.md"
+  },
+  {
+   "id": "eac594568ea52115",
+   "type": "text",
+   "x": 1980,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 20 \u2014 DuckDB Embedded Database System**\n\nDuckDB proves this semester's \"modern OLAP\" techniques (vectorized/pre-compiled execution, push-based scheduling, columnar storage) aren't inherently tied to a distributed cloud architecture \u2014 it packages them into a single-process, in-process \"library\" database modeled on SQLite's ubiquity, trading BigQuery/Snowflake's scale-out for zero network hops and radical ease of adoption in Python/R workflows.\n\n- Embedded/in-process database: no standalone daemon, runs inside the host application's address space\n- MonetDB/MonetDBLite: DuckDB's ancestor and a failed embeddable attempt, motivating a from-scratch design\n- Shared-everything architecture: no compute/storage separation, the opposite of cloud disaggregated warehouses\n- Push-based execution (~2021 switch): centralized morsel-based scheduler replacing pull/Volcano `get_next()`\n- ELI5: DuckDB is a database you bring into your own program like a library, not a separate server you talk to"
+  },
+  {
+   "id": "a976b023d23e7f39",
+   "type": "file",
+   "x": 1980,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 20 - DuckDB Embedded Database System.md"
+  },
+  {
+   "id": "fd83ae131c536acb",
+   "type": "text",
+   "x": 60,
+   "y": 2084,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 21 \u2014 Yellowbrick Data Warehouse System**\n\nYellowbrick treats the OS as an adversary, not a service provider: starting as an on-premises appliance with custom FPGA acceleration, it migrated to cloud shared-disk and re-earned nearly all its lost hardware-level performance by rewriting its own memory allocator, thread scheduler, NVMe/NIC drivers, UDP network protocol, and S3 client from scratch \u2014 all to keep query data resident in L3 cache.\n\n- Database appliance: commodity hardware, vendor-tuned configuration \u2014 Yellowbrick started here with FPGA acceleration\n- Write-back cache: fetches from the object store (system of record) into local worker caches as needed\n- Transpose operator: converts columnar batches to row format before a hash join, to fit the L3 working set\n- Fragment-splitting compilation: splits a plan into pieces so single-threaded LLVM can compile them in parallel\n- Multi-tenant vs. single-tenant plan caching: Yellowbrick caches compiled fragments per customer only"
+  },
+  {
+   "id": "f7a7b74088c5e2a3",
+   "type": "file",
+   "x": 60,
+   "y": 2460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 21 - Yellowbrick Data Warehouse System.md"
+  },
+  {
+   "id": "15a292c294a195ff",
+   "type": "text",
+   "x": 540,
+   "y": 2084,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 22 \u2014 Amazon Redshift Data Warehouse System**\n\nRedshift is Amazon's ~$20M bet on a licensed shared-nothing Postgres fork (ParAccel), re-engineered over a decade into a shared-disk system reusing nearly every technique this semester named elsewhere \u2014 hand-written SIMD plus full C++ transpilation, software prefetching, a fleet-wide compilation cache, and a since-retired FPGA layer (AQUA) \u2014 while Pavlo's closing argument is that OLAP engines are now commoditized and the real battleground is front-end experience and optimizer quality.\n\n- ParAccel: the shared-nothing Postgres fork Amazon licensed (~$20M, ~2010-2012); later discontinued elsewhere\n- Redshift Managed Storage (RMS): locally attached SSDs spilling to/from S3, proprietary file format\n- Spectrum (2017): lets existing compute query raw Parquet/ORC on S3 without bulk-loading into RMS\n- Dual compilation strategy: both vectorized pre-compiled primitives and full C++ transpilation, not one or the other\n- Closing argument: OLAP engines are commoditized now \u2014 competition has shifted to UX and optimizer quality"
+  },
+  {
+   "id": "f434e5ad1325cdb6",
+   "type": "file",
+   "x": 540,
+   "y": 2460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Lecture 22 - Amazon Redshift Data Warehouse System.md"
+  },
+  {
+   "id": "47209d7fe3150685",
+   "type": "file",
+   "x": 60,
+   "y": 2660,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/CMU Advanced Database Systems (15-721, Spring 2024) - MOC.md",
+   "color": "1"
+  },
+  {
+   "id": "92130a06d6b2a995",
+   "type": "file",
+   "x": 540,
+   "y": 2660,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/CMU Advanced Database Systems (15-721, Spring 2024) - Cheat Sheet.md"
+  },
+  {
+   "id": "13f5bd4f06426711",
+   "type": "file",
+   "x": 1020,
+   "y": 2660,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/Flashcards/CMU Advanced Database Systems (15-721, Spring 2024) - Flashcards.md"
+  },
+  {
+   "id": "e71e99a2be3ba58b",
+   "type": "file",
+   "x": 1500,
+   "y": 2660,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CMU Advanced Database Systems (15-721, Spring 2024)/CMU Advanced Database Systems (15-721, Spring 2024) - Links.md"
+  },
+  {
+   "id": "2ba423f8f6b091bf",
+   "type": "group",
+   "x": 30,
+   "y": 2600,
+   "width": 2420,
+   "height": 170,
+   "label": "Guides & Trackers"
+  }
+ ],
+ "edges": [
+  {
+   "id": "5ee8011783066a5b",
+   "fromNode": "0f42b8c48e15409d",
+   "fromSide": "bottom",
+   "toNode": "38a0f77e57528588",
+   "toSide": "top"
+  },
+  {
+   "id": "11291a390ad8d33a",
+   "fromNode": "e33e1552580b56e1",
+   "fromSide": "bottom",
+   "toNode": "4a8e107143ff3689",
+   "toSide": "top"
+  },
+  {
+   "id": "f381c70372470a5a",
+   "fromNode": "4410b183f1e3f36a",
+   "fromSide": "bottom",
+   "toNode": "b1b25f4260459a2a",
+   "toSide": "top"
+  },
+  {
+   "id": "f8ab2a139e41881e",
+   "fromNode": "929bfde24309136a",
+   "fromSide": "bottom",
+   "toNode": "cdcb83ad81c30af0",
+   "toSide": "top"
+  },
+  {
+   "id": "42d5fb592a9859b4",
+   "fromNode": "4159e02b3e46896c",
+   "fromSide": "bottom",
+   "toNode": "9c43778c14d83900",
+   "toSide": "top"
+  },
+  {
+   "id": "bcc4d905e4622b80",
+   "fromNode": "3e443bfb5be11b9f",
+   "fromSide": "bottom",
+   "toNode": "49bf70bf9b0e2239",
+   "toSide": "top"
+  },
+  {
+   "id": "5c406f35f6cca3cb",
+   "fromNode": "a7e82500b1e61467",
+   "fromSide": "bottom",
+   "toNode": "0dd7c071fae59f26",
+   "toSide": "top"
+  },
+  {
+   "id": "887c1de4d7d29cec",
+   "fromNode": "b3e6a8a2d7330036",
+   "fromSide": "bottom",
+   "toNode": "b982035b58fab4d5",
+   "toSide": "top"
+  },
+  {
+   "id": "bad50a29e2d3e4bd",
+   "fromNode": "ae9ec527af1da3c8",
+   "fromSide": "bottom",
+   "toNode": "a6dfae603200c946",
+   "toSide": "top"
+  },
+  {
+   "id": "392cab71ae621c5c",
+   "fromNode": "f56d28178968b4f3",
+   "fromSide": "bottom",
+   "toNode": "1c159cce3882d182",
+   "toSide": "top"
+  },
+  {
+   "id": "05254329a4fee844",
+   "fromNode": "a56ce407e70ebac8",
+   "fromSide": "bottom",
+   "toNode": "5bfd9f6426f7ae31",
+   "toSide": "top"
+  },
+  {
+   "id": "0693edd216757658",
+   "fromNode": "11671885da23306b",
+   "fromSide": "bottom",
+   "toNode": "04d0d4e19fb26bfe",
+   "toSide": "top"
+  },
+  {
+   "id": "c020ae45aa27fa70",
+   "fromNode": "5ebc443b447acd7e",
+   "fromSide": "bottom",
+   "toNode": "8f7f57029f1b88fb",
+   "toSide": "top"
+  },
+  {
+   "id": "c51fec16f4c38fc1",
+   "fromNode": "8ae5d7bb6fcad53a",
+   "fromSide": "bottom",
+   "toNode": "78426c4d9488af70",
+   "toSide": "top"
+  },
+  {
+   "id": "95e9b56293fe9845",
+   "fromNode": "165d08e14a794ba2",
+   "fromSide": "bottom",
+   "toNode": "bbd3dbe6d04182b1",
+   "toSide": "top"
+  },
+  {
+   "id": "e1f25c2abd729e9c",
+   "fromNode": "7a670191aba2f3ff",
+   "fromSide": "bottom",
+   "toNode": "666ec6898599497a",
+   "toSide": "top"
+  },
+  {
+   "id": "e64eb2bf585b6929",
+   "fromNode": "ca823be586056596",
+   "fromSide": "bottom",
+   "toNode": "f66a8c616cc835cd",
+   "toSide": "top"
+  },
+  {
+   "id": "2be139c863332c08",
+   "fromNode": "3997df85227f8de8",
+   "fromSide": "bottom",
+   "toNode": "f50f043f0b2e1f9d",
+   "toSide": "top"
+  },
+  {
+   "id": "a1999ea02463f04f",
+   "fromNode": "9cd82d393dfc3ca1",
+   "fromSide": "bottom",
+   "toNode": "804a5c91534a5a62",
+   "toSide": "top"
+  },
+  {
+   "id": "5d469d5f5da6d0e5",
+   "fromNode": "eac594568ea52115",
+   "fromSide": "bottom",
+   "toNode": "a976b023d23e7f39",
+   "toSide": "top"
+  },
+  {
+   "id": "a8878c7f50e649b8",
+   "fromNode": "fd83ae131c536acb",
+   "fromSide": "bottom",
+   "toNode": "f7a7b74088c5e2a3",
+   "toSide": "top"
+  },
+  {
+   "id": "2eb252e44ec558f6",
+   "fromNode": "15a292c294a195ff",
+   "fromSide": "bottom",
+   "toNode": "f434e5ad1325cdb6",
+   "toSide": "top"
+  },
+  {
+   "id": "c05e0b56182acf80",
+   "fromNode": "0f42b8c48e15409d",
+   "toNode": "e33e1552580b56e1",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "f8bf9de10027200d",
+   "fromNode": "e33e1552580b56e1",
+   "toNode": "4410b183f1e3f36a",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "6159838fcb1fac82",
+   "fromNode": "4410b183f1e3f36a",
+   "toNode": "929bfde24309136a",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "f07b27c2ecbc4619",
+   "fromNode": "929bfde24309136a",
+   "toNode": "4159e02b3e46896c",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "9d555104bc0b5cc9",
+   "fromNode": "4159e02b3e46896c",
+   "toNode": "3e443bfb5be11b9f",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "3a42a66b41b66d00",
+   "fromNode": "3e443bfb5be11b9f",
+   "toNode": "a7e82500b1e61467",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "378c218e986ab7cb",
+   "fromNode": "a7e82500b1e61467",
+   "toNode": "b3e6a8a2d7330036",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "ea9a5df13dd399e5",
+   "fromNode": "b3e6a8a2d7330036",
+   "toNode": "ae9ec527af1da3c8",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "62697d267a7af7e1",
+   "fromNode": "ae9ec527af1da3c8",
+   "toNode": "f56d28178968b4f3",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "18f249660c0d34ea",
+   "fromNode": "f56d28178968b4f3",
+   "toNode": "a56ce407e70ebac8",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "f23a97d753100bc9",
+   "fromNode": "a56ce407e70ebac8",
+   "toNode": "11671885da23306b",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "93f40fce70c7c1a2",
+   "fromNode": "11671885da23306b",
+   "toNode": "5ebc443b447acd7e",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "50aa87eea6fa27b1",
+   "fromNode": "5ebc443b447acd7e",
+   "toNode": "8ae5d7bb6fcad53a",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "a4d3f15f54e8da6c",
+   "fromNode": "8ae5d7bb6fcad53a",
+   "toNode": "165d08e14a794ba2",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "05468637ae37929d",
+   "fromNode": "165d08e14a794ba2",
+   "toNode": "7a670191aba2f3ff",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "ee8d9cdcfa86d079",
+   "fromNode": "7a670191aba2f3ff",
+   "toNode": "ca823be586056596",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Lecture 16 skipped (not in syllabus) \u2014 not an error"
+  },
+  {
+   "id": "ef5eecf35e653c09",
+   "fromNode": "ca823be586056596",
+   "toNode": "3997df85227f8de8",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "9b1a096cfd814368",
+   "fromNode": "3997df85227f8de8",
+   "toNode": "9cd82d393dfc3ca1",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "b22fdb5fff973a39",
+   "fromNode": "9cd82d393dfc3ca1",
+   "toNode": "eac594568ea52115",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "2188bbdc4e2940ee",
+   "fromNode": "eac594568ea52115",
+   "toNode": "fd83ae131c536acb",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "9df06619b1c61b46",
+   "fromNode": "fd83ae131c536acb",
+   "toNode": "15a292c294a195ff",
+   "fromSide": "right",
+   "toSide": "left"
+  },
+  {
+   "id": "7f2d483fe7b38dc2",
+   "fromNode": "47209d7fe3150685",
+   "fromSide": "top",
+   "toNode": "0f42b8c48e15409d",
+   "toSide": "left"
+  }
+ ]
+}

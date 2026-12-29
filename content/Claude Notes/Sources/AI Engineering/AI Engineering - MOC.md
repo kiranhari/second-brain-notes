@@ -107,7 +107,7 @@ Total: ~159 original figures preserved, 60 exercises, ~134 quiz questions, 30 fi
 - Whether to establish a standing "AI feature intake/evaluation criteria" template note in this vault (raised in Chapters 1 and 4).
 - Whether to build a dedicated "Where Does This Go" Quick Reference note for recurring decision points this book raises repeatedly (RAG vs. finetuning, which evaluation method for which criterion, guardrail placement) — see Step 5 of the book-to-obsidian-notes skill.
 - Cross-links to [[Hands-On Large Language Models - MOC|Hands-On Large Language Models]] flagged at the chapter level (tokenization/embeddings in Ch1-3, transformer internals in Ch2, RAG implementation in Ch6, finetuning code in Ch7) — worth adding bidirectionally once both MOCs exist side by side.
-- Whether to build the Canvas board (built — see below) and, pending your answer, the Study Plan.
+- Whether to build the Canvas board (built — see below) and the Study Plan (built — see [[AI Engineering - Study Plan]]).
 
 ## Archived source material
 No archived snapshot was needed for this source — the book was processed directly from your own uploaded PDF file, not fetched from a live URL (Step 1 Branch B's archiving concern doesn't apply here).
@@ -117,5 +117,5 @@ No archived snapshot was needed for this source — the book was processed direc
 - Cheat Sheet: [[AI Engineering - Cheat Sheet]]
 - Links: [[AI Engineering - Links]]
 - Flashcards: [[AI Engineering - Flashcards]]
-- Study Plan: not yet built — pending your goal/timeline/pace answers
+- Study Plan: [[AI Engineering - Study Plan]]
 - Sources index: [[Sources - Index]]

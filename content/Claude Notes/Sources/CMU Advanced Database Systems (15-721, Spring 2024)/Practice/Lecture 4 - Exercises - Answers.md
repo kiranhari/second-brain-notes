@@ -1,0 +1,58 @@
+---
+title: "Lecture 4 - Exercises - Answers"
+tags: [practice, exercises, cmu-adb, lecture4, answers]
+---
+
+# Lecture 4 — Exercises — Answers
+
+Full worked answers to [[Lecture 4 - Exercises]].
+
+## E1 — Adding a vectorized mode to an iterator-model engine
+What has to change:
+- The `next()` interface itself: instead of returning a single tuple (or EOF), it needs to return a batch object — e.g. a struct holding an array of column values (or arrays, one per output column) plus a count/selection vector indicating how many/which rows are valid. Call this `next_batch()` to avoid silently breaking existing callers.
+- Every operator's internal loop body: where an operator previously looped tuple-by-tuple pulling from a child's `next()`, it now needs an inner loop over the *elements of a batch* it received from a single `next_batch()` call on its child. A filter operator, for instance, goes from "call child.next(), evaluate predicate, return tuple or loop again" to "call child.next_batch(), evaluate predicate across the whole batch, build/narrow a selection vector, return the (batch, selection vector) pair."
+- State needed for pipeline breakers (e.g. hash join build side) now needs to accumulate across *multiple* batches rather than multiple tuples — the control-flow shape (loop until child returns EOF) is unchanged, only the unit being accumulated is bigger.
+- Batch size needs to become a tunable constant (the lecture cites ~1024, DuckDB uses 2048) — ideally configurable per operator/workload.
+
+What stays the same:
+- The overall control-flow direction (pull-based, parent blocks on child) doesn't have to change — vectorization is a data-flow-unit change, independent of pull vs. push, as the note's first-principles breakdown stresses.
+- The open()/close() construction/teardown lifecycle per operator is unchanged.
+- The logical query plan (DAG of operators) doesn't need restructuring — pipelines and pipeline breakers are defined the same way; only the granularity of data moving through them changes.
+- You do **not** need to add operator/code fusion or JIT compilation to get the core vectorization benefit — those are separate, compatible-but-distinct optimizations layered on top (per Section 12 of the note).
+
+## E2 — Designing an experiment to test "branchless always wins"
+Setup: generate several synthetic tables of, say, 10 million fixed-width integer rows each, but vary the fraction of rows that would satisfy a fixed range predicate (`key > low AND key < high`) across a sweep of selectivities: e.g. 0%, 1%, 5%, 10%, 25%, 50%, 75%, 90%, 99%, 100%. For each selectivity level, implement and run both the naive branching scan (an `if` that conditionally copies matching rows) and the branchless scan (unconditional copy + ternary-derived delta + conditional overwrite) over the *same* data, measuring CPU cycles per tuple (not wall-clock alone, to control for background noise) via a hardware performance counter or a tight, repeated-trial timing loop.
+
+What would falsify the claim "branchless always wins": if, at **any** selectivity point — not just the ~0-5% low-selectivity regime the lecture's own cited benchmark identifies — the branching version's cycles-per-tuple measurement comes in lower than the branchless version's, the "always" in the claim is false. The lecture's own cited result already predicts this exact falsification at low selectivity (where the predictor is almost always right and pays almost no misprediction cost), so a well-designed replication should expect to reproduce that crossover, not eliminate it. A result that showed branchless winning at *every* single selectivity level, including near 0%, would actually be surprising and worth independently re-verifying (e.g., checking whether the "branching" baseline implementation was written in a way that accidentally defeats the compiler's own branch-prediction-friendly code generation).
+
+## E3 — Tracing the R ⋈ S query under the push-based model
+Under push, there is no `next()`-style recursive call chain; instead, an external scheduler directly invokes the leaf operators of each pipeline.
+1. **Scheduler invokes the scan on R** (the build-side pipeline's leaf) directly — this is the actual "first tuple" starting point, not a call cascading down from a root.
+2. As the scan on R produces each tuple (or batch), it **pushes** that output directly into the hash-table-build step, which is fused into the same loop (per Section 12's fusion discussion) — there's no separate "build" operator being *called*; the loop that scans R *is* the loop that inserts into the hash table.
+3. Once the scan on R reaches EOF, the build-side pipeline is done, and the hash table is now fully populated — this gating condition is identical to the pull-based case: the probe side cannot start until the build side is fully drained, because starting earlier risks false negatives (a probe against a still-incomplete hash table). This dependency is a property of the *hash join itself* (a pipeline breaker), not of whether you're pushing or pulling.
+4. **Scheduler then invokes the scan on S** (second pipeline's leaf). As each tuple/batch from S is scanned, it's pushed directly into the fused filter (`S.value > 100`) → probe → projection chain, all the way to the top of the plan, before the scheduler asks the scan for the next tuple/batch.
+5. The key structural difference from pull: no operator's code contains a call to "its child's `next()`"; instead, the scheduler explicitly sequences "run pipeline 1 (build) to completion, then run pipeline 2 (probe) to completion," and within each pipeline, data moves forward via direct pushes inside one fused loop rather than nested call stacks.
+
+## E4 — Selection vector through a two-stage filter on an 8-row batch
+Assume the batch has offsets 0-7. Suppose stage 1 (`col0 IS NOT NULL`) finds rows 0, 1, 3, 4, 6 are non-null (2, 5, 7 are null).
+- **After stage 1**: the selection vector is `[0, 1, 3, 4, 6]` — exactly the surviving offsets, nothing copied, `col0`/`col1`'s underlying arrays are untouched.
+- **Stage 2** (`col1 LIKE 'a%'`) only needs to evaluate `col1` at the offsets *already present* in the current selection vector — i.e., it iterates over `[0, 1, 3, 4, 6]`, not all of `[0..7]`, checking `col1` at each of those five offsets only. Suppose offsets 1 and 6 fail the LIKE predicate.
+- **After stage 2**: the selection vector narrows to `[0, 3, 4]`.
+
+Why stage 2 doesn't need to touch col0's discarded offsets (2, 5, 7): those offsets already failed stage 1 and were never in the selection vector stage 2 received — the selection vector itself *is* the record of "which offsets are still in play," so stage 2's loop body simply never visits 2, 5, or 7 at all. This is the mechanism behind the lecture's "zero-copy" claim: narrowing the selection vector is strictly cheaper than re-scanning or re-copying the whole batch at each stage, and each stage's cost scales with the *current* survivor count, not the original batch size.
+
+## E5 — Engineering plan: JIT vs. pre-compiled primitives for a new OLAP engine built by a small team
+Recommendation: **pre-compiled, parameterized/specialized primitive operations** (the Vectorwise-style function-pointer-array approach), not JIT compilation, for a small team building from scratch. Justification, using the lecture's actual stated tradeoffs (not a generic "compilers are hard" argument):
+- The lecture explicitly frames JIT as a build-and-maintenance cost problem, not a runtime-performance problem — JIT "gets amazing results" but "it's a big pain to maintain and built." A small team has limited engineering bandwidth to build and keep working a full compilation pipeline (code generation, intermediate representation, a backend compiler toolchain like LLVM, debugging generated code, handling compiler version drift) on top of everything else an analytical engine needs (storage, catalog, optimizer).
+- The lecture's own anecdote (Pavlo's group building push-based JIT fusion *twice*, the second attempt explicitly aimed at making it easier for others to use, and still finding it "impossible... harder") is direct, first-hand evidence from people with deep expertise that this is a genuinely hard engineering investment, not merely unfamiliar.
+- Pre-compiled function-pointer arrays get most of the same per-operator dispatch-overhead win (avoiding runtime type-switch dispatch per tuple/batch) without needing a compiler toolchain embedded in the running system — "most systems are going to choose pre-compiled parameters or operations" per the lecture, precisely because this captures most of the benefit at a fraction of the engineering cost.
+- Plan: enumerate the bounded set of (data type × operation) combinations the engine needs to support (per the catalog-known-types argument in Section 8), write and compile one specialized function per combination ahead of time, store them in a dispatch table (array of function pointers) indexed by type/operation, and invoke the correct one per batch rather than per tuple (so the one remaining jump/dispatch cost is amortized over a whole batch, per the lecture's own note on this exact pattern in Section 12). Revisit JIT later, once there's engineering capacity and a demonstrated bottleneck pre-compiled primitives can't address.
+
+## E6 — Plain boolean list vs. selection vector vs. bitmap
+A plain list of N booleans (one per row in the batch) is logically equivalent information to a bitmap, but typically implemented with one byte (or even one machine word) per boolean rather than one *bit* per row, depending on the language's/runtime's native boolean representation (Python `list[bool]`, Rust `Vec<bool>`, etc., commonly use far more than 1 bit per element in practice).
+
+Compared to a **bitmap**: you gain simplicity of implementation and readability, at the cost of memory density — a bitmap packs N validity flags into N/8 bytes; a naive boolean list in most languages uses N bytes or more, an 8x+ memory overhead for the same information, and loses the specific hardware benefit the lecture calls out: AVX-512's masked SIMD instructions are designed to consume packed bitmaps directly as lane masks, not arbitrary-width boolean arrays — so a boolean list forfeits that direct SIMD-mask compatibility (it would need to be repacked into a bitmap first to get that benefit).
+
+Compared to a **selection vector**: a selection vector only stores entries for *surviving* rows (size scales with the number of survivors, not the batch size), while a boolean list (like a bitmap) always costs space proportional to the full batch size regardless of how selective the filter is — at low selectivity, a selection vector is strictly more compact. At high selectivity (most rows survive), the size advantage shrinks or reverses, which is itself an echo of the lecture's own selectivity-dependent tradeoffs theme (Section 7/13) — there is rarely a single representation that's unconditionally best across all selectivities.
+
+Would Pavlo's stated preference still apply? The lecture's "current research literature" preference is specifically for selection vectors *over bitmaps*, not against boolean lists, which the lecture never actually discusses as a distinct option — so strictly, no direct textual claim applies. But applying the same first-principles reasoning used throughout the note (memory density, zero-copy/offset-based tracking, and avoiding per-row reallocation), a plain unpacked boolean list is dominated by both alternatives for this use case: it has neither the SIMD-mask compatibility of a bitmap nor the size-scales-with-survivors efficiency of a selection vector, making it the weakest of the three options.

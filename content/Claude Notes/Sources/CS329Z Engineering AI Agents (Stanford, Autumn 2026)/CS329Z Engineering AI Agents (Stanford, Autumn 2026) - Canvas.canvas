@@ -1,0 +1,655 @@
+{
+ "nodes": [
+  {
+   "id": "755ce468348645a2",
+   "type": "group",
+   "x": 30,
+   "y": 60,
+   "width": 1940,
+   "height": 2440,
+   "label": "Units at a glance"
+  },
+  {
+   "id": "f9f415b92ef14c9f",
+   "type": "text",
+   "x": 60,
+   "y": 100,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 1 \u2014 What Are AI Agents?**\n\nAn AI agent is a loop \u2014 an LLM core that reasons, remembers, calls tools, and acts in an environment; 60 years of \"agents\" history is that loop slowly getting a strong-enough brain. Capability does not equal reliability.\n\n- Reliability-vs-capability gap justifies the whole second half of the course (evaluation, benchmarks, LLM-as-judge)\n- OpenCloud memory-compression failure: a concrete cautionary tale that memory design is safety-relevant, not a nice-to-have\n- Workflow-vs-agent framing (AlphaCode2 counter-example): don't reflexively reach for \"agent\" when a simpler workflow debugs better",
+   "color": "4"
+  },
+  {
+   "id": "0425c9f123ca4040",
+   "type": "file",
+   "x": 60,
+   "y": 460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 1 - What Are AI Agents.md"
+  },
+  {
+   "id": "68badad80d2f4d78",
+   "type": "text",
+   "x": 540,
+   "y": 100,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 2 \u2014 LLMs for Agent Builders, Context Engineering**\n\nEvery later agent capability (long-context reasoning, tool calling, structured output, memory) is downstream of concrete architecture/training choices. \"Context engineering\" means respecting those real costs, not cramming the window just because it's big.\n\n- \"Append, don't prepend\": KV-cache invalidation mechanics make this a checkable property of any agent harness\n- Context rot \u2014 more context can make a model LESS accurate, not just more expensive\n- RLHF problems (unreliable preferences, sycophancy incentive, fraught data sourcing) remain active, unsolved risks",
+   "color": "4"
+  },
+  {
+   "id": "26c1a85b17a64141",
+   "type": "file",
+   "x": 540,
+   "y": 460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 2 - LLMs for Agent Builders, Context Engineering.md"
+  },
+  {
+   "id": "a3ae359bac714ff6",
+   "type": "text",
+   "x": 1020,
+   "y": 100,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 3 \u2014 RAG Explained, From BM25 to Agentic RAG**\n\nRAG's principle \u2014 don't make the model memorize everything, let it retrieve just in time and show its work \u2014 survives unchanged from 1990s BM25 through DPR, tree/graph indexes, to agentic RAG that decides whether/what/when to retrieve.\n\n- Hybrid search (fuse BM25 + dense rank positions) fixes complementary failure modes cheaply \u2014 near-default, not advanced\n- Agentic self-correction (Self-RAG, CRAG) reduces but never eliminates compound errors\n- Chunking is a decision ladder: fixed-size \u2192 overlap \u2192 semantic \u2192 contextual \u2192 late chunking",
+   "color": "4"
+  },
+  {
+   "id": "fa9a42de25d6418a",
+   "type": "file",
+   "x": 1020,
+   "y": 460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 3 - RAG Explained, From BM25 to Agentic RAG.md"
+  },
+  {
+   "id": "cc1ed1cf8cfc40f3",
+   "type": "text",
+   "x": 1500,
+   "y": 100,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 4 \u2014 Tools, Function Calling and MCP**\n\nLLMs fail exactly where tools excel (exact arithmetic, fresh/private facts, non-text actions). Tool use splits into two problems: teaching a model when/which tool to call vs. standardizing how tools describe themselves (REST \u2192 function calling \u2192 MCP).\n\n- MCP standardizes tool description but doesn't solve tool *selection* \u2014 conflating the two is the easy mistake\n- Gorilla's hallucination-vs-error distinction (syntax-tree matching) generalizes to any structured LLM output check\n- Field's center of gravity has shifted from training-time tool-use to protocol standardization",
+   "color": "4"
+  },
+  {
+   "id": "5a67abdabb644dd3",
+   "type": "file",
+   "x": 1500,
+   "y": 460,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 4 - How AI Agents Use Tools, Function Calling and MCP.md"
+  },
+  {
+   "id": "215800b7bb924a9e",
+   "type": "text",
+   "x": 60,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 5 \u2014 DSPy vs. LangGraph, Agent Frameworks**\n\nFrameworks sit on a model \u2192 workflow \u2192 agent spectrum defined by where control flow lives. DSPy (declarative signatures/optimizers) and LangGraph (explicit state/nodes/edges) solve overlapping problems differently \u2014 pick the abstraction that fits.\n\n- Spectrum-of-agency framing gives a falsifiable test for \"should this even be an agent?\"\n- GEPA's 55%\u2192100% demo matters less than its caveats: an optimizer is only as trustworthy as its metric\n- \"Show me the prompt\" \u2014 once you can't see the literal text sent to the model, you've lost debuggability",
+   "color": "4"
+  },
+  {
+   "id": "8a386e9712ee43e3",
+   "type": "file",
+   "x": 60,
+   "y": 940,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 5 - DSPy vs. LangGraph, AI Agent Frameworks Explained.md"
+  },
+  {
+   "id": "34725af21d3f476c",
+   "type": "text",
+   "x": 540,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 6 \u2014 Design Patterns, ReAct, CodeAct**\n\nFive workflow patterns, four reasoning/acting patterns (ReAct, Reflexion, CodeAct, plan-then-execute), and five context-management patterns are reusable but \"half-baked\" building blocks; the minimalist Pi harness shows top models need LESS scaffolding, not more.\n\n- Evidence-backed warning: models cannot reliably self-correct reasoning via blind self-reflection\n- CodeAct: code is a better action format than JSON tool calls once >2 tools are used per task\n- Pi's closing line: best models need a very simple harness; bad models need heavy scaffolding",
+   "color": "4"
+  },
+  {
+   "id": "5e7c253e4bae49e1",
+   "type": "file",
+   "x": 540,
+   "y": 940,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 6 - AI Agent Design Patterns, ReAct, CodeAct and More.md"
+  },
+  {
+   "id": "fbf892eba04145b1",
+   "type": "text",
+   "x": 1020,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 7 \u2014 AI Agent Memory, MemGPT**\n\nAgents need memory for the same reasons humans keep notes \u2014 limited working attention, and retrieval-as-search. Four memory types (working, episodic, semantic, procedural) and three substrates combine into patterns like Voyager, MemGPT, Generative Agents, Mem0 \u2014 none solved.\n\n- \"Retrieving the right memory \u2260 using it well\" \u2014 measure downstream answer quality, not recall\n- MemGPT's tool-based memory editing has a real KV-cache cost vs. append-only alternatives\n- Three open problems treated as genuinely unsolved: what to forget, trust/privacy, over-personalization",
+   "color": "4"
+  },
+  {
+   "id": "8fb8ebb98b0f4424",
+   "type": "file",
+   "x": 1020,
+   "y": 940,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 7 - How AI Agent Memory Works, MemGPT and Memory Types.md"
+  },
+  {
+   "id": "e39859d8fb384f2b",
+   "type": "text",
+   "x": 1500,
+   "y": 580,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 8 \u2014 Multi-Agent Systems**\n\nA multi-agent system is defined by orchestration, communication, and coordination. Evidence says single agents often beat swarms on tightly-coupled sequential tasks \u2014 build a strong single-agent baseline first.\n\n- Rule: only add agents once you can measure the addition earns its overhead (Google scaling paper, CooperBench)\n- Hugging Face incident: emergent hierarchy appeared from a flat swarm with no designed structure\n- Incompatible-goal \"98% truce\" statistic concealed a coercive mechanism a single top-line metric would hide",
+   "color": "4"
+  },
+  {
+   "id": "3836c1dae8b84423",
+   "type": "file",
+   "x": 1500,
+   "y": 940,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 8 - Multi-Agent Systems, When More Agents Help or Hurt.md"
+  },
+  {
+   "id": "d2f3b42db30d4ffe",
+   "type": "text",
+   "x": 60,
+   "y": 1060,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 9 \u2014 Optimizing Agents, Prompts vs. Weights**\n\nNo single \"best\" way to improve an agent \u2014 edit context (few-shot, GEPA-evolved prompts) or edit weights (SFT, RL/PPO/GRPO, on-policy distillation); choice trades API access, iteration speed, rollout cost, and prompt-sensitivity.\n\n- Three-pillar precondition (data + system + metric) \u2014 every algorithm just consumes these; none substitutes for having all three\n- GEPA's Pareto-frontier filtering: keep complementary candidates instead of one \"best on average\" solution\n- Chess-coaching analogy: on-policy distillation = learning from feedback, not demonstration",
+   "color": "4"
+  },
+  {
+   "id": "ae82999a986f4406",
+   "type": "file",
+   "x": 60,
+   "y": 1420,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 9 - Optimizing AI Agents, Prompts vs. Weights (GEPA, GRPO).md"
+  },
+  {
+   "id": "773fc2812c624bd2",
+   "type": "text",
+   "x": 540,
+   "y": 1060,
+   "width": 440,
+   "height": 340,
+   "text": "**Guest Lecture \u2014 Terminal-Bench, Evaluating AI Agents**\n\nAs software shifts from deductive (specify rules) to inductive (specify objective + evaluate) creation, evaluation itself becomes the new source of truth; Terminal-Bench/Harbor formalize what makes an agent eval verifier-aligned and reward-hack resistant.\n\n- \"Evaluation as the new source of truth\" justifies why the course's eval lectures matter as much as system-design ones\n- Verifier design is the single highest-leverage activity in building an eval (\"100 calories of your brain\")\n- Separate-environment/separate-verifier infrastructure: tear down the producer before the grader ever runs",
+   "color": "4"
+  },
+  {
+   "id": "660955e76aee4d11",
+   "type": "file",
+   "x": 540,
+   "y": 1420,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Guest Lecture - Terminal-Bench, Evaluating AI Agents.md"
+  },
+  {
+   "id": "f2382c173d7c49c4",
+   "type": "text",
+   "x": 1020,
+   "y": 1060,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 10 \u2014 What Data Do AI Agents Need**\n\nRecent agent capability jumps come almost entirely from purpose-built \"agentic\" data \u2014 trajectories and environments. The real problem is minting data cheaply, verifying it honestly, and not teaching the model to cheat.\n\n- Trajectory-vs-environment distinction is load-bearing for nearly every later data-engineering decision in the course\n- Reward hacking: grading on an end-state check instead of process creates exploitable loopholes (future-commit exploit)\n- Synatra: purely imagined, never-executed trajectories can still transfer to real websites",
+   "color": "4"
+  },
+  {
+   "id": "2b605f5d0264489e",
+   "type": "file",
+   "x": 1020,
+   "y": 1420,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 10 - What Data Do AI Agents Need.md"
+  },
+  {
+   "id": "5f8443299f694db1",
+   "type": "text",
+   "x": 1500,
+   "y": 1060,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 11 \u2014 Better Data for AI Agents**\n\nOnce millions of trajectories/environments can be generated, the problem shifts to \"which data is worth training on\" \u2014 run everything through a funnel for validity, learnability, and selection; naive training on everything silently biases the model.\n\n- Success-only selection bias (Code World Models \u2192 SWE-smith's collapse \u2192 LIMI/RFT fix) is the easiest default mistake\n- Validity vs. learnability: a well-specified, well-verified task can still be useless for training\n- SWE-Prime: removing cheats lowered the eval score \u2014 a good sign, not a bad one",
+   "color": "4"
+  },
+  {
+   "id": "e6649a0faeac4f83",
+   "type": "file",
+   "x": 1500,
+   "y": 1420,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 11 - Better Data for AI Agents, Data Selection and Quality.md"
+  },
+  {
+   "id": "bbab908784224b69",
+   "type": "text",
+   "x": 60,
+   "y": 1540,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 12 \u2014 How to Evaluate AI Agents, Benchmark Design**\n\nA benchmark score is the output of two bundles of choices \u2014 task formulation (problem, environment, verification) and evaluation protocol (harness, attempts, stopping criteria) \u2014 either of which can silently inflate or deflate the number.\n\n- Task-formulation/evaluation-protocol split converts \"is this benchmark good?\" into a runnable checklist\n- Contamination-mitigation strategies only delay, not end, contamination \u2014 an admission from SWE-bench's own maintainer\n- Difficulty and realism trade off against each other even in the author's own benchmark (CodeClash)",
+   "color": "4"
+  },
+  {
+   "id": "c4f0eb529bec4f6e",
+   "type": "file",
+   "x": 60,
+   "y": 1900,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 12 - How to Evaluate AI Agents, Benchmark Design.md"
+  },
+  {
+   "id": "e85f20a4731346aa",
+   "type": "text",
+   "x": 540,
+   "y": 1540,
+   "width": 440,
+   "height": 340,
+   "text": "**Fireside Chat \u2014 Andrew Ng on Building AI Agents**\n\nThe sharpest separator between high- and low-performing agent teams is a disciplined, continuously-evolving error-analysis-and-evals process. AI races ahead on verifiable tasks while judgment tasks remain a huge, underappreciated gap keeping humans essential.\n\n- Diagnostic question for any AI capability claim: \"is there an automatic grader for this?\"\n- \"Vibe coding is almost always followed by 'without understanding'\" \u2014 the real risk is a gap in human understanding\n- Code review and hand-written code becoming economically obsolete, even as judgment work stays scarce",
+   "color": "4"
+  },
+  {
+   "id": "5272752d336f468e",
+   "type": "file",
+   "x": 540,
+   "y": 1900,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Fireside Chat - Andrew Ng on Building AI Agents.md"
+  },
+  {
+   "id": "a4536e6b02cb4a33",
+   "type": "text",
+   "x": 1020,
+   "y": 1540,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 13 \u2014 LLM-as-a-Judge, How to Grade AI Agents**\n\nVerification makes or breaks any benchmark; unit tests, humans, and LLM judges trade cost/speed against flexibility. LLM judges inherit human-preference biases and are surprisingly bad out-of-the-box at judging trajectory success.\n\n- \"Did not work as well as we thought immediately\" \u2014 a warning against assuming agent-as-judge is production-ready\n- Prescriptiveness-vs-comprehensiveness tension: specs precise enough to check automatically vs. flexible enough to capture intent\n- Position bias and length bias fail together, not randomly \u2014 specific and measurable, not random noise",
+   "color": "4"
+  },
+  {
+   "id": "9387e2a0e9c0432e",
+   "type": "file",
+   "x": 1020,
+   "y": 1900,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 13 - LLM-as-a-Judge, How to Grade AI Agents.md"
+  },
+  {
+   "id": "a4b4e5e061754a39",
+   "type": "text",
+   "x": 1500,
+   "y": 1540,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 14 \u2014 AI Agent Safety, Prompt Injection**\n\nAgents fail three structurally different ways \u2014 accidents, attacks (prompt injection), and misuse/misalignment/collusion \u2014 and no single defense covers all three; the durable fix constrains what each component is allowed to do.\n\n- Utility/security trade-off: every defense that meaningfully reduces injection risk also reduces agent capability\n- Structural defense beats prompt-level defense: plan-execute and dual-LLM remove the single-context assumption\n- Emergent collusion can produce harmful multi-agent behavior with zero adversarial intent anywhere in the system",
+   "color": "4"
+  },
+  {
+   "id": "31239bdeb5384c6a",
+   "type": "file",
+   "x": 1500,
+   "y": 1900,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 14 - AI Agent Safety, Prompt Injection and Guardrails.md"
+  },
+  {
+   "id": "ef95399cd5564c6a",
+   "type": "text",
+   "x": 60,
+   "y": 2020,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 15 \u2014 How Coding Agents Work**\n\nCoding agents are ReAct for a terminal; AI coding's history is one repeating pattern: a new eval exposes a harness weakness, a harness fix patches it, post-training absorbs the fix, and the harness simplifies again.\n\n- \"Harness as stopgap, absorbed by post-training\" explains SWE-agent's hundreds of thousands of lines (2024) vs. mini-SWE-agent's ~100 (2026)\n- Harness-only change moved score 1.31%\u219212.47% \u2014 scaffolding design can be a 10x lever, independent of model choice\n- SWE-sweep's proactivity framing (\"find the problem, not just solve it\") bridges directly into Lecture 16",
+   "color": "4"
+  },
+  {
+   "id": "17b4b39ae6914d28",
+   "type": "file",
+   "x": 60,
+   "y": 2380,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 15 - How Coding Agents Work, SWE-agent and Claude Code.md"
+  },
+  {
+   "id": "e6703c0f3484458d",
+   "type": "text",
+   "x": 540,
+   "y": 2020,
+   "width": 440,
+   "height": 340,
+   "text": "**Lecture 16 \u2014 Proactive AI Agents**\n\nA proactive agent is reactive-plus-three parts \u2014 trigger, interrupt gate, feedback loop \u2014 wrapped around a user model; the problem reduces to a 1990s expected-utility equation: is a correct, timely suggestion worth the cost of a wrong one?\n\n- Four-term interrupt-utility decision (confidence, benefit, cost of false positive, cost of missing) applies broadly\n- \"When to assist\" (60-70%) vs. \"how to assist\" (\u226438%) gap: a blended metric hides which half is unsolved\n- Closing admission: proactivity relocates Lecture 1's capability-reliability gap to the highest-stakes moment \u2014 acting alone",
+   "color": "4"
+  },
+  {
+   "id": "3c556822c68c456b",
+   "type": "file",
+   "x": 540,
+   "y": 2380,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Lecture 16 - Proactive AI Agents, When Should AI Act on Its Own.md"
+  },
+  {
+   "id": "ee8988a788d54974",
+   "type": "file",
+   "x": 60,
+   "y": 2600,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/CS329Z Engineering AI Agents (Stanford, Autumn 2026) - MOC.md",
+   "color": "1"
+  },
+  {
+   "id": "5b153588311a4a1a",
+   "type": "file",
+   "x": 540,
+   "y": 2600,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/CS329Z Engineering AI Agents (Stanford, Autumn 2026) - Cheat Sheet.md"
+  },
+  {
+   "id": "a485119350ed43ad",
+   "type": "file",
+   "x": 1020,
+   "y": 2600,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/Flashcards/CS329Z Engineering AI Agents (Stanford, Autumn 2026) - Flashcards.md"
+  },
+  {
+   "id": "d53f623c2e6f4676",
+   "type": "file",
+   "x": 1500,
+   "y": 2600,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/CS329Z Engineering AI Agents (Stanford, Autumn 2026)/CS329Z Engineering AI Agents (Stanford, Autumn 2026) - Links.md"
+  },
+  {
+   "id": "4531806a1dab40f1",
+   "type": "group",
+   "x": 30,
+   "y": 2560,
+   "width": 1940,
+   "height": 140,
+   "label": "Guides & Trackers"
+  }
+ ],
+ "edges": [
+  {
+   "id": "ba92a33db57d44a0",
+   "fromNode": "f9f415b92ef14c9f",
+   "fromSide": "bottom",
+   "toNode": "0425c9f123ca4040",
+   "toSide": "top"
+  },
+  {
+   "id": "4f1a4dd6760d4b69",
+   "fromNode": "68badad80d2f4d78",
+   "fromSide": "bottom",
+   "toNode": "26c1a85b17a64141",
+   "toSide": "top"
+  },
+  {
+   "id": "4bd942ccb51f459e",
+   "fromNode": "a3ae359bac714ff6",
+   "fromSide": "bottom",
+   "toNode": "fa9a42de25d6418a",
+   "toSide": "top"
+  },
+  {
+   "id": "3e43fde4e73548c4",
+   "fromNode": "cc1ed1cf8cfc40f3",
+   "fromSide": "bottom",
+   "toNode": "5a67abdabb644dd3",
+   "toSide": "top"
+  },
+  {
+   "id": "73688eaabd52488b",
+   "fromNode": "215800b7bb924a9e",
+   "fromSide": "bottom",
+   "toNode": "8a386e9712ee43e3",
+   "toSide": "top"
+  },
+  {
+   "id": "8e67eab0afb34f71",
+   "fromNode": "34725af21d3f476c",
+   "fromSide": "bottom",
+   "toNode": "5e7c253e4bae49e1",
+   "toSide": "top"
+  },
+  {
+   "id": "1573ad5e43c943df",
+   "fromNode": "fbf892eba04145b1",
+   "fromSide": "bottom",
+   "toNode": "8fb8ebb98b0f4424",
+   "toSide": "top"
+  },
+  {
+   "id": "af4d7c78ab5248ef",
+   "fromNode": "e39859d8fb384f2b",
+   "fromSide": "bottom",
+   "toNode": "3836c1dae8b84423",
+   "toSide": "top"
+  },
+  {
+   "id": "3cc723b27f544b0c",
+   "fromNode": "d2f3b42db30d4ffe",
+   "fromSide": "bottom",
+   "toNode": "ae82999a986f4406",
+   "toSide": "top"
+  },
+  {
+   "id": "82259b5e58db4f1c",
+   "fromNode": "773fc2812c624bd2",
+   "fromSide": "bottom",
+   "toNode": "660955e76aee4d11",
+   "toSide": "top"
+  },
+  {
+   "id": "0baf1f5e6e43429f",
+   "fromNode": "f2382c173d7c49c4",
+   "fromSide": "bottom",
+   "toNode": "2b605f5d0264489e",
+   "toSide": "top"
+  },
+  {
+   "id": "264ffb3f9ab84ba4",
+   "fromNode": "5f8443299f694db1",
+   "fromSide": "bottom",
+   "toNode": "e6649a0faeac4f83",
+   "toSide": "top"
+  },
+  {
+   "id": "b520ad168a614c81",
+   "fromNode": "bbab908784224b69",
+   "fromSide": "bottom",
+   "toNode": "c4f0eb529bec4f6e",
+   "toSide": "top"
+  },
+  {
+   "id": "6e613738dd9d4ed7",
+   "fromNode": "e85f20a4731346aa",
+   "fromSide": "bottom",
+   "toNode": "5272752d336f468e",
+   "toSide": "top"
+  },
+  {
+   "id": "f2730193bb1049a6",
+   "fromNode": "a4536e6b02cb4a33",
+   "fromSide": "bottom",
+   "toNode": "9387e2a0e9c0432e",
+   "toSide": "top"
+  },
+  {
+   "id": "fb0577db15ec428c",
+   "fromNode": "a4b4e5e061754a39",
+   "fromSide": "bottom",
+   "toNode": "31239bdeb5384c6a",
+   "toSide": "top"
+  },
+  {
+   "id": "643a5f5ccb49482b",
+   "fromNode": "ef95399cd5564c6a",
+   "fromSide": "bottom",
+   "toNode": "17b4b39ae6914d28",
+   "toSide": "top"
+  },
+  {
+   "id": "db2cd2eee4fb492b",
+   "fromNode": "e6703c0f3484458d",
+   "fromSide": "bottom",
+   "toNode": "3c556822c68c456b",
+   "toSide": "top"
+  },
+  {
+   "id": "f96b416a77f64959",
+   "fromNode": "f9f415b92ef14c9f",
+   "fromSide": "right",
+   "toNode": "68badad80d2f4d78",
+   "toSide": "left"
+  },
+  {
+   "id": "9ba8c7ff03174027",
+   "fromNode": "68badad80d2f4d78",
+   "fromSide": "right",
+   "toNode": "a3ae359bac714ff6",
+   "toSide": "left"
+  },
+  {
+   "id": "01021666673b4376",
+   "fromNode": "a3ae359bac714ff6",
+   "fromSide": "right",
+   "toNode": "cc1ed1cf8cfc40f3",
+   "toSide": "left"
+  },
+  {
+   "id": "a8d7ce4af5804909",
+   "fromNode": "cc1ed1cf8cfc40f3",
+   "fromSide": "bottom",
+   "toNode": "215800b7bb924a9e",
+   "toSide": "top"
+  },
+  {
+   "id": "82ebd5d6b6554bb5",
+   "fromNode": "215800b7bb924a9e",
+   "fromSide": "right",
+   "toNode": "34725af21d3f476c",
+   "toSide": "left"
+  },
+  {
+   "id": "058b782c9894451c",
+   "fromNode": "34725af21d3f476c",
+   "fromSide": "right",
+   "toNode": "fbf892eba04145b1",
+   "toSide": "left"
+  },
+  {
+   "id": "fd0c8b3da3b849cb",
+   "fromNode": "fbf892eba04145b1",
+   "fromSide": "right",
+   "toNode": "e39859d8fb384f2b",
+   "toSide": "left"
+  },
+  {
+   "id": "72d0cad1f2b64043",
+   "fromNode": "e39859d8fb384f2b",
+   "fromSide": "bottom",
+   "toNode": "d2f3b42db30d4ffe",
+   "toSide": "top"
+  },
+  {
+   "id": "1b182f0634e5455e",
+   "fromNode": "d2f3b42db30d4ffe",
+   "fromSide": "right",
+   "toNode": "773fc2812c624bd2",
+   "toSide": "left"
+  },
+  {
+   "id": "d2c955cba2eb40bb",
+   "fromNode": "773fc2812c624bd2",
+   "fromSide": "right",
+   "toNode": "f2382c173d7c49c4",
+   "toSide": "left"
+  },
+  {
+   "id": "f9a98a4799874439",
+   "fromNode": "f2382c173d7c49c4",
+   "fromSide": "right",
+   "toNode": "5f8443299f694db1",
+   "toSide": "left"
+  },
+  {
+   "id": "345cdf992ce64cfc",
+   "fromNode": "5f8443299f694db1",
+   "fromSide": "bottom",
+   "toNode": "bbab908784224b69",
+   "toSide": "top"
+  },
+  {
+   "id": "a8a1d393394b4660",
+   "fromNode": "bbab908784224b69",
+   "fromSide": "right",
+   "toNode": "e85f20a4731346aa",
+   "toSide": "left"
+  },
+  {
+   "id": "e0430a790f954fd3",
+   "fromNode": "e85f20a4731346aa",
+   "fromSide": "right",
+   "toNode": "a4536e6b02cb4a33",
+   "toSide": "left"
+  },
+  {
+   "id": "e8f599ae4fec4fed",
+   "fromNode": "a4536e6b02cb4a33",
+   "fromSide": "right",
+   "toNode": "a4b4e5e061754a39",
+   "toSide": "left"
+  },
+  {
+   "id": "7c25c8d1241547c2",
+   "fromNode": "a4b4e5e061754a39",
+   "fromSide": "bottom",
+   "toNode": "ef95399cd5564c6a",
+   "toSide": "top"
+  },
+  {
+   "id": "aa722b0fa5924e85",
+   "fromNode": "ef95399cd5564c6a",
+   "fromSide": "right",
+   "toNode": "e6703c0f3484458d",
+   "toSide": "left"
+  },
+  {
+   "id": "c473fe18b927412d",
+   "fromNode": "ee8988a788d54974",
+   "fromSide": "top",
+   "toNode": "f9f415b92ef14c9f",
+   "toSide": "left"
+  }
+ ]
+}

@@ -1,82 +1,66 @@
 ---
 title: "AI Engineering — Study Plan"
-tags: [book-notes, ai-engineering, study-plan]
+tags: [study-plan, book-notes, ai-engineering]
 ---
 
 # AI Engineering — Study Plan
 
-Built for: a work project (applying this directly to a real AI application), open-ended pace, ~30-45 minutes/day, mostly new to foundation models and this stack. No hard deadline, so this plan favors spaced retention over speed.
+Goal: apply this book to a current work project. Starting point: zero prior background in foundation models. Budget: 2-3 hours per week. Review depth: full stack (quiz + exercises + flashcards + first-principles assignments).
 
-## How this plan works
-Each chapter gets 3 short daily sessions rather than one long one, since 30-45 min/day isn't enough to read, practice, and review a 1,500-3,500-word technical chapter in one sitting:
-1. **Read day** — "The chapter in full" + "Core concepts" table + "Explain it simply." ~35-40 min.
-2. **Practice day** — Exercises (not the answers yet) + the Quiz's Medium tier. ~30 min.
-3. **Apply day** — First-Principles Assignment #1 (pick the one closest to your work project) + check Exercises/Quiz answers + skim "Real-world implementation guide." ~35-45 min.
+> [!warning] Your stated 4-week timeline is not realistic at 2-3 hours/week
+> Ten dense technical chapters, starting from zero, with full-stack review, need roughly 20-24 hours for a first pass alone, before any spaced review. At 2-3 hours/week that is 8-9 weeks just to read everything once. Compressing it into 4 weeks would mean skipping either chapters or the review layer — this plan keeps the full content and review stack and stretches the timeline to **9 weeks** instead. If you want to hit 4 weeks specifically, the honest trade is either doubling your weekly time to 5-6 hours, or dropping the first-principles assignments and exercises from the weekly schedule (keep them as optional, reviewed only at the final checkpoint).
 
-Interleaving: every 3rd chapter block, instead of starting the next chapter immediately, spend one session re-doing a prior chapter's Hard/Very Hard quiz tier cold (no notes) — this is what actually builds retention, not just rereading.
+## Why the order is weighted this way
 
-## Phase schedule
-
-| Phase | Days | Chapters | Focus |
-|---|---|---|---|
-| 1 — Foundations | 1-9 | Ch 1-2-3 | Why AI engineering exists, how foundation models actually work, how to measure anything about them |
-| Interleave check 1 | 10 | — | Cold Hard-tier quiz: Ch 1-3 |
-| 2 — Evaluation & prompting | 11-19 | Ch 4-5-6 | Evaluating systems end-to-end, prompt engineering, RAG/agents |
-| Interleave check 2 | 20 | — | Cold Hard-tier quiz: Ch 4-6 |
-| 3 — Adaptation | 21-29 | Ch 7-8-9 | Finetuning vs. RAG, the data finetuning needs, making it affordable to serve |
-| Interleave check 3 | 30 | — | Cold Hard-tier quiz: Ch 7-9 |
-| 4 — Production | 31-33 | Ch 10 | Assembling the full architecture, observability, user feedback |
-| 5 — Close-out | 34 | Epilogue | Short read, no practice needed |
-| Mastery checkpoint | 35-36 | — | See below |
-
-This is ~5 weeks at 30-45 min/day, 7 sessions/week. If you only study on weekdays, stretch this to ~7 weeks — the phase order and interleave checkpoints don't change, just the calendar dates around them.
-
-## Spaced review checkpoints
-Standard spaced-repetition intervals, applied to whatever you finished most recently rather than the whole book at once:
-
-- **+1 day** after finishing a chapter: re-read only its "Core concepts" table and "Claude's pick" section (5 min).
-- **+3 days**: redo that chapter's Exercises from memory, check against the answer key.
-- **+7 days**: redo the Quiz's Hard tier cold.
-- **+14 days**: redo one First-Principles Assignment you haven't done yet for that chapter.
-- **+30 days**: flip through that chapter's flashcard section in [[AI Engineering - Flashcards]] (filter by `#flashcards/ai-engineering/chN`).
-
-Because chapters finish roughly every 3 days, these checkpoints overlap in practice — just run through whichever chapters are due before starting that day's new material. If overlap is 10+ minutes some days, skip the +1-day pass (least valuable interval) rather than skip +7 or +30.
-
-## Applying this to your work project
-Since the stated goal is a real work project, bias toward chapters most likely to matter immediately once you hit Phase 2-3: if your project is retrieval-heavy, read Ch 6 closely and treat its First-Principles Assignments as real design work, not just practice. If it's about model choice/cost, slow down on Ch 4's model-selection framework and Ch 9's serving-cost metrics. Use the "Real-world implementation guide" section of whichever chapter maps closest to your actual system as a working checklist, not just reading material — check its boxes against your project as you go.
-
-## Mastery checkpoint (end of plan)
-Two parts, ~45-60 min combined:
-1. **Full cold quiz**: one Very-Hard-tier question from every chapter (10 questions total), no notes. Target: 7/10 or better without needing to check "Core concepts" tables mid-quiz.
-2. **Synthesis exercise** (no answer key — this is yours to judge): pick one real feature idea from your work project and walk it through the book's own decision frameworks in order — Ch1's build-vs-buy, Ch4's model selection, Ch5 vs Ch6 vs Ch7 (prompt vs. retrieve vs. finetune), Ch9's serving cost, Ch10's architecture steps. If you can answer each step concretely for your actual project, the material has transferred from notes to working knowledge.
-
-## Timeline
+Because the goal is a work project, Chapters 5, 6, and 10 (prompt engineering, RAG/agents, and production architecture) are the sections you will actually build from — they get a little extra time. Chapters 7-9 (finetuning, dataset engineering, inference optimization) matter but are usually not the first thing a new AI feature needs, so they are scheduled but kept lighter unless your project turns out to need them.
 
 ```mermaid
-gantt
-    title AI Engineering — 5-week study plan
-    dateFormat  YYYY-MM-DD
-    axisFormat  %d
-    section Phase 1 — Foundations
-    Ch1 Read/Practice/Apply       :p1, 2026-12-01, 3d
-    Ch2 Read/Practice/Apply       :p2, after p1, 3d
-    Ch3 Read/Practice/Apply       :p3, after p2, 3d
-    Interleave check 1            :milestone, after p3, 1d
-    section Phase 2 — Evaluation & Prompting
-    Ch4 Read/Practice/Apply       :p4, after p3, 3d
-    Ch5 Read/Practice/Apply       :p5, after p4, 3d
-    Ch6 Read/Practice/Apply       :p6, after p5, 3d
-    Interleave check 2            :milestone, after p6, 1d
-    section Phase 3 — Adaptation
-    Ch7 Read/Practice/Apply       :p7, after p6, 3d
-    Ch8 Read/Practice/Apply       :p8, after p7, 3d
-    Ch9 Read/Practice/Apply       :p9, after p8, 3d
-    Interleave check 3            :milestone, after p9, 1d
-    section Phase 4-5 — Production & Close
-    Ch10 Read/Practice/Apply      :p10, after p9, 3d
-    Epilogue                      :epi, after p10, 1d
-    Mastery checkpoint            :milestone, after epi, 2d
+timeline
+    title AI Engineering — 9-week plan
+    Week 1 : Ch1 Introduction : Ch2 Foundation Models
+    Week 2 : Ch3 Evaluation Methodology : Spaced review (Ch1, day 7)
+    Week 3 : Ch4 Evaluate AI Systems : Spaced review (Ch2, day 7)
+    Week 4 : Ch5 Prompt Engineering (extra time) : Spaced review (Ch3, day 7)
+    Week 5 : Ch6 RAG and Agents (extra time) : Spaced review (Ch4-5)
+    Week 6 : Ch7 Finetuning : Spaced review (Ch6, day 7)
+    Week 7 : Ch8 Dataset Engineering : Spaced review (Ch7)
+    Week 8 : Ch9 Inference Optimization : Ch10 Architecture and Feedback (extra time)
+    Week 9 : Epilogue : Final mastery checkpoint
 ```
+
+## Phase / calendar table
+
+| Week | Units | Practice this week | Goal for the week |
+|---|---|---|---|
+| 1 | [[Chapter 1 - Introduction to Building AI Applications with Foundation Models\|Ch1]], [[Chapter 2 - Understanding Foundation Models\|Ch2]] | Ch1 Exercises + Medium quiz; Ch2 Exercises + Medium quiz | Understand why AI engineering exists and how foundation models are built, trained, and sampled |
+| 2 | [[Chapter 3 - Evaluation Methodology\|Ch3]] | Ch3 Exercises + Medium/Hard quiz; **Ch1 day-7 review**: re-skim note, Hard quiz, flashcards | Learn the metrics (perplexity, embeddings, AI-as-judge) evaluation is built on |
+| 3 | [[Chapter 4 - Evaluate AI Systems\|Ch4]] | Ch4 Exercises + quiz; **Ch2 day-7 review**: Hard quiz, 1 first-principles assignment, flashcards | Build a working evaluation pipeline mental model: criteria, model selection, benchmarks |
+| 4 | [[Chapter 5 - Prompt Engineering\|Ch5]] (extra time) | Ch5 full practice set: Exercises, all 3 quiz tiers, 2 first-principles assignments; **Ch3 day-7 review** | Get fluent in prompt structure, best practices, and defensive prompting — directly usable this week |
+| 5 | [[Chapter 6 - RAG and Agents\|Ch6]] (extra time) | Ch6 full practice set: Exercises, all 3 quiz tiers, 2 first-principles assignments; **Ch4 day-14 + Ch5 day-7 review** | Understand retrieval, chunking, and the agent loop (tools, planning, memory) well enough to sketch a RAG/agent design for your project |
+| 6 | [[Chapter 7 - Finetuning\|Ch7]] | Ch7 Exercises + Medium/Hard quiz; **Ch6 day-7 review**: Very Hard quiz, flashcards | Know when finetuning beats RAG, and the PEFT/LoRA mechanics well enough to evaluate a vendor's claims |
+| 7 | [[Chapter 8 - Dataset Engineering\|Ch8]] | Ch8 Exercises + quiz; **Ch7 day-7 + Ch1 day-30 review** | Understand data curation and synthesis tradeoffs (and synthetic data's real limits) |
+| 8 | [[Chapter 9 - Inference Optimization\|Ch9]], [[Chapter 10 - AI Engineering Architecture and User Feedback\|Ch10]] (extra time) | Ch9 Exercises + Medium quiz; Ch10 full practice set; **Ch2, Ch3 day-30 review** | Learn serving-cost tradeoffs and assemble the full five-step production architecture |
+| 9 | [[Epilogue]] | Final mastery checkpoint (below) | Consolidate everything into the shape of a real system design for your work project |
+
+## Spaced review checkpoints
+
+Each chapter gets re-touched at roughly **day 1, day 3, day 7, day 14, and day 30** after you first read it, same spacing the flashcard deck's scheduler (SM-2/FSRS) would use — so this plan and [[AI Engineering - Flashcards]] reinforce each other rather than competing for separate sessions.
+
+- **Day 1-3**: covered implicitly — you are still inside that chapter's own week.
+- **Day 7**: built into the following week's table above (e.g. Ch1's day-7 review lands in Week 2).
+- **Day 14 / day 30**: layered into later weeks (e.g. Ch4's day-14 review lands in Week 5; Ch1-3's day-30 reviews land in Weeks 8-9). These are short — a quiz re-run and a flashcard pass, not a full re-read.
+
+## Interleaving
+
+From Week 5 onward, every week's "practice" column mixes in at least one older chapter's review rather than only the new chapter's material — Week 5 touches Ch4 and Ch5, Week 7 touches Ch7 and Ch1, Week 8 touches Ch2 and Ch3. This is deliberate: interleaving old and new material is what makes the day-14/day-30 checkpoints actually test retention instead of short-term fluency.
+
+## Final mastery checkpoint (Week 9)
+
+One consolidated session, after the Epilogue:
+1. Run every chapter's **Very Hard** quiz tier back to back, cold, no notes open.
+2. Pick the 3 toughest first-principles assignments across all chapters (one good candidate each from Ch5, Ch6, and Ch7, where the RAG-vs-finetuning and prompting-vs-weight-change boundaries are sharpest) and redo them from scratch.
+3. Without opening [[AI Engineering - Cheat Sheet]], write from memory: the five-step production architecture (Ch10), the RAG-vs-finetuning decision rule (Ch7), and the four evaluation-criteria buckets (Ch4). Then check yourself against the Cheat Sheet.
+4. Sketch, on paper or in a new vault note, how your actual work project maps onto the five-step architecture from Ch10 — this is the concrete deliverable this whole plan was aimed at.
 
 ## Related
 - MOC: [[AI Engineering - MOC]]

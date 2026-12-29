@@ -1,0 +1,1183 @@
+{
+  "nodes": [
+    {
+      "id": "group-chapters",
+      "type": "group",
+      "x": -20,
+      "y": 60,
+      "width": 1800,
+      "height": 3820,
+      "label": "Chapters at a glance"
+    },
+    {
+      "id": "gist-0",
+      "type": "text",
+      "x": 0,
+      "y": 80,
+      "width": 420,
+      "height": 340,
+      "text": "**Forewords - Collison, Buffett, and Munger's Rebuttal**\n\nThree short pieces before the book even starts already demonstrate its central method: judging a person by concrete, checkable evidence rather than abstract praise.\n\n- Specific example over generic praise (the bus trips, the 'one-legged man' line)\n- Radicalizing a modest virtue: push an ordinary virtue (thrift, promptness) further\n- Munger's rebuttal deflects credit, pre-modeling resistance to Excessive Self-Regard\n- Compounding applied to wisdom itself, not just capital",
+      "color": "4"
+    },
+    {
+      "id": "file-0",
+      "type": "file",
+      "x": 0,
+      "y": 430,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Forewords - Collison, Buffett, and Munger's Rebuttal.md"
+    },
+    {
+      "id": "gist-1",
+      "type": "text",
+      "x": 440,
+      "y": 80,
+      "width": 420,
+      "height": 340,
+      "text": "**Introduction - Peter D. Kaufman**\n\nIsolated facts and single-discipline expertise are brittle; a latticework of mental models from many fields turns scattered knowledge into usable wisdom.\n\n- Latticework of mental models: connect big ideas across disciplines\n- Multidisciplinary thinking over narrow, jargon-bound frameworks\n- Inversion: solve problems by asking what causes failure\n- Independence as the goal, wealth only the means",
+      "color": "4"
+    },
+    {
+      "id": "file-1",
+      "type": "file",
+      "x": 440,
+      "y": 430,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Introduction - Peter D. Kaufman.md"
+    },
+    {
+      "id": "gist-2",
+      "type": "text",
+      "x": 880,
+      "y": 80,
+      "width": 420,
+      "height": 340,
+      "text": "**Chapter 1 - A Portrait of Charles T. Munger**\n\nA Depression-era Omaha kid built his fortune and his partnership with Buffett the same way he built everything else: patiently, through decades of compounding small, disciplined decisions.\n\n- Learning through 'eminent dead' biographies, not abstract theory\n- Incentive-driven character, formed early (Grandpa Ernest's lessons)\n- Concentrated, patient capital: reinvest rather than spend\n- A multi-decade partnership with Buffett sustained with no contract",
+      "color": "4"
+    },
+    {
+      "id": "file-2",
+      "type": "file",
+      "x": 880,
+      "y": 430,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Chapter 1 - A Portrait of Charles T. Munger.md"
+    },
+    {
+      "id": "gist-3",
+      "type": "text",
+      "x": 1320,
+      "y": 80,
+      "width": 420,
+      "height": 340,
+      "text": "**Chapter 2 - Remembering - The Children on Charlie**\n\nEight of Munger's children independently describe the same father: one who taught through stories, rewarded honesty over perfection, and showed love through discipline and ritual.\n\n- The full-tank-of-gas rule: integrity practiced even unobserved\n- Forgive the mistake, punish the cover-up\n- Teaching through vivid, extreme narrative, not abstract warning\n- Total absorption ('Chinese wall concentration') in mental work",
+      "color": "4"
+    },
+    {
+      "id": "file-3",
+      "type": "file",
+      "x": 1320,
+      "y": 430,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Chapter 2 - Remembering - The Children on Charlie.md"
+    },
+    {
+      "id": "gist-4",
+      "type": "text",
+      "x": 0,
+      "y": 500,
+      "width": 420,
+      "height": 340,
+      "text": "**Chapter 3 - The Munger Approach to Life, Learning, and Decision-Making**\n\nMunger's edge was a self-taught latticework of roughly 100 mental models, applied with extreme patience to eliminate almost everything so the rare 'yes' could be backed heavily.\n\n- Three-basket screen: yes / no / too tough\n- Two-track analysis: rational interests plus psychological forces\n- Checklist methodology before pulling the trigger\n- Sit-on-your-ass investing: concentrated, long-held bets",
+      "color": "4"
+    },
+    {
+      "id": "file-4",
+      "type": "file",
+      "x": 0,
+      "y": 850,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Chapter 3 - The Munger Approach to Life, Learning, and Decision-Making.md"
+    },
+    {
+      "id": "gist-5",
+      "type": "text",
+      "x": 440,
+      "y": 500,
+      "width": 420,
+      "height": 340,
+      "text": "**Chapter 4 - Eleven Talks**\n\nA one-paragraph doorway: the rest of the book is eleven real speeches by Munger, listed in order, with expectations set for frank, funny, occasionally brutal content.\n\n- Primary-source shift: from here, Munger speaks in his own words\n- The eleven-Talk roadmap used throughout this vault's navigation\n- Talk Eleven flagged as written partly for this book, not reprinted",
+      "color": "4"
+    },
+    {
+      "id": "file-5",
+      "type": "file",
+      "x": 440,
+      "y": 850,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Chapter 4 - Eleven Talks.md"
+    },
+    {
+      "id": "gist-6",
+      "type": "text",
+      "x": 880,
+      "y": 500,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 1 - Harvard School Commencement Speech**\n\nMunger inverts the question of how to live well, delivering a tongue-in-cheek 'guide to guaranteed misery' to demonstrate Jacobi's inversion technique.\n\n- Inversion: solve by studying the reverse problem\n- The Disraeli compromise: a realistic middle path for a too-demanding ideal\n- Reliability as a dominant virtue that outweighs many handicaps\n- Objectivity: actively seek disconfirming evidence (Darwin, Einstein)",
+      "color": "4"
+    },
+    {
+      "id": "file-6",
+      "type": "file",
+      "x": 880,
+      "y": 850,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 1 - Harvard School Commencement Speech.md"
+    },
+    {
+      "id": "gist-7",
+      "type": "text",
+      "x": 1320,
+      "y": 500,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 1 Revisited**\n\nTwenty years later, Munger wouldn't change a single idea, doubling down on reliability using McDonald's as proof it's teachable, not innate.\n\n- Reliability as uniquely teachable, unlike rare talents\n- McDonald's as counter-intuitive proof via outcome, not prestige\n- Elite-campus critique: prestige is a poor proxy for actual competence",
+      "color": "4"
+    },
+    {
+      "id": "file-7",
+      "type": "file",
+      "x": 1320,
+      "y": 850,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 1 Revisited.md"
+    },
+    {
+      "id": "gist-8",
+      "type": "text",
+      "x": 0,
+      "y": 920,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 2 - A Lesson on Elementary Worldly Wisdom (Part 1 of 2)**\n\nReal-world judgment comes from a latticework of roughly 80-90 models drawn from math, accounting, hard science, psychology, and microeconomics, checked against every problem at once.\n\n- 80-90 models cover '90% of the freight' of worldly wisdom\n- Carl Braun's five Ws: always state why\n- Economy as ecosystem: niche specialists can thrive\n- Advantages and disadvantages of scale (social proof, bureaucracy)",
+      "color": "4"
+    },
+    {
+      "id": "file-8",
+      "type": "file",
+      "x": 0,
+      "y": 1270,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 2 - A Lesson on Elementary Worldly Wisdom (Part 1 of 2).md"
+    },
+    {
+      "id": "gist-9",
+      "type": "text",
+      "x": 440,
+      "y": 920,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 2 - A Lesson on Elementary Worldly Wisdom (Part 2 of 2)**\n\nInvesting well means staying inside your circle of competence, treating the market as a low-friction pari-mutuel system, and loading up hard on rare near-cinches.\n\n- Circle of competence: know the boundary of what you understand\n- Pari-mutuel market model and the 20-punch-card thesis\n- Incentive-caused bias: FedEx's pay-structure fix\n- Cancer surgery formula (GEICO): cut the rot, keep the healthy core",
+      "color": "4"
+    },
+    {
+      "id": "file-9",
+      "type": "file",
+      "x": 440,
+      "y": 1270,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 2 - A Lesson on Elementary Worldly Wisdom (Part 2 of 2).md"
+    },
+    {
+      "id": "gist-10",
+      "type": "text",
+      "x": 880,
+      "y": 920,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 2 - Worldly Wisdom Updated - Q&A with Charlie**\n\nIn three short answers, Munger compresses business judgment, career choice, and coping with hardship into subjective rules of thumb.\n\n- Acquisition evaluation by asking 'what can go wrong', not formulas\n- Three nearly-impossible career rules he himself met only with Buffett\n- Coping triad: low expectations, humor, love",
+      "color": "4"
+    },
+    {
+      "id": "file-10",
+      "type": "file",
+      "x": 880,
+      "y": 1270,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 2 - Worldly Wisdom Updated - Q&A with Charlie.md"
+    },
+    {
+      "id": "gist-11",
+      "type": "text",
+      "x": 1320,
+      "y": 920,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 2 Revisited**\n\nMunger explains Harvard's and Yale's stunning endowment returns as leverage plus superior manager selection — but worries more than he's proud, fearing unskilled imitators.\n\n- LBO-fund leverage without personal margin-call risk\n- Manager selection as anti-efficient-market evidence\n- Envy-driven imitation without the underlying skill",
+      "color": "4"
+    },
+    {
+      "id": "file-11",
+      "type": "file",
+      "x": 1320,
+      "y": 1270,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 2 Revisited.md"
+    },
+    {
+      "id": "gist-12",
+      "type": "text",
+      "x": 0,
+      "y": 1340,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 3 - Elementary Worldly Wisdom Revisited (Part 1 of 2)**\n\nA handful of underrated mental models — ideology's corrosive effect, denial, incentive-caused bias, and the lollapalooza effect — explain more foolishness and genius than raw intelligence.\n\n- Jumping jurisdictional boundaries against academic incentives\n- Ideology 'pounds ideas in better than it convinces out'\n- Lollapalooza effect first named: forces combining non-additively\n- No-brainer / 1-foot-fence investing",
+      "color": "4"
+    },
+    {
+      "id": "file-12",
+      "type": "file",
+      "x": 0,
+      "y": 1690,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 3 - Elementary Worldly Wisdom Revisited (Part 1 of 2).md"
+    },
+    {
+      "id": "gist-13",
+      "type": "text",
+      "x": 440,
+      "y": 1340,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 3 - Elementary Worldly Wisdom Revisited (Part 2 of 2)**\n\nKnowing the psychology is useless unless you also appeal to people's actual interests, admit what you don't know, and accept a few blunt no-fault rules.\n\n- Say-Something Syndrome: the bee-dance of confident, empty answers\n- Appeal to interest, not morality (the Salomon/Gutfreund case)\n- No-fault rules (Navy model) beat fault-based due process in aggregate\n- Remedial Worldly Wisdom: Munger's proposed law-school course",
+      "color": "4"
+    },
+    {
+      "id": "file-13",
+      "type": "file",
+      "x": 440,
+      "y": 1690,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 3 - Elementary Worldly Wisdom Revisited (Part 2 of 2).md"
+    },
+    {
+      "id": "gist-14",
+      "type": "text",
+      "x": 880,
+      "y": 1340,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 3 Revisited**\n\nTen years after warning that intense political animosity causes 'mental malfunction even in brilliant brains,' Munger says the world proved him right, and recommends humor as the only real coping strategy.\n\n- Political animosity as a cognitive hazard, graded 'confirmed'\n- Aiming low / modest ambition as a deliberate strategy\n- Humor ('the Jewish method') as a coping mechanism",
+      "color": "4"
+    },
+    {
+      "id": "file-14",
+      "type": "file",
+      "x": 880,
+      "y": 1690,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 3 Revisited.md"
+    },
+    {
+      "id": "gist-15",
+      "type": "text",
+      "x": 1320,
+      "y": 1340,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 4 - Practical Thought about Practical Thought**\n\nMunger designs the Coca-Cola business plan from scratch in 1884 using five ultrasimple problem-solving notions, then argues academia's inability to produce the same explanation is itself damning.\n\n- No-brainers first: resolve foundational questions before details\n- Conditioned reflexes (operant + Pavlovian) engineering consumption\n- Deprival-superreaction syndrome named for the first time\n- Academic balkanization blinds specialists to obvious truths",
+      "color": "4"
+    },
+    {
+      "id": "file-15",
+      "type": "file",
+      "x": 1320,
+      "y": 1690,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 4 - Practical Thought about Practical Thought.md"
+    },
+    {
+      "id": "gist-16",
+      "type": "text",
+      "x": 0,
+      "y": 1760,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 4 Revisited**\n\nMunger judges his own Coca-Cola demonstration a communication failure, not an argument failure — he overreached by assuming an audience already understood psychology.\n\n- Being right vs. communicating successfully are different skills\n- The circularity trap: using contested knowledge to prove it's lacking\n- Teacher-side humility over blaming the audience",
+      "color": "4"
+    },
+    {
+      "id": "file-16",
+      "type": "file",
+      "x": 0,
+      "y": 2110,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 4 Revisited.md"
+    },
+    {
+      "id": "gist-17",
+      "type": "text",
+      "x": 440,
+      "y": 1760,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 5 - The Need for More Multidisciplinary Skills from Educational Professionals**\n\nMunger prescribes training broadscale professionals the way airlines train pilots: wide mandatory coverage raised to fluency, with checklists and simulator-style practice.\n\n- Man-with-a-hammer tendency: every problem looks like a nail\n- The six-element pilot-training model\n- 'Take what you wish': permissive cross-disciplinary borrowing\n- Rank disciplines by fundamentalness; attribute all borrowing",
+      "color": "4"
+    },
+    {
+      "id": "file-17",
+      "type": "file",
+      "x": 440,
+      "y": 2110,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 5 - The Need for More Multidisciplinary Skills from Educational Professionals.md"
+    },
+    {
+      "id": "gist-18",
+      "type": "text",
+      "x": 880,
+      "y": 1760,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 5 Revisited**\n\nMunger wouldn't change a word of Talk Five eight years later, then flags with self-aware humor that his own certainty might resemble his ancestor's, who later recanted.\n\n- Self-aware inversion applied to one's own certainty\n- Reverend Theodore Munger as a cautionary family parallel",
+      "color": "4"
+    },
+    {
+      "id": "file-18",
+      "type": "file",
+      "x": 880,
+      "y": 2110,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 5 Revisited.md"
+    },
+    {
+      "id": "gist-19",
+      "type": "text",
+      "x": 1320,
+      "y": 1760,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 6 - Investment Practices of Leading Charitable Foundations**\n\nMunger tells foundation managers their industry's standard practice burns 3% of assets a year in frictional costs, and a simpler, concentrated alternative beats it on the math alone.\n\n- Croupier's take / frictional costs: ~3%/year, largely invisible\n- Three modern choices for foundations: index, imitate Berkshire, or LPs\n- Rational concentration: 90% in one stock can beat diversification\n- Talent misallocation: smart people diverted into money-shuffling",
+      "color": "4"
+    },
+    {
+      "id": "file-19",
+      "type": "file",
+      "x": 1320,
+      "y": 2110,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 6 - Investment Practices of Leading Charitable Foundations.md"
+    },
+    {
+      "id": "gist-20",
+      "type": "text",
+      "x": 0,
+      "y": 2180,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 6 Revisited**\n\nEight years later, Munger reports the trend got worse: costs rose further, more talent flowed into finance, and passive indexing hasn't grown fast enough to offset it.\n\n- Frictional costs rising since 1998, not falling\n- The 'tout' analogy: paid advice as a racetrack tipster\n- Partial indexing offset, but not enough",
+      "color": "4"
+    },
+    {
+      "id": "file-20",
+      "type": "file",
+      "x": 0,
+      "y": 2530,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 6 Revisited.md"
+    },
+    {
+      "id": "gist-21",
+      "type": "text",
+      "x": 440,
+      "y": 2180,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 7 - Breakfast Meeting of the Philanthropy Roundtable**\n\nRising stock prices create a wealth effect far larger than economists admit, much of it 'febezzlement' — legal-but-wasteful costs functioning like undisclosed embezzlement.\n\n- Febezzlement: legal activity with embezzlement's wealth-transfer effects\n- 'Bezzle' (Galbraith): undiscovered embezzlement stimulates extra spending\n- Wealth effect: spending tracks asset values, not income\n- Crowd folly: institutions converging out of fear of looking different",
+      "color": "4"
+    },
+    {
+      "id": "file-21",
+      "type": "file",
+      "x": 440,
+      "y": 2530,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 7 - Breakfast Meeting of the Philanthropy Roundtable.md"
+    },
+    {
+      "id": "gist-22",
+      "type": "text",
+      "x": 880,
+      "y": 2180,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 7 Revisited**\n\nThe tech collapse vindicated the febezzlement warning; Munger pushes the thought experiment toward a point where all stockholders combined get nothing, net.\n\n- Self-graded forecast against real-world outcomes\n- Zero-net-distribution limiting case: costs consume all earnings\n- Theoretical apathy vs. refutation: silence isn't vindication",
+      "color": "4"
+    },
+    {
+      "id": "file-22",
+      "type": "file",
+      "x": 880,
+      "y": 2530,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 7 Revisited.md"
+    },
+    {
+      "id": "gist-23",
+      "type": "text",
+      "x": 1320,
+      "y": 2180,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 8 - The Great Financial Scandal of 2003**\n\nMunger's fictional 2003 accounting scandal, built on the real rule that let companies skip expensing stock options, was confirmed by real scandals (Enron, WorldCom) before his predicted date.\n\n- Unexpensed stock options: a real accounting rule exploited\n- 'Wisely restrained falsehood': incremental fraud under detection limits\n- Mere-association effect: a cash pile makes earnings seem legitimate\n- Inversion as a forecasting tool, building forward from an incentive",
+      "color": "4"
+    },
+    {
+      "id": "file-23",
+      "type": "file",
+      "x": 1320,
+      "y": 2530,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 8 - The Great Financial Scandal of 2003.md"
+    },
+    {
+      "id": "gist-24",
+      "type": "text",
+      "x": 0,
+      "y": 2600,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 8 Revisited**\n\nMunger reaffirms unsound option accounting was functionally equivalent to fraud, and more dangerous than skipping steel in concrete because it's easier to rationalize.\n\n- Functional equivalence to fraud, not mere imprudence\n- The steel-in-concrete analogy for abstract white-collar harm\n- Rationalizable harm spreads further than non-rationalizable harm",
+      "color": "4"
+    },
+    {
+      "id": "file-24",
+      "type": "file",
+      "x": 0,
+      "y": 2950,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 8 Revisited.md"
+    },
+    {
+      "id": "gist-25",
+      "type": "text",
+      "x": 440,
+      "y": 2600,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 9 - Academic Economics**\n\nA man who never took an economics course tells UCSB's department their discipline is the best of the soft sciences and still 'lousy,' laying out nine specific faults with fixes.\n\n- Fatal unconnectedness / man-with-a-hammer syndrome\n- Physics envy: craving precision in an inherently messy system\n- Neglect of febezzlement and of virtue/vice effects\n- Neglect of second-order effects (Medicare forecast off by 1,000%)",
+      "color": "4"
+    },
+    {
+      "id": "file-25",
+      "type": "file",
+      "x": 440,
+      "y": 2950,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 9 - Academic Economics.md"
+    },
+    {
+      "id": "gist-26",
+      "type": "text",
+      "x": 880,
+      "y": 2600,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 9 Revisited**\n\nMunger's waggish critique found an unexpected ally: Harvard economist Benjamin Friedman's book examines the same growth-and-morality terrain from the opposite direction.\n\n- Partial vindication, precisely scoped, not full agreement\n- Reciprocal causation: growth and morality can each drive the other",
+      "color": "4"
+    },
+    {
+      "id": "file-26",
+      "type": "file",
+      "x": 880,
+      "y": 2950,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 9 Revisited.md"
+    },
+    {
+      "id": "gist-27",
+      "type": "text",
+      "x": 1320,
+      "y": 2600,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 10 - USC Gould School of Law Commencement Address**\n\nAt 83, Munger distills a lifetime into one prescription: deserve what you want, become a relentless learning machine, invert your problems, and build a life on deserved trust.\n\n- Deserve what you want: the golden rule as life strategy\n- Planck knowledge vs. chauffeur knowledge: real expertise vs. imitation\n- Non-egality: concentrate opportunity on your most capable people\n- Seamless web of deserved trust over procedure and contracts",
+      "color": "4"
+    },
+    {
+      "id": "file-27",
+      "type": "file",
+      "x": 1320,
+      "y": 2950,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 10 - USC Gould School of Law Commencement Address.md"
+    },
+    {
+      "id": "gist-28",
+      "type": "text",
+      "x": 0,
+      "y": 3020,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 - The Psychology of Human Misjudgment - Preface**\n\nBefore naming a single tendency, Munger argues cognition is a simple evolved machine that can be reliably fooled, and gives the full 25-item roster the rest of Talk Eleven unpacks.\n\n- Cognition as an evolved machine, fooled like perception\n- The full 25-tendency roster previewed before any detail",
+      "color": "4"
+    },
+    {
+      "id": "file-28",
+      "type": "file",
+      "x": 0,
+      "y": 3370,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 - The Psychology of Human Misjudgment - Preface.md"
+    },
+    {
+      "id": "gist-29",
+      "type": "text",
+      "x": 440,
+      "y": 3020,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 - Psychology of Human Misjudgment (Part 1 - Tendencies 1-9)**\n\nNearly every disaster in this unit comes from ordinary incentives or emotions quietly editing what people let themselves believe, not from stupidity or villainy.\n\n- Reward/Punishment Superresponse: FedEx's pay fix\n- Doubt-Avoidance and Inconsistency-Avoidance as evolved shortcuts\n- Kantian Fairness: voluntary first-come-first-served queuing\n- Reciprocation: Cialdini's rejection-then-retreat experiment",
+      "color": "4"
+    },
+    {
+      "id": "file-29",
+      "type": "file",
+      "x": 440,
+      "y": 3370,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 - Psychology of Human Misjudgment (Part 1 - Tendencies 1-9).md"
+    },
+    {
+      "id": "gist-30",
+      "type": "text",
+      "x": 880,
+      "y": 3020,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 - Psychology of Human Misjudgment (Part 2 - Tendencies 10-17)**\n\nThe mind doesn't measure the world in absolute units — it measures associations, relative losses, and contrasts, and every shortcut can be deliberately exploited.\n\n- Excessive Self-Regard: 90% of drivers rate themselves above average\n- Deprival-Superreaction: losses hurt more than equivalent gains please\n- Social-Proof: the Kitty Genovese bystander effect\n- Contrast-Misreaction: the boiling-frog metaphor",
+      "color": "4"
+    },
+    {
+      "id": "file-30",
+      "type": "file",
+      "x": 880,
+      "y": 3370,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 - Psychology of Human Misjudgment (Part 2 - Tendencies 10-17).md"
+    },
+    {
+      "id": "gist-31",
+      "type": "text",
+      "x": 1320,
+      "y": 3020,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 - Psychology of Human Misjudgment (Part 3 - Tendencies 18-25)**\n\nThe list ends with a twist: Lollapalooza Tendency says real damage happens only when several tendencies hit the same person, in the same direction, at once.\n\n- Availability-Misweighing: overweighing what's easiest to recall\n- Authority-Misinfluence: Milgram's shock-machine experiment\n- Reason-Respecting: people comply more when given any reason\n- Lollapalooza: Milgram's experiment stacks roughly six tendencies",
+      "color": "4"
+    },
+    {
+      "id": "file-31",
+      "type": "file",
+      "x": 1320,
+      "y": 3370,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 - Psychology of Human Misjudgment (Part 3 - Tendencies 18-25).md"
+    },
+    {
+      "id": "gist-32",
+      "type": "text",
+      "x": 0,
+      "y": 3440,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 - Psychology of Human Misjudgment - Questions and Answers**\n\nMunger concedes his own system is messy and probably contains errors, then argues a messy-but-used checklist beats a tidy-but-ignored one.\n\n- The McDonnell Douglas evacuation test, diagnosed tendency by tendency\n- Recognition and antidotes work even though elimination is impossible\n- Openly attributes errors in the talk itself to memory and age",
+      "color": "4"
+    },
+    {
+      "id": "file-32",
+      "type": "file",
+      "x": 0,
+      "y": 3790,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 - Psychology of Human Misjudgment - Questions and Answers.md"
+    },
+    {
+      "id": "gist-33",
+      "type": "text",
+      "x": 440,
+      "y": 3440,
+      "width": 420,
+      "height": 340,
+      "text": "**Talk 11 Revisited**\n\nMunger tells one story — Judith Rich Harris, expelled from a Harvard PhD program, later winning an award named after the man who expelled her — as proof institutional consensus can be wrong.\n\n- Harris's expulsion-then-vindication arc across decades\n- Munger's own failed Harvard advocacy on her behalf\n- His closing claim: academic psychology is important but poorly done",
+      "color": "4"
+    },
+    {
+      "id": "file-33",
+      "type": "file",
+      "x": 440,
+      "y": 3790,
+      "width": 420,
+      "height": 40,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Talk 11 Revisited.md"
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "x": -20,
+      "y": 3920,
+      "width": 1800,
+      "height": 100,
+      "label": "Guides & Trackers"
+    },
+    {
+      "id": "guide-moc",
+      "type": "file",
+      "x": 0,
+      "y": 3940,
+      "width": 420,
+      "height": 60,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Poor Charlie's Almanack - MOC.md",
+      "color": "1"
+    },
+    {
+      "id": "guide-cheatsheet",
+      "type": "file",
+      "x": 440,
+      "y": 3940,
+      "width": 420,
+      "height": 60,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Poor Charlie's Almanack - Cheat Sheet.md"
+    },
+    {
+      "id": "guide-flashcards",
+      "type": "file",
+      "x": 880,
+      "y": 3940,
+      "width": 420,
+      "height": 60,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Flashcards/Poor Charlie's Almanack - Flashcards.md"
+    },
+    {
+      "id": "guide-links",
+      "type": "file",
+      "x": 1320,
+      "y": 3940,
+      "width": 420,
+      "height": 60,
+      "file": "Claude Notes/Sources/Poor Charlie's Almanack/Poor Charlie's Almanack - Links.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-gistfile-0",
+      "fromNode": "gist-0",
+      "fromSide": "bottom",
+      "toNode": "file-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-1",
+      "fromNode": "gist-1",
+      "fromSide": "bottom",
+      "toNode": "file-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-1",
+      "fromNode": "gist-0",
+      "fromSide": "right",
+      "toNode": "gist-1",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-2",
+      "fromNode": "gist-2",
+      "fromSide": "bottom",
+      "toNode": "file-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-2",
+      "fromNode": "gist-1",
+      "fromSide": "right",
+      "toNode": "gist-2",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-3",
+      "fromNode": "gist-3",
+      "fromSide": "bottom",
+      "toNode": "file-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-3",
+      "fromNode": "gist-2",
+      "fromSide": "right",
+      "toNode": "gist-3",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-4",
+      "fromNode": "gist-4",
+      "fromSide": "bottom",
+      "toNode": "file-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-4",
+      "fromNode": "gist-3",
+      "fromSide": "bottom",
+      "toNode": "gist-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-5",
+      "fromNode": "gist-5",
+      "fromSide": "bottom",
+      "toNode": "file-5",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-5",
+      "fromNode": "gist-4",
+      "fromSide": "right",
+      "toNode": "gist-5",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-6",
+      "fromNode": "gist-6",
+      "fromSide": "bottom",
+      "toNode": "file-6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-6",
+      "fromNode": "gist-5",
+      "fromSide": "right",
+      "toNode": "gist-6",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-7",
+      "fromNode": "gist-7",
+      "fromSide": "bottom",
+      "toNode": "file-7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-7",
+      "fromNode": "gist-6",
+      "fromSide": "right",
+      "toNode": "gist-7",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-8",
+      "fromNode": "gist-8",
+      "fromSide": "bottom",
+      "toNode": "file-8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-8",
+      "fromNode": "gist-7",
+      "fromSide": "bottom",
+      "toNode": "gist-8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-9",
+      "fromNode": "gist-9",
+      "fromSide": "bottom",
+      "toNode": "file-9",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-9",
+      "fromNode": "gist-8",
+      "fromSide": "right",
+      "toNode": "gist-9",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-10",
+      "fromNode": "gist-10",
+      "fromSide": "bottom",
+      "toNode": "file-10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-10",
+      "fromNode": "gist-9",
+      "fromSide": "right",
+      "toNode": "gist-10",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-11",
+      "fromNode": "gist-11",
+      "fromSide": "bottom",
+      "toNode": "file-11",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-11",
+      "fromNode": "gist-10",
+      "fromSide": "right",
+      "toNode": "gist-11",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-12",
+      "fromNode": "gist-12",
+      "fromSide": "bottom",
+      "toNode": "file-12",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-12",
+      "fromNode": "gist-11",
+      "fromSide": "bottom",
+      "toNode": "gist-12",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-13",
+      "fromNode": "gist-13",
+      "fromSide": "bottom",
+      "toNode": "file-13",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-13",
+      "fromNode": "gist-12",
+      "fromSide": "right",
+      "toNode": "gist-13",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-14",
+      "fromNode": "gist-14",
+      "fromSide": "bottom",
+      "toNode": "file-14",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-14",
+      "fromNode": "gist-13",
+      "fromSide": "right",
+      "toNode": "gist-14",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-15",
+      "fromNode": "gist-15",
+      "fromSide": "bottom",
+      "toNode": "file-15",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-15",
+      "fromNode": "gist-14",
+      "fromSide": "right",
+      "toNode": "gist-15",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-16",
+      "fromNode": "gist-16",
+      "fromSide": "bottom",
+      "toNode": "file-16",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-16",
+      "fromNode": "gist-15",
+      "fromSide": "bottom",
+      "toNode": "gist-16",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-17",
+      "fromNode": "gist-17",
+      "fromSide": "bottom",
+      "toNode": "file-17",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-17",
+      "fromNode": "gist-16",
+      "fromSide": "right",
+      "toNode": "gist-17",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-18",
+      "fromNode": "gist-18",
+      "fromSide": "bottom",
+      "toNode": "file-18",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-18",
+      "fromNode": "gist-17",
+      "fromSide": "right",
+      "toNode": "gist-18",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-19",
+      "fromNode": "gist-19",
+      "fromSide": "bottom",
+      "toNode": "file-19",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-19",
+      "fromNode": "gist-18",
+      "fromSide": "right",
+      "toNode": "gist-19",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-20",
+      "fromNode": "gist-20",
+      "fromSide": "bottom",
+      "toNode": "file-20",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-20",
+      "fromNode": "gist-19",
+      "fromSide": "bottom",
+      "toNode": "gist-20",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-21",
+      "fromNode": "gist-21",
+      "fromSide": "bottom",
+      "toNode": "file-21",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-21",
+      "fromNode": "gist-20",
+      "fromSide": "right",
+      "toNode": "gist-21",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-22",
+      "fromNode": "gist-22",
+      "fromSide": "bottom",
+      "toNode": "file-22",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-22",
+      "fromNode": "gist-21",
+      "fromSide": "right",
+      "toNode": "gist-22",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-23",
+      "fromNode": "gist-23",
+      "fromSide": "bottom",
+      "toNode": "file-23",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-23",
+      "fromNode": "gist-22",
+      "fromSide": "right",
+      "toNode": "gist-23",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-24",
+      "fromNode": "gist-24",
+      "fromSide": "bottom",
+      "toNode": "file-24",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-24",
+      "fromNode": "gist-23",
+      "fromSide": "bottom",
+      "toNode": "gist-24",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-25",
+      "fromNode": "gist-25",
+      "fromSide": "bottom",
+      "toNode": "file-25",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-25",
+      "fromNode": "gist-24",
+      "fromSide": "right",
+      "toNode": "gist-25",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-26",
+      "fromNode": "gist-26",
+      "fromSide": "bottom",
+      "toNode": "file-26",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-26",
+      "fromNode": "gist-25",
+      "fromSide": "right",
+      "toNode": "gist-26",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-27",
+      "fromNode": "gist-27",
+      "fromSide": "bottom",
+      "toNode": "file-27",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-27",
+      "fromNode": "gist-26",
+      "fromSide": "right",
+      "toNode": "gist-27",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-28",
+      "fromNode": "gist-28",
+      "fromSide": "bottom",
+      "toNode": "file-28",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-28",
+      "fromNode": "gist-27",
+      "fromSide": "bottom",
+      "toNode": "gist-28",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-29",
+      "fromNode": "gist-29",
+      "fromSide": "bottom",
+      "toNode": "file-29",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-29",
+      "fromNode": "gist-28",
+      "fromSide": "right",
+      "toNode": "gist-29",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-30",
+      "fromNode": "gist-30",
+      "fromSide": "bottom",
+      "toNode": "file-30",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-30",
+      "fromNode": "gist-29",
+      "fromSide": "right",
+      "toNode": "gist-30",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-31",
+      "fromNode": "gist-31",
+      "fromSide": "bottom",
+      "toNode": "file-31",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-31",
+      "fromNode": "gist-30",
+      "fromSide": "right",
+      "toNode": "gist-31",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-gistfile-32",
+      "fromNode": "gist-32",
+      "fromSide": "bottom",
+      "toNode": "file-32",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-32",
+      "fromNode": "gist-31",
+      "fromSide": "bottom",
+      "toNode": "gist-32",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-gistfile-33",
+      "fromNode": "gist-33",
+      "fromSide": "bottom",
+      "toNode": "file-33",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-33",
+      "fromNode": "gist-32",
+      "fromSide": "right",
+      "toNode": "gist-33",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-moc-first",
+      "fromNode": "guide-moc",
+      "fromSide": "top",
+      "toNode": "gist-0",
+      "toSide": "left"
+    }
+  ]
+}

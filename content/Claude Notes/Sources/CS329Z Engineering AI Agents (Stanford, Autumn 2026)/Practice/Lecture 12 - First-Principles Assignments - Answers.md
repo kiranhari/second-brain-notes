@@ -1,0 +1,58 @@
+---
+title: "Lecture 12 - First-Principles Assignments - Answers"
+tags: [practice, first-principles, answers, cs329z, lecture12]
+---
+
+# Lecture 12 — First-Principles Assignments — Answers
+
+See the assignments in [[Lecture 12 - First-Principles Assignments]]. Compare your own answers against these before reading the main note's "First-principles breakdown" section, if you haven't already.
+
+## Assignment 1 — The comparable-score claim
+
+1. **Plain restatement**: if you tell me a model's percentage score on a named benchmark, I can directly compare that number to any other report of the same benchmark.
+2. **One assumption**: that "Benchmark Z" fully specifies everything needed to reproduce the measurement — i.e., that the benchmark's name carries all the relevant information, with nothing else needed.
+3. **Ground truths needed**: a score would need to be a function of the model alone, with no other free inputs — no harness choice, no attempt-aggregation rule, no temperature, no budget. The lecture's entire evaluation-protocol section (11) establishes that none of this holds; a score is a function of the model *and* a whole bundle of protocol choices.
+4. **Rebuilt plainly**: "Model X scored Y% on Benchmark Z" supports a comparison only when the full evaluation protocol (harness, attempts, budget, temperature) is also specified and matches between the two things being compared. Without that, the benchmark's name is necessary but not sufficient information.
+5. **Boundary**: two labs reporting SWE-bench numbers, one using Claude Code with best-of-3 attempts and one using mini-SWE-agent single-shot, is a realistic failure case directly drawn from the lecture's own section 10 Q&A — the numbers are both real and accurate, and still not comparable without more information.
+
+**Claude's own first-principles breakdown found**: the direct textual evidence that Yang frames the "ultimately up to the benchmark designer" answer (section 10) as itself evidence that harness choice is a known, accepted source of score variance within the field, not a hypothetical edge case — if your answer treated this as a theoretical worry rather than documented current practice (swebench.com and tbench.ai's own multi-harness leaderboards), that's worth adding.
+
+## Assignment 2 — Harder is better
+
+1. **Plain restatement**: increasing a benchmark's difficulty is always an improvement to the benchmark.
+2. **One assumption**: that difficulty and the other six properties (especially realism) move together, rather than being separable axes you have to defend independently.
+3. **Ground truths needed**: for this to hold generally, every way of making a task harder would have to also preserve or increase how representative it is of real-world capability demand — i.e., there would need to be no such thing as "artificial difficulty."
+4. **Rebuilt plainly**: the lecture's own 200-GitHub-issues-squashed-into-one-environment example is strictly harder by any objective measure, and Yang explicitly does not claim it's more realistic — "I don't know. You can decide." Difficulty and realism are independent axes that can be pumped separately; a benchmark author has to defend both, not assume one implies the other. Yang's self-applied critique of CodeClash (battle-snake competitions being hard and discriminative via Elo, but of questionable real-world relevance — "why do I care...? Who cares?") is the clearest first-person admission in the lecture that this tradeoff is real, even in work the instructor is personally invested in.
+5. **Boundary**: a team chasing a harder version of an eval by adding irrelevant complexity (e.g., requiring an agent to also solve an unrelated puzzle alongside the real task, purely to depress scores and look more "rigorous") would be making exactly the mistake this claim, taken literally, encourages — producing a benchmark that's harder but worse, per Exercise 3's own worked example.
+
+**Claude's own first-principles breakdown found**: the specific, quotable detail that Yang applies this critique to his *own* authored benchmark (CodeClash) rather than only to other people's work — if your answer only cited the hypothetical 200-issues example and not Yang's self-critique, that additional layer (a benchmark author willing to flag his own work's realism gap) is worth noting as the stronger piece of evidence.
+
+## Assignment 3 — Durability as a solved problem
+
+1. **Plain restatement**: adopting any one of the three named durability tactics permanently immunizes a benchmark against contamination.
+2. **One assumption**: that privacy, freshness, and recency are each permanent properties rather than properties that erode with time and actor effort.
+3. **Ground truths needed**: for this to be accurate, private data would need to never leak or be transferable via domain-level learning, freshly authored tasks would need to never be publicly released (or never be learned from once released), and live indices would need to be unscrapeable by anyone else — none of which the lecture claims to be true.
+4. **Rebuilt plainly, per strategy**: private test splits (SWE-bench Pro) can still leak indirectly via a competitor training heavily on the *public* split's domain/style, inflating private-split performance without direct access. Freshly authored tasks (DeepSWE) are uncontaminated only until public release, at which point they're exactly as contaminable as crawled data — Yang's own words: "then people hill-climb the heck out of it. And then it [gets] contaminated as well." Live refreshed indices (SWE-rebench, LiveCodeBench) are public by construction, so they only hold up against actors who can't keep pace with continuous re-scraping and re-training — resource-rich actors in principle still can.
+5. **Boundary**: the lecture's own framing ("delays contamination rather than ending it") suggests none of the three, as described in the lecture, are claimed to be genuinely permanent — there isn't a version among the three the lecture itself presents as a permanent fix; a genuinely permanent solution would require either a task space too large to ever be exhausted by scraping/training (not demonstrated for any of these three) or a fundamentally different verification approach not covered in this lecture.
+
+**Claude's own first-principles breakdown found**: the explicit, lecture-stated general principle ("each delays contamination rather than ending it," repeated from the lecture's own framing used for the Q&A description) as the direct textual anchor — if your answer treated any one strategy as a solved problem rather than connecting it back to this general admission, revisit that.
+
+## Assignment 4 — Harness-independence
+
+1. **Plain restatement**: a model has one true, fixed capability score on a benchmark, and the choice of harness is just a measurement detail that doesn't change what's actually being measured.
+2. **One assumption**: that a model's capability can be meaningfully separated from the tools, action space, and scaffolding through which it expresses that capability — i.e., that "capability" is a property of the model alone, independent of its interface to the task.
+3. **Ground truths needed**: for this to hold, different harnesses would need to be functionally equivalent conduits that never bottleneck or enhance what the model can actually do — e.g., a harness lacking a file-reading tool would need to not actually prevent the model from accomplishing tasks that require reading files.
+4. **Rebuilt plainly**: the lecture's own mini-SWE-agent example (single tool call, no file-reading tool, no complex loop) directly contradicts this — a model paired with a harness that structurally cannot do certain actions will score lower regardless of the model's "raw" capability, and a model paired with a richer harness (Claude Code, OpenCode) can access capabilities (file browsing, multi-step planning, persistent state) the minimal harness never allows it to express at all. The benchmark doesn't measure the model in isolation; it measures the model-harness *pair*.
+5. **Boundary**: something closer to harness-independent could be approximated by running the same model across a deliberately diverse set of harnesses and reporting the full distribution of scores (not just one number) — this doesn't fully isolate "pure capability," but it at least exposes how harness-sensitive a model is, which is itself a meaningful, reportable property (and arguably closer to what section 11's "configurations that aren't held constant... constitute your ablations" is gesturing at).
+
+**Claude's own first-principles breakdown found**: the direct quote Yang gives distinguishing mini-SWE-agent's structural limitations ("no complex loops... no file reading tool... no whatever") from richer scaffolds — if your answer discussed harness effects only in the abstract rather than citing this specific structural (not just quantitative) difference, that's a concrete detail worth adding.
+
+## Assignment 5 — Elo benchmarks as the inevitable endpoint
+
+1. **Plain restatement**: static, ground-truth-graded benchmarks are a temporary phase that competitive/relative benchmarks will fully replace as capability rises.
+2. **One assumption**: that every task domain eventually hits the same "humans can no longer author a task the model fails" ceiling that motivates the shift to competitive grading.
+3. **Ground truths needed**: this would require every domain to be the kind where human-authored difficulty is the binding constraint on benchmark usefulness — true for some domains (competitive coding, possibly some reasoning exams) but not obviously true for domains where correctness has an objective, checkable answer regardless of model capability (e.g., "does this patch make the failing test pass" has a yes/no answer no matter how capable models get).
+4. **Rebuilt plainly**: the exam-benchmark lineage (section 3) shows the field's actual historical response to saturation was generational replacement with harder static benchmarks (grade-school math -> AMC -> AIME -> GPQA -> Humanity's Last Exam) for a long stretch before Yang raises Elo-style grading as a *possible future* direction, explicitly phrased as a question ("does competition eventually become the more de facto way...?") rather than a settled claim. SWE-bench's own generational pattern (section 14) is also static-benchmark replacement (Verified -> Pro -> DeepSWE), not a shift to competitive grading — suggesting the field's actual default response to saturation, even in Yang's own flagship benchmark, has so far been "build a harder static benchmark," with competitive framing (CodeClash) as one additional tool, not a full replacement.
+5. **Boundary**: domains with an objective, checkable ground truth that doesn't depend on relative comparison (e.g., "did the patch make the test pass," "is this proof valid") have no real need for competitive grading even at superhuman capability levels, since the pass/fail check remains meaningful regardless of how good models get — static grading's usefulness there depends on task *novelty* (addressed by durability strategies, assignment 3) rather than on needing competitive framing at all.
+
+**Claude's own first-principles breakdown found**: Yang's own careful hedging language ("does competition eventually kind of become the more de facto way...?" — posed as an open question, not an assertion) as the textual signal that the lecture itself does not claim this is an inevitable endpoint — if your answer treated this as the lecture's settled prediction rather than an open question Yang raises, that's a distinction worth sharpening.

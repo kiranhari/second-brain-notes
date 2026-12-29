@@ -1,0 +1,27 @@
+---
+title: "Chapter 8 - Exercises - Answers"
+chapter: 8
+tags: [practice, exercises, answers, sources/system-design-interview-vol2, chapter/8]
+---
+
+Questions: [[Chapter 8 - Exercises]].
+
+**1.** 1 billion users × 40 received emails/day × 365 days × 50KB metadata ≈ 730 PB/year of metadata alone, plus 1 billion × 40/day × 365 × 20% (have an attachment) × 500KB ≈ 1,460 PB/year for attachments. These numbers, dwarfing anything in earlier chapters, directly motivate choosing a storage-first, I/O-minimizing database strategy (and splitting attachments into a separate object store) before any other design decision is made.
+
+**2.** Relational databases are optimized for small row/column sizes, but emails routinely exceed 100KB with HTML — and while `BLOB` columns can technically store large data, searching over unstructured blob content isn't efficient, so MySQL/PostgreSQL are rejected. Plain S3-only storage is rejected because it can't efficiently support operational features like marking read/unread, keyword search, or threading. The chapter instead lists required characteristics for a custom-built store: single-digit-MB column values, strong consistency, designed to minimize disk I/O, high availability/fault tolerance, and easy incremental backups.
+
+**3.** Two denormalized tables: `read_emails` and `unread_emails`, both keyed by `(user_id, folder_id)` partition key with an `email_id` (TIMEUUID) clustering key for chronological order. A naive single `emails_by_folder` table with an `is_read` column isn't sufficient because NoSQL databases generally only support efficient queries on partition/clustering keys, and `is_read` is neither — querying by it would require fetching the whole folder and filtering in application code, which is fine for a small service but doesn't scale to Gmail-sized mailboxes.
+
+**4.** When a sender and recipient share the same domain, the web server detects this during validation and writes the email directly to storage, cache, and the object store — skipping the outgoing queue, SMTP outgoing workers, and the external SMTP relay step entirely, since there's no need to hand the mail off to a different provider's mail server.
+
+**5.** Every send, receive, or delete event requires reindexing, but an actual search query only runs when the user clicks "search" — so writes (reindexing triggers) vastly outnumber reads (search queries) for a typical mailbox. This favors a write-optimized index structure: Elasticsearch handles this reasonably but at the cost of running two systems; a custom engine built on an LSM tree is chosen specifically because LSM trees are optimized for sequential, write-heavy ingestion (new data buffered in memory, periodically merged to disk), directly matching the access pattern.
+
+**6.** Kafka decouples the services that trigger a reindex (send/receive/delete events) from the services that actually perform reindexing, letting reindexing work be processed asynchronously and independently scaled. It's handled asynchronously because a search request is the only part of the search feature that's synchronous from the user's point of view — none of send/receive/delete needs to wait for search-index updates to complete before returning to the client.
+
+**7.** Hard bounce: the email is permanently rejected because the recipient's address is invalid. Soft bounce: delivery fails due to a temporary condition (e.g., the recipient's server is too busy). Complaint: the recipient explicitly reports the email as spam. They're handled with separate queues so each category can be triaged and acted on independently — e.g., hard bounces should probably remove/flag the address quickly, while complaints should trigger a reputation/spam investigation, and conflating them would blur these very different response actions.
+
+**8.** A new mail server starts with no sending history/reputation, and most major providers default to distrusting unfamiliar senders, especially since over 50% of all email sent is spam. Mitigations: dedicated IP addresses (vs. shared, unknown-reputation ranges); classifying different email categories (marketing vs. transactional) onto separate sending IPs so one bad category doesn't poison another's reputation; a gradual IP warm-up period (2–6 weeks per Amazon SES guidance) before sending at full volume; and banning spammers quickly to avoid reputation damage.
+
+**9.** A single primary per mailbox guarantees correctness — all writes to one mailbox are serialized through one authoritative node, preventing the kind of split-brain conflicting writes that could occur if two primaries accepted writes to the same mailbox during a partition. What's given up: availability for that specific mailbox during a failover — the mailbox is simply inaccessible (sync/update paused) until failover completes, rather than staying available at the risk of data conflicts.
+
+**10.** Elasticsearch: scalable to some extent; adds system complexity (two systems to maintain — datastore + Elasticsearch); creates a data-consistency challenge (two copies of data to keep in sync); no risk of unrecoverable data loss (the index can always be rebuilt from primary storage); easier development effort (quick to integrate, though a dedicated team may be needed at huge scale). Custom search engine: easier to scale since it's purpose-built for the email use case; lower system complexity (one system); simpler data consistency (a single copy of data); also no unrecoverable data-loss risk; but requires significant engineering effort to build and maintain.

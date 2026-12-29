@@ -1,0 +1,49 @@
+# Worked example reproduced from Chapter 2 of "Kafka for Architects" (Katya Gorshkova).
+# This is the book's own Customer 360 ODS proof-of-concept, combining every
+# incremental AsyncAPI listing shown across sections 2.2.4, 2.3.3, 2.4.2, 2.4.7 and 2.5.4
+# into one final, consistent spec. Validate with: npx @asyncapi/cli validate Ch2-asyncapi-customer360.yaml
+asyncapi: 3.0.0
+info:
+  title: Customer 360 Project
+  version: 1.0.0
+  description: >
+    This project aims to aggregate data from various sources, providing a
+    comprehensive view of customer information.
+channels:
+  customerProfile:
+    description: Storing and distributing profile information of customers.
+    address: CUSTOMER_PROFILES
+    messages:
+      profile:
+        bindings:
+          kafka:
+            key:
+              type: string
+              description: identifier of the customer
+    bindings:
+      kafka:
+        partitions: 9      # starting-point guess (section 2.2.4), tuned later
+        replicas: 3        # replication factor (section 2.3.3): tolerates 2 broker failures
+        topicConfiguration:
+          cleanup.policy: ["compact"]   # compacted: only latest profile per customer matters (section 2.5.4)
+          retention.ms: 432000000       # 5 days, time-based (section 2.4.7)
+          min.insync.replicas: 2        # section 2.3.3: at least 2 replicas must ack a write
+  transactions:
+    description: Information about customer transactions.
+    address: TRANSACTIONS
+    messages:
+      transaction:
+        bindings:
+          kafka:
+            key:
+              type: string
+              description: transaction ID — doesn't need ordering, but spreads load across partitions
+    bindings:
+      kafka:
+        partitions: 9
+        replicas: 3
+        topicConfiguration:
+          # no cleanup.policy override here: TRANSACTIONS stays a plain streaming topic
+          # (naturally immutable event stream — compaction doesn't fit, section 2.5.4)
+          retention.ms: 432000000
+          min.insync.replicas: 2

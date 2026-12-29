@@ -1,0 +1,19 @@
+---
+title: "Chapter 2.2 — Exercises — Answers"
+tags: [book-notes, algorithms, exercises, answers]
+---
+
+# Chapter 2.2 — Exercises — Answers
+Questions: [[Chapter 2.2 - Exercises]]
+
+1. **Merge trace.** Merging sorted `A E Q S U Y` (i-pointer) with sorted `E I N O S T` (j-pointer): compare A vs E → take A; E vs E → take left E (ties favor the left half, which is what makes mergesort stable); Q vs E → take E; Q vs I → take I; Q vs N → take N; Q vs O → take O; Q vs S → take Q; S vs S → take left S; U vs S → take S; U vs T → take T; U vs (j exhausted) → take U; Y vs (j exhausted) → take Y. Result: `A E E I N O Q S S T U Y`.
+
+2. **Subarray sizes for N=11.** Top-down: splits recursively by `mid = lo+(hi-lo)/2`, giving merges of sizes 1+1, 1+1(or 2+1 depending on parity), ... down to a final top-level merge of roughly 5+6 or 6+5. Bottom-up: always does full passes of size 1, then 2, then 4, then the final odd-sized pass (since 11 isn't a power of 2, the last merge on each pass is smaller) — size-8 merged with size-3 at the top level. They first differ because bottom-up's grouping boundaries are rigidly determined by `sz` doubling from a fixed start, while top-down's are determined by where the recursive midpoint computation happens to fall — for non-power-of-2 N these don't line up (per Exercise 2.2.5, explicitly flagged by the book as differing for non-power-of-2 lengths).
+
+3. **Monotonicity of C(N).** Informally: C(N+1) must do everything C(N) does (sorting the same N items, plus incorporating one more), and the one additional item can only ever add compares (it must be merged in somewhere, which costs at least one more comparison in the worst case), never remove the need for comparisons the smaller instance already required — so C(N+1) > C(N) for all N > 0. This matches the pattern used to prove Proposition F's recurrence: C(N) is built from sorting (strictly) smaller pieces, so it cannot decrease as N grows.
+
+4. **Why skipping merge() gives linear time on sorted input.** All the recursive `sort()` calls still execute (so the call tree is unchanged, still `O(log N)` deep), but each one is O(1) work once you skip the actual `merge()` — because on an already-sorted array, `a[mid] <= a[mid+1]` is always true, so every single merge call becomes a no-op check instead of an O(subarray size) merge. Total work becomes proportional to the number of recursive calls (which is `O(N)`, since there are `O(N)` nodes in the recursion tree total, each doing O(1) work) rather than the O(N log N) that real merges would cost.
+
+5. **Lower bound for 10 items.** By Proposition I's compare-tree argument: sorting 10 distinct items requires distinguishing among `10! = 3,628,800` possible orderings; a compare tree of height h can have at most `2^h` leaves; so you need `2^h ≥ 3,628,800`, i.e. `h ≥ log₂(3,628,800) ≈ 21.8`, so `h ≥ 22` (since h must be an integer). No compare-based algorithm — no matter how cleverly designed — can guarantee fewer than 22 compares in the worst case for 10 items, because fewer than 22 compares would mean fewer than `2^22` reachable leaves, which is insufficient to uniquely identify all 3,628,800 possible input orderings.
+
+6. **Why bottom-up for linked lists.** Bottom-up mergesort's structure (merge adjacent size-1 sublists, then size-2, then size-4, ...) only ever needs to walk forward through a list and relink pointers — it never needs to jump to an arbitrary middle index the way top-down's `mid = lo + (hi-lo)/2` computation does, nor does it need the O(1) random-access indexing that an in-place partitioning scheme (like quicksort's) fundamentally depends on. A linked list supports sequential traversal cheaply but arbitrary-index access only in O(N) time, so any algorithm requiring repeated "jump to the middle" operations is a poor fit, while bottom-up's "merge adjacent pairs, growing by doubling" structure maps directly onto sequential list traversal with no such requirement.

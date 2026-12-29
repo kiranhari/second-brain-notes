@@ -1,0 +1,830 @@
+{
+  "nodes": [
+    {
+      "id": "group-lectures",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 2600,
+      "height": 2380,
+      "label": "Lectures at a glance"
+    },
+    {
+      "id": "gist-L1",
+      "type": "text",
+      "x": 60,
+      "y": 140,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 1 \u2014 Relational Model & Algebra\n\n**Takeaway:** Sets of tuples manipulated by a small declarative algebra beat \"navigate the structure yourself\" systems \u2014 a 1974 debate this course still runs on.\n\n- Relation/tuple/attribute = row/column vocabulary used every lecture after this\n- \u03c3 (select) / \u03c0 (project) / \u22c8 (join) / \u00d7 (product) are the core operators\n- Data independence: logical schema insulated from physical storage\n- Query-plan ordering (filter before join) can change cost by orders of magnitude"
+    },
+    {
+      "id": "file-L1",
+      "type": "file",
+      "x": 60,
+      "y": 460,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 1 - Relational Model and Algebra.md"
+    },
+    {
+      "id": "gist-L2",
+      "type": "text",
+      "x": 560,
+      "y": 140,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 2 \u2014 Modern SQL\n\n**Takeaway:** SQL-92 is the portable floor; every vendor diverges above it (strings, dates, concat), and modern SQL (CTEs, window functions, LATERAL) packs more logic into one declarative query.\n\n- Bag semantics: SQL allows duplicates, unlike the relational model's sets\n- Logical eval order: FROM\u2192WHERE\u2192GROUP BY\u2192HAVING\u2192SELECT\u2192ORDER BY\u2192LIMIT\n- CTEs and window functions let you avoid round-tripping to the app layer\n- dbt turns raw SQL into version-controlled, tested, lineage-tracked pipelines"
+    },
+    {
+      "id": "file-L2",
+      "type": "file",
+      "x": 560,
+      "y": 460,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 2 - Modern SQL.md"
+    },
+    {
+      "id": "gist-L3",
+      "type": "text",
+      "x": 1060,
+      "y": 140,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 3 \u2014 Storage: Files, Pages, Tuples\n\n**Takeaway:** Disks hold fixed-size pages of byte-array tuples addressed by (page, slot); slotted pages and record IDs exist purely to move/resize tuples cheaply.\n\n- Slotted page: slot array and tuple data grow toward each other\n- Record ID (RID) = (page ID, slot number), not safe to persist in app code\n- Sequential I/O is far cheaper than random I/O \u2014 the dominant design driver\n- Overflow pages + German strings handle oversized attribute values"
+    },
+    {
+      "id": "file-L3",
+      "type": "file",
+      "x": 1060,
+      "y": 460,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 3 - Database Storage Files Pages Tuples.md"
+    },
+    {
+      "id": "gist-L4",
+      "type": "text",
+      "x": 1560,
+      "y": 140,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 4 \u2014 Memory Management & Buffer Pools\n\n**Takeaway:** A DBMS manages its own buffer pool, eviction policy, and I/O scheduling rather than delegate to the OS, because the OS doesn't know what the database knows.\n\n- Buffer pool = fixed frames; page table maps page ID \u2192 frame + pin count\n- Latch (physical correctness) vs. lock (logical correctness) \u2014 foundational vocabulary\n- Clock / LRU-K / ARC: cheap-approx vs. recency+frequency vs. self-tuning eviction\n- mmap is a DBMS anti-pattern: the OS page cache can't know what the DB knows"
+    },
+    {
+      "id": "file-L4",
+      "type": "file",
+      "x": 1560,
+      "y": 460,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 4 - Memory Management and Buffer Pools.md"
+    },
+    {
+      "id": "gist-L5",
+      "type": "text",
+      "x": 2060,
+      "y": 140,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 5 \u2014 Log-Structured Storage\n\n**Takeaway:** LSM trees trade in-place updates for sequential appends: buffer writes in a mem-table, flush to immutable SS-tables, and pay an unavoidable compaction tax.\n\n- Mem-table (volatile, sorted) flushes to immutable on-disk SS-tables\n- Leveled compaction optimizes reads; universal compaction optimizes writes\n- Write/read/space amplification is the tax you tune, never eliminate\n- RocksDB's first fork change was ripping out mmap() \u2014 confirms Lecture 4's warning"
+    },
+    {
+      "id": "file-L5",
+      "type": "file",
+      "x": 2060,
+      "y": 460,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 5 - Log-Structured Database Storage.md"
+    },
+    {
+      "id": "gist-L6",
+      "type": "text",
+      "x": 60,
+      "y": 580,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 6 \u2014 Column-Store Databases\n\n**Takeaway:** Column-by-column layout (almost always the PAX hybrid underneath) lets analytical queries pay I/O only for touched columns, and enables far more aggressive compression.\n\n- PAX: row-group partition, column-organize within each group \u2014 ~99% of real \"column stores\"\n- RLE, bit-packing, bitmap, delta, and dictionary encoding all exploit column-domain uniformity\n- No column store beats a row store on point queries, and vice versa for scans\n- Compression here means \"query runs directly on smaller, denser data,\" not just saved disk space"
+    },
+    {
+      "id": "file-L6",
+      "type": "file",
+      "x": 60,
+      "y": 900,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 6 - Column-Store Databases.md"
+    },
+    {
+      "id": "gist-L7",
+      "type": "text",
+      "x": 560,
+      "y": 580,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 7 \u2014 Database Hash Tables\n\n**Takeaway:** A hash table is three independent, swappable choices \u2014 hash function, collision scheme, storage layout \u2014 and databases favor the scheme with the best constants, not the best Big-O.\n\n- Linear probing beats cuckoo hashing in practice despite worse worst-case guarantees\n- Static (linear probe, cuckoo) vs. dynamic (chained, extendible, linear) hashing\n- Tombstones mark logical deletion; a pattern reused in LSM trees and B+Trees\n- xxHash3 is the current default production hash function for data systems"
+    },
+    {
+      "id": "file-L7",
+      "type": "file",
+      "x": 560,
+      "y": 900,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 7 - Database Hash Tables.md"
+    },
+    {
+      "id": "gist-L8",
+      "type": "text",
+      "x": 1060,
+      "y": 580,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 8 \u2014 B+Trees\n\n**Takeaway:** A B+Tree is scaffolding over a sorted linked list of leaf pages \u2014 every design choice turns random I/O into sequential I/O and bounds splits/merges to when strictly necessary.\n\n- Values live only in leaves (vs. classic B-Trees) \u2014 enables sequential range scans\n- Split on overflow, steal or merge on underflow, with a half-full invariant\n- Sibling pointers (B-link tree) enable leaf-level sequential scans\n- \"Overflow across, never down\" is the correct way to handle duplicate keys"
+    },
+    {
+      "id": "file-L8",
+      "type": "file",
+      "x": 1060,
+      "y": 900,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 8 - B+Trees.md"
+    },
+    {
+      "id": "gist-L9",
+      "type": "text",
+      "x": 1560,
+      "y": 580,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 9 \u2014 Vector/Inverted Indexes, Skip Lists, Bloom Filters\n\n**Takeaway:** A buffet of auxiliary structures \u2014 bloom filters, skip lists, tries, inverted and vector indexes \u2014 all trade exactness or determinism for speed/space a strict B+Tree can't offer.\n\n- Bloom filter: no false negatives, tunable false positives, no delete (counting variant fixes that)\n- Skip list's coin-flip towers are the direct ancestor of HNSW's layered graph\n- Inverted index (keyword/fuzzy match) vs. vector index (semantic similarity) \u2014 not interchangeable\n- Index gives exact location; filter only answers probabilistic set membership"
+    },
+    {
+      "id": "file-L9",
+      "type": "file",
+      "x": 1560,
+      "y": 900,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 9 - Vector Indexes Inverted Indexes Skip Lists and Bloom Filters.md"
+    },
+    {
+      "id": "gist-L10",
+      "type": "text",
+      "x": 2060,
+      "y": 580,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 10 \u2014 Latching in Data Structures\n\n**Takeaway:** Latches are cheap, short-lived, in-memory primitives protecting physical correctness \u2014 latch crabbing lets many threads walk the same B+Tree concurrently without following a pointer into garbage.\n\n- Latch (physical correctness, no deadlock detector) vs. lock (logical, transactional)\n- Latch crabbing: hold parent+child, release ancestors once the current node is \"safe\"\n- Safe node: provably can't propagate a structural change upward for this operation\n- No-wait policy: abort and retry from root rather than block indefinitely (avoids deadlock)"
+    },
+    {
+      "id": "file-L10",
+      "type": "file",
+      "x": 2060,
+      "y": 900,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 10 - Latching in Data Structures.md"
+    },
+    {
+      "id": "gist-L11",
+      "type": "text",
+      "x": 60,
+      "y": 1020,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 11 \u2014 Sorting & Aggregation Algorithms\n\n**Takeaway:** When data exceeds memory, sorting and aggregation both become the same divide-and-conquer trick: split into memory-sized pieces, process, then recombine.\n\n- External merge sort: 1 + \u2308log\u2082 N\u2309 passes, each costing 2N I/Os\n- K-way merge (K \u2264 B\u22121) cuts total passes versus plain 2-way merge\n- Sort-based aggregation piggybacks GROUP BY on an existing sort\n- Hash-based aggregation partitions by hash, then aggregates per partition"
+    },
+    {
+      "id": "file-L11",
+      "type": "file",
+      "x": 60,
+      "y": 1340,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 11 - Sorting and Aggregation Algorithms.md"
+    },
+    {
+      "id": "gist-L12",
+      "type": "text",
+      "x": 560,
+      "y": 1020,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 12 \u2014 Hash, Sort-Merge & Nested Loop Joins\n\n**Takeaway:** There are only three ways to join two tables \u2014 nested loops, sorting, or hashing \u2014 and hash join wins by default unless the data is already sorted or an index exists.\n\n- I/O-only cost model: computation and network cost are deliberately ignored\n- Grace (partitioned) hash join partitions both tables by hash into memory-sized buckets\n- Hybrid hash join keeps one hot/small partition resident while others spill\n- Decision rule: hash join by default; sort-merge if sortedness is already needed; index nested loop if an index exists"
+    },
+    {
+      "id": "file-L12",
+      "type": "file",
+      "x": 560,
+      "y": 1340,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 12 - Hash Joins Sort-Merge Joins and Nested Loop Join Algorithms.md"
+    },
+    {
+      "id": "gist-L13",
+      "type": "text",
+      "x": 1060,
+      "y": 1020,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 13 \u2014 Query Execution, Part 1\n\n**Takeaway:** A query plan executes along two orthogonal axes \u2014 how much data moves per call, and which direction control flows \u2014 and OLTP vs. OLAP systems pick very different points on both.\n\n- Iterator/Volcano (per-tuple) vs. vectorized (batch) vs. materialization (all-at-once)\n- Pull-based (root-driven next()) vs. push-based (scheduler-driven bottom-up)\n- Zone maps (SMA) let a scan skip whole blocks that provably can't match\n- The Halloween problem: a scan re-modifies the same logical tuple after it's moved"
+    },
+    {
+      "id": "file-L13",
+      "type": "file",
+      "x": 1060,
+      "y": 1340,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 13 - Query Execution Part 1.md"
+    },
+    {
+      "id": "gist-L14",
+      "type": "text",
+      "x": 1560,
+      "y": 1020,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 14 \u2014 Parallel Query Engine Architectures\n\n**Takeaway:** A parallel engine fans the same declarative plan out across processes/threads, within a query or across queries, and SpiralDB's talk shows the same ideas re-implemented for each new hardware era.\n\n- Process-per-worker (Postgres postmaster) vs. thread-per-worker (modern default)\n- Intra-operator (\"horizontal\") parallelism is the common case; inter-operator pipelines results\n- Exchange operator (gather/distribute/repartition) has no relational-algebra counterpart\n- \"No new ideas under the sun in databases, but the hardware changes a lot\" \u2014 Will Manning"
+    },
+    {
+      "id": "file-L14",
+      "type": "file",
+      "x": 1560,
+      "y": 1340,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 14 - Parallel Query Engine Architectures.md"
+    },
+    {
+      "id": "gist-L15",
+      "type": "text",
+      "x": 2060,
+      "y": 1020,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 15 \u2014 Query Optimizers, Part 1\n\n**Takeaway:** A query optimizer is a search problem: apply always-correct heuristic rewrites first (pushdown), then cost-based search for genuinely NP-hard decisions like join ordering.\n\n- Predicate/projection pushdown are always correct and always cheaper \u2014 need no cost model\n- SARGable predicates match what an available index can directly serve\n- System R's bottom-up dynamic programming vs. Cascades' top-down search\n- Six incremental rule applications compounded into a 54,000x I/O reduction in the worked example"
+    },
+    {
+      "id": "file-L15",
+      "type": "file",
+      "x": 2060,
+      "y": 1340,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 15 - Database Query Optimizers Part 1.md"
+    },
+    {
+      "id": "gist-L16",
+      "type": "text",
+      "x": 60,
+      "y": 1460,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 16 \u2014 Query Optimization, Part 2\n\n**Takeaway:** Every cost model rests on two knowingly-false assumptions \u2014 uniformity and independence \u2014 whose errors compound multiplicatively as join count grows, with no production system solving this yet.\n\n- Histograms (equi-width, equi-depth, N-biased) approximate a column's value distribution\n- Join cardinality formula: (N_R \u00d7 N_S) / max(V(A,R), V(A,S))\n- A 2015 benchmark showed every major production DB systematically underestimates cardinality\n- Postgres's geqo_threshold silently swaps DP for a genetic algorithm past 13 tables"
+    },
+    {
+      "id": "file-L16",
+      "type": "file",
+      "x": 60,
+      "y": 1780,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 16 - Query Optimization Part 2.md"
+    },
+    {
+      "id": "gist-L17",
+      "type": "text",
+      "x": 560,
+      "y": 1460,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 17 \u2014 Concurrency Control Theory\n\n**Takeaway:** A schedule is correct exactly when equivalent to some serial order; conflict serializability is checked mechanically via a precedence-graph cycle test.\n\n- ACID: Atomicity, Consistency, Isolation, Durability\n- Dirty read / unrepeatable read / lost update / phantom read \u2014 the four named anomalies\n- Conflict serializability (checkable) vs. view serializability (more general, impractical)\n- Pessimistic (block proactively) vs. optimistic (detect at commit) protocol families"
+    },
+    {
+      "id": "file-L17",
+      "type": "file",
+      "x": 560,
+      "y": 1780,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 17 - Concurrency Control Theory.md"
+    },
+    {
+      "id": "gist-L18",
+      "type": "text",
+      "x": 1060,
+      "y": 1460,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 18 \u2014 Two-Phase Locking\n\n**Takeaway:** Strong strict 2PL guarantees conflict-serializable, cascade-free schedules via a growing (acquire-only) phase then a shrinking phase deferred entirely to commit.\n\n- Basic 2PL allows cascading aborts; strong strict 2PL (real systems) doesn't\n- Waits-for graph + victim selection (detection) vs. Wait-Die/Wound-Wait (prevention)\n- Intention locks (IS/IX/SIX) make billions of row-level locks tractable via a hierarchy\n- Consistent lock-ordering discipline alone eliminates deadlocks in production, for free"
+    },
+    {
+      "id": "file-L18",
+      "type": "file",
+      "x": 1060,
+      "y": 1780,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 18 - Transactions with Two-Phase Locking.md"
+    },
+    {
+      "id": "gist-L19",
+      "type": "text",
+      "x": 1560,
+      "y": 1460,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 19 \u2014 Timestamp Ordering & OCC\n\n**Takeaway:** Timestamp ordering and OCC flip 2PL's pessimism around: let transactions run freely, and only punish them, after the fact, for arriving too late.\n\n- W-TS(X)/R-TS(X) metadata enforce ordering without locks; Thomas Write Rule ignores stale writes\n- OCC: private workspace (read phase) \u2192 validate (assign timestamp) \u2192 write phase\n- Phantom reads break both 2PL and OCC identically \u2014 you can't lock what doesn't exist yet\n- None of the top four relational databases default to a true serializable isolation level"
+    },
+    {
+      "id": "file-L19",
+      "type": "file",
+      "x": 1560,
+      "y": 1780,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 19 - Timestamp Ordering Concurrency Control.md"
+    },
+    {
+      "id": "gist-L20",
+      "type": "text",
+      "x": 2060,
+      "y": 1460,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 20 \u2014 MVCC\n\n**Takeaway:** MVCC keeps multiple tagged physical versions of each tuple so readers never block writers and vice versa \u2014 at the cost of GC, version storage, and a new anomaly: write skew.\n\n- Begin/end timestamp ranges determine which version a transaction can see\n- Append-only (Postgres) vs. time-travel (SQL Server) vs. delta (MySQL/Oracle, best) storage\n- Write skew: individually-valid concurrent writes combine into a result no serial order permits\n- MVCC is orthogonal to 2PL/OCC/T-O \u2014 a versioning layer, not a competing protocol"
+    },
+    {
+      "id": "file-L20",
+      "type": "file",
+      "x": 2060,
+      "y": 1780,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 20 - MVCC Multi-Version Concurrency Control.md"
+    },
+    {
+      "id": "gist-L21",
+      "type": "text",
+      "x": 60,
+      "y": 1900,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 21 \u2014 WAL & Shadow Paging\n\n**Takeaway:** Durability's one hard rule: the log record must hit disk before the data page it describes \u2014 real systems implement this as WAL with steal/no-force, not shadow paging.\n\n- Shadow paging: copy-on-write pages + atomic master-pointer flip on commit (LMDB)\n- Steal+no-force is fastest at runtime but needs both undo and redo on recovery\n- Physiological logging (page+slot+description) is what Postgres/InnoDB actually use\n- Group commit batches many transactions' flushes into one periodic fsync"
+    },
+    {
+      "id": "file-L21",
+      "type": "file",
+      "x": 60,
+      "y": 2220,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 21 - Write-Ahead Logging and Shadow Paging.md"
+    },
+    {
+      "id": "gist-L22",
+      "type": "text",
+      "x": 560,
+      "y": 1900,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 22 \u2014 Crash Recovery (ARIES)\n\n**Takeaway:** ARIES recovers in exactly three ordered passes \u2014 analysis, redo everything, undo only the losers \u2014 logging every undo as a CLR so a second crash mid-recovery is itself safely recoverable.\n\n- pageLSN / flushedLSN / recLSN / lastLSN track per-page and per-transaction log positions\n- \"Repeat history\": redo every logged change unconditionally, even ones later undone\n- Fuzzy checkpoints (ATT + DPT snapshots) bound recovery time without stopping the world\n- ClickHouse's sparse index is 1000x smaller by giving up fine-grained point lookups"
+    },
+    {
+      "id": "file-L22",
+      "type": "file",
+      "x": 560,
+      "y": 2220,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 22 - Database Crash Recovery.md"
+    },
+    {
+      "id": "gist-L23",
+      "type": "text",
+      "x": 1060,
+      "y": 1900,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 23 \u2014 Distributed Databases, Part 1\n\n**Takeaway:** A distributed database is the same single-node architecture split across machines that must talk over a slow, unreliable network \u2014 partitioning and replication answer \"where does data live.\"\n\n- Shared-nothing (own disk, best perf) vs. shared-disk (shared storage, easy scale-out)\n- Hash partitioning: great for equality lookups, bad for range queries and resizing\n- Consistent/rendezvous hashing minimizes data movement when nodes change\n- Synchronous vs. asynchronous replication is the same tension CAP formalizes next lecture"
+    },
+    {
+      "id": "file-L23",
+      "type": "file",
+      "x": 1060,
+      "y": 2220,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 23 - Distributed Databases Part 1.md"
+    },
+    {
+      "id": "gist-L24",
+      "type": "text",
+      "x": 1560,
+      "y": 1900,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 24 \u2014 Distributed Databases, Part 2\n\n**Takeaway:** Distributed transactions need an atomic commit protocol (2PC, or consensus via Paxos/Raft), and CAP/PACELC make consistency-availability-latency trade-offs unavoidable at scale.\n\n- 2PC is a degenerate (unanimous, N=all) special case of majority-quorum Paxos\n- Raft is Multi-Paxos reformulated to be simplified and more understandable\n- PACELC adds a latency-consistency trade-off that exists even without a partition\n- Shuffle join's network phase, not the join logic, is usually the real bottleneck"
+    },
+    {
+      "id": "file-L24",
+      "type": "file",
+      "x": 1560,
+      "y": 2220,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 24 - Distributed Databases Part 2.md"
+    },
+    {
+      "id": "gist-L25",
+      "type": "text",
+      "x": 2060,
+      "y": 1900,
+      "width": 420,
+      "height": 300,
+      "color": "4",
+      "text": "### Lecture 25 \u2014 Capstone: Databricks, Yellowbrick & ClickHouse\n\n**Takeaway:** A two-part capstone: a rapid review of post-midterm material, then an OLAP-performance deep dive (SIMD, JIT vs. pre-compiled primitives), closing with RelationalAI arguing SQL itself is underspecified.\n\n- Branchless scan code avoids CPU branch-misprediction pipeline flushes\n- JIT compilation (HyPer/Umbra) vs. pre-compiled primitives (Vector Wise/Snowflake/Photon)\n- ClickHouse ships 24 specialized hash-table implementations but a comparatively weak optimizer\n- NOT IN / NOT EXISTS / EXCEPT agree on NULL-free data but diverge once NULLs appear"
+    },
+    {
+      "id": "file-L25",
+      "type": "file",
+      "x": 2060,
+      "y": 2220,
+      "width": 240,
+      "height": 60,
+      "file": "Sources/CMU Intro to Database Systems/Lecture 25 - Databricks Yellowbrick and ClickHouse.md"
+    },
+    {
+      "id": "group-trackers",
+      "type": "group",
+      "x": 2760,
+      "y": 0,
+      "width": 440,
+      "height": 540,
+      "label": "Guides & Trackers"
+    },
+    {
+      "id": "file-moc",
+      "type": "file",
+      "x": 2820,
+      "y": 100,
+      "width": 320,
+      "height": 70,
+      "file": "Sources/CMU Intro to Database Systems/CMU Intro to Database Systems - MOC.md",
+      "color": "1"
+    },
+    {
+      "id": "file-cheatsheet",
+      "type": "file",
+      "x": 2820,
+      "y": 210,
+      "width": 320,
+      "height": 70,
+      "file": "Sources/CMU Intro to Database Systems/CMU Intro to Database Systems - Cheat Sheet.md"
+    },
+    {
+      "id": "file-flashcards",
+      "type": "file",
+      "x": 2820,
+      "y": 320,
+      "width": 320,
+      "height": 70,
+      "file": "Sources/CMU Intro to Database Systems/Flashcards/CMU Intro to Database Systems - Flashcards.md"
+    },
+    {
+      "id": "file-links",
+      "type": "file",
+      "x": 2820,
+      "y": 430,
+      "width": 320,
+      "height": 70,
+      "file": "Sources/CMU Intro to Database Systems/CMU Intro to Database Systems - Links.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-card-file-L1",
+      "fromNode": "gist-L1",
+      "fromSide": "bottom",
+      "toNode": "file-L1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L2",
+      "fromNode": "gist-L2",
+      "fromSide": "bottom",
+      "toNode": "file-L2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L3",
+      "fromNode": "gist-L3",
+      "fromSide": "bottom",
+      "toNode": "file-L3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L4",
+      "fromNode": "gist-L4",
+      "fromSide": "bottom",
+      "toNode": "file-L4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L5",
+      "fromNode": "gist-L5",
+      "fromSide": "bottom",
+      "toNode": "file-L5",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L6",
+      "fromNode": "gist-L6",
+      "fromSide": "bottom",
+      "toNode": "file-L6",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L7",
+      "fromNode": "gist-L7",
+      "fromSide": "bottom",
+      "toNode": "file-L7",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L8",
+      "fromNode": "gist-L8",
+      "fromSide": "bottom",
+      "toNode": "file-L8",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L9",
+      "fromNode": "gist-L9",
+      "fromSide": "bottom",
+      "toNode": "file-L9",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L10",
+      "fromNode": "gist-L10",
+      "fromSide": "bottom",
+      "toNode": "file-L10",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L11",
+      "fromNode": "gist-L11",
+      "fromSide": "bottom",
+      "toNode": "file-L11",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L12",
+      "fromNode": "gist-L12",
+      "fromSide": "bottom",
+      "toNode": "file-L12",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L13",
+      "fromNode": "gist-L13",
+      "fromSide": "bottom",
+      "toNode": "file-L13",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L14",
+      "fromNode": "gist-L14",
+      "fromSide": "bottom",
+      "toNode": "file-L14",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L15",
+      "fromNode": "gist-L15",
+      "fromSide": "bottom",
+      "toNode": "file-L15",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L16",
+      "fromNode": "gist-L16",
+      "fromSide": "bottom",
+      "toNode": "file-L16",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L17",
+      "fromNode": "gist-L17",
+      "fromSide": "bottom",
+      "toNode": "file-L17",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L18",
+      "fromNode": "gist-L18",
+      "fromSide": "bottom",
+      "toNode": "file-L18",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L19",
+      "fromNode": "gist-L19",
+      "fromSide": "bottom",
+      "toNode": "file-L19",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L20",
+      "fromNode": "gist-L20",
+      "fromSide": "bottom",
+      "toNode": "file-L20",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L21",
+      "fromNode": "gist-L21",
+      "fromSide": "bottom",
+      "toNode": "file-L21",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L22",
+      "fromNode": "gist-L22",
+      "fromSide": "bottom",
+      "toNode": "file-L22",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L23",
+      "fromNode": "gist-L23",
+      "fromSide": "bottom",
+      "toNode": "file-L23",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L24",
+      "fromNode": "gist-L24",
+      "fromSide": "bottom",
+      "toNode": "file-L24",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-file-L25",
+      "fromNode": "gist-L25",
+      "fromSide": "bottom",
+      "toNode": "file-L25",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-seq-L1-L2",
+      "fromNode": "gist-L1",
+      "fromSide": "right",
+      "toNode": "gist-L2",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L3-L4",
+      "fromNode": "gist-L3",
+      "fromSide": "right",
+      "toNode": "gist-L4",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L4-L5",
+      "fromNode": "gist-L4",
+      "fromSide": "right",
+      "toNode": "gist-L5",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L5-L6",
+      "fromNode": "gist-L5",
+      "fromSide": "right",
+      "toNode": "gist-L6",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L7-L8",
+      "fromNode": "gist-L7",
+      "fromSide": "right",
+      "toNode": "gist-L8",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L8-L9",
+      "fromNode": "gist-L8",
+      "fromSide": "right",
+      "toNode": "gist-L9",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L9-L10",
+      "fromNode": "gist-L9",
+      "fromSide": "right",
+      "toNode": "gist-L10",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L11-L12",
+      "fromNode": "gist-L11",
+      "fromSide": "right",
+      "toNode": "gist-L12",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L12-L13",
+      "fromNode": "gist-L12",
+      "fromSide": "right",
+      "toNode": "gist-L13",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L13-L14",
+      "fromNode": "gist-L13",
+      "fromSide": "right",
+      "toNode": "gist-L14",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L15-L16",
+      "fromNode": "gist-L15",
+      "fromSide": "right",
+      "toNode": "gist-L16",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L17-L18",
+      "fromNode": "gist-L17",
+      "fromSide": "right",
+      "toNode": "gist-L18",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L18-L19",
+      "fromNode": "gist-L18",
+      "fromSide": "right",
+      "toNode": "gist-L19",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L19-L20",
+      "fromNode": "gist-L19",
+      "fromSide": "right",
+      "toNode": "gist-L20",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L21-L22",
+      "fromNode": "gist-L21",
+      "fromSide": "right",
+      "toNode": "gist-L22",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-seq-L23-L24",
+      "fromNode": "gist-L23",
+      "fromSide": "right",
+      "toNode": "gist-L24",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-moc-to-L1",
+      "fromNode": "file-moc",
+      "fromSide": "left",
+      "toNode": "gist-L1",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+title: "Chapter 13 - First-Principles Assignments"
+chapter: 13
+tags: [practice, first-principles, sources/system-design-interview-vol2, chapter/13]
+---
+
+See [[Chapter 13 - Stock Exchange]]. Answers: [[Chapter 13 - First-Principles Assignments - Answers]].
+
+1. **Derive why "scale out" and "scale in" can both be correct answers to the same underlying problem (minimizing latency), depending on one variable.** Identify the single variable that flips the correct answer from "add more networked machines" (nearly every other chapter in this book) to "collapse everything onto one machine" (this chapter), and state the exact threshold condition under which each answer becomes correct.
+2. **Re-derive, without citing the chapter, why Event Sourcing's correctness guarantee is transport-independent.** Starting from the bare definition "replaying an immutable, ordered, deterministically-applied event log always reconstructs the same state," show why this guarantee holds whether the event log is written over network RPC (as in [[Chapter 12 - Digital Wallet|Chapter 12]]) or over local `mmap` shared memory (as in this chapter) — and identify the one property that, if violated by either transport, would break the guarantee.
+3. **Challenge the claim that removing threads/concurrency always makes a system slower.** The chapter pins each component to a single thread on a single CPU core, explicitly avoiding multi-threading on the critical path. Derive, from the costs of context switching and lock contention alone, the condition under which a single-threaded design processes more total throughput per unit time than a naively multi-threaded one, even though it "does less work in parallel."
+4. **Derive the distinction between functional determinism and latency determinism as two independent axes, not one.** Construct two hypothetical systems: one with strong functional determinism but poor latency determinism, and one with the reverse (poor functional determinism but stable latency) — and explain concretely what each system would actually look like and why both failure modes are real possibilities.
+5. **Derive why market-data distribution fairness is a problem unique to systems with a defined "first" recipient, and explain why multicast is a structural fix rather than a mitigation.** Starting from "any ordered, serial delivery mechanism has an inherent first-recipient advantage," explain why this problem cannot be solved by simply changing *which* subscriber goes first (e.g., randomizing it) but can be solved by removing the concept of order entirely — and state what multicast actually changes about the delivery model to achieve that.

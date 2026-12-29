@@ -1,0 +1,10 @@
+---
+title: "Chapter 11 - First-Principles Assignments - Answers"
+tags: [first-principles, answers, the-one-thing]
+---
+
+# Chapter 11 — First-Principles Assignments — Answers
+
+1. Physical-first logic: without physical health (energy, sleep, baseline functioning), neither spiritual reflection, personal stability, nor relationship quality is sustainable — a sick or exhausted body undermines every "higher" domain just as plausibly as spiritual grounding does. Both orderings share the same structural claim (lower layers support upper ones) but pick a different literal bottom layer, which is exactly why the order itself is underdetermined by the chapter's logic — it's a personal framework, not a derived sequence.
+2. To directly support the specific claim, you'd need a study measuring whether people using a "success habit" (daily Focusing-Question practice) with an accountability group sustain the habit longer or get better outcomes than matched people practicing it alone. The chapter has only general social-influence research (people's behavior is shaped by those around them) plus Keller's own anecdotal recommendation — not a study of the habit-plus-accountability combination itself. [[Chapter 16 - The Three Commitments]]'s citation of Gail Matthews's research is the closer, more direct evidence.
+3. Example re-ordering: physical health → personal life → key relationships → job → business → financial → spiritual. Justification: physical health must come first because without basic functioning (sleep, energy), no other domain is sustainable; personal life (routines, environment) comes next because it's the daily substrate relationships operate in; relationships precede job because unresolved relational stress bleeds into work performance; job precedes business because stable income/employment is the base a new venture is built from; business precedes financial because business outcomes are a primary input to overall finances; spiritual life is placed last here not because it's unimportant but because, for this reordering's logic, it's treated as something strengthened by having the other six domains stable, rather than a precondition for them.

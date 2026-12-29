@@ -1,0 +1,18 @@
+---
+title: "Lecture 12 - First-Principles Assignments"
+tags: [first-principles, database-systems, networking, protocols, course-notes]
+---
+
+# Lecture 12 — First-Principles Assignments
+
+For [[Lecture 12 - Database Networking Protocols]]. No answers here — see [[Lecture 12 - First-Principles Assignments - Answers]].
+
+1. **Derive why row materialization is wasted work, from the definition of columnar storage alone.** Without citing Apache Arrow, ADBC, or any named system, start from these two primitives: (a) a column-store engine keeps each column's values physically contiguous in memory for execution-time efficiency, and (b) a row-oriented wire protocol requires the client to receive complete, contiguous tuples. Derive, from just these two facts, why *any* system built this way must perform a real data-reshaping step before every result set can leave the server — and identify precisely what information would have to be shared about the client's own representation for that reshaping step to become unnecessary.
+
+2. **Build the case for "every client driver must support every server-side feature" from the ground up.** Without quoting the lecture's own framing of this constraint directly, construct the argument yourself: starting from the fact that a database server has exactly one implementation but potentially dozens of independently-maintained client drivers (one per language/ecosystem), derive why a server-side optimization (compression, a new encoding scheme) that isn't matched client-side doesn't merely underperform — it produces unusable, garbage data on the client. Then explain why this asymmetry (one server, many drivers) specifically, rather than engineering difficulty in isolation, is the real reason the lecture observes so few systems adopting column-aware wire encoding.
+
+3. **Reconstruct the compression-crossover point as a tradeoff between two more basic costs.** Identify the two fundamental costs in play (hint: one is a function of network conditions, the other is a function of CPU availability and payload size) and show, using only those two cost functions (no specific numbers needed), why there must exist some network-latency threshold below which sending data uncompressed is strictly better and above which compressing it first is strictly better — and explain why no single static setting can be correct for both conditions simultaneously.
+
+4. **Derive the real, available benefit of io_uring for a synchronous query engine, from the definition of "synchronous execution" alone.** Starting only from "a synchronous/blocking execution engine processes one unit of work to completion before starting the next, with no mechanism to usefully interleave computation with a pending I/O wait," derive what io_uring's circular submission/completion-buffer model can and cannot provide to such an engine without further changes to the engine itself — and show why this derivation, not any claim about a specific vendor's engineering competence, is what actually explains the ClickHouse case study's unstable, contested benefit.
+
+5. **Derive the kernel-bypass tradeoff from the definition of what an operating system actually provides.** Starting only from "the OS provides hardware abstraction, scheduling, and memory protection to processes that don't individually implement these themselves," derive what specific responsibilities a database must take on itself the moment it bypasses the OS's networking stack (DPDK) or storage stack (SPDK) — and use that derivation to explain, independent of any specific team's reported experience, why kernel-bypass adoption is predictably rare even among performance-obsessed database teams.

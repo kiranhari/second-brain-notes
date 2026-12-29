@@ -1,0 +1,18 @@
+---
+title: "Chapter 4 — First-Principles Assignments — Answers"
+tags: [book-notes, habits, practice, first-principles, answers]
+---
+
+# Chapter 4 — First-Principles Assignments — Answers
+
+Back to [[Chapter 4 - The Man Who Didn't Look Right]]. Questions: [[Chapter 4 - First-Principles Assignments]]
+
+**1.** You can't fix something in your behavior that you haven't first noticed is actually happening.
+
+**2.** One load-bearing assumption: that people can, and will, record their habits honestly when explicitly told not to judge them yet. If this were false — if the instruction "don't judge yet" failed to actually suppress the self-protective urge to hide or minimize embarrassing habits — then the resulting Scorecard would just be a sanitized, incomplete list, and every downstream decision based on it (which habit to target, which law to apply) would be built on bad data. This matters because the entire tool's value depends on the honesty of a single self-report step with no external verification; unlike the Japanese railway system's version (which has an outside observer effectively checking the operator via audible/visible compliance), an individual's private Habit Scorecard has no equivalent external check, so its accuracy rests entirely on the person's own willingness to be honest with themselves.
+
+**3.** Two ground truths: (a) an attentional-capacity one — fully automatic behaviors are, by definition, executed with minimal active attentional resources, and any task that demands active attention (like generating speech about the action in real time) competes for the same limited attentional capacity, which is why deliberately speaking about an action pulls it out of a purely automatic mode; (b) a multi-modal encoding one — from cognitive psychology, information processed through multiple channels simultaneously (visual pointing + auditory/verbal naming) is encoded more robustly and attended to more strongly than information processed through a single passive channel, which is why "just thinking about it silently" is a weaker intervention than physically pointing and speaking aloud.
+
+**4.** Rebuilt without the book's examples: any sufficiently repeated behavior eventually gets executed by a fast, low-attention process rather than a deliberate one, and a fast low-attention process, by its nature, does not generate the kind of flagged, reportable signal that a person could act on to change course — it just runs. To intervene on such a behavior, you need to artificially reinsert a high-attention checkpoint into the sequence (verbalizing it, deliberately recording it, forcing a sensory cross-check), because only the high-attention version of processing the action creates a moment where an alternative choice is genuinely available rather than foreclosed by the point you've already noticed what's happening.
+
+**5.** Boundary case: someone with an existing anxiety disorder or obsessive-compulsive tendencies could find extensive, repeated self-monitoring of their own habits (hyperawareness of every small action) counterproductive, because it can feed rumination or compulsive checking behavior rather than producing calm, actionable awareness — the same mechanism (heightened attention to one's own automatic behavior) that helps most people notice a bad habit can, for someone already prone to excessive self-monitoring, amplify anxiety about normal behaviors instead of simply informing a deliberate change. This is a boundary condition the chapter doesn't address: it implicitly assumes the reader's baseline relationship to self-observation is neutral-to-healthy, which is not universally true.

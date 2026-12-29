@@ -1,0 +1,19 @@
+---
+title: "Chapter 9 — Exercises — Answers"
+tags: [book-notes, algorithm-design-manual, exercises, answers]
+---
+
+# Chapter 9 — Exercises — Answers
+Questions: [[Chapter 9 - Exercises]]
+
+1. **Trace a 3-SAT reduction.** For `Ci = {z1, z2} = {v1, v2}`, Section 9.4.1's `k=2` rule introduces one new variable `v1'` and two new clauses: `{v1', v1, v2}` and `{v1'-bar, v1, v2}` (using the book's own naming, `{v̄1', z1, z2}` and `{v1', z1, z2}`). The only way to satisfy *both* new clauses regardless of how `v1'` is set is for at least one of `z1, z2` (i.e. `v1, v2`) to be true — if both `v1` and `v2` were false, one of the two new clauses would need `v1'` true and the other would need `v1'` false, which is impossible for a single variable, so the construction forces the original clause to be satisfied.
+
+2. **Get the reduction direction right.** You must reduce **Hamiltonian Path → Graph Doubling** — translate every instance of the already-known-hard Hamiltonian Path problem into an instance of Graph Doubling, so that a fast Graph Doubling algorithm would give you a fast Hamiltonian Path algorithm (which doesn't exist). If you built it backwards (Graph Doubling → Hamiltonian Path), all you'd have proven is that you can solve Graph Doubling *slowly*, by routing it through a Hamiltonian Path subroutine that itself takes exponential time in the worst case — which says nothing about Graph Doubling's actual hardness, since Hamiltonian Path was already known to be slow to begin with.
+
+3. **Vertex Cover ↔ Independent Set, by hand.** For the path `1-2-3-4-5` with edges `{(1,2),(2,3),(3,4),(4,5)}`, the minimum vertex cover is `{2,4}` (size 2): edge `(1,2)` is covered by `2`, `(2,3)` by `2`, `(3,4)` by `4`, `(4,5)` by `4` — every edge touches `2` or `4`. By the `V - S` relationship (Section 9.3.2), the maximum independent set is immediately `V - {2,4} = {1,3,5}` — and indeed no two of `1,3,5` share an edge in this graph, confirming the relationship without a separate search.
+
+4. **Run the 2-approximation vertex cover algorithm by hand.** Picking edge `(2,3)` first adds `{2,3}` to the cover and deletes every edge touching `2` or `3` — that removes `(1,2)`, `(2,3)` itself, and `(3,4)`, leaving only `(4,5)`. Picking `(4,5)` next adds `{4,5}` and empties the edge set. Final returned cover: `{2,3,4,5}` (size 4) — exactly double the true optimum of 2 found in question 3, which is the worst case the book's `≤ 2×` guarantee allows, and it happens here because the algorithm's "arbitrary edge" choices landed on two edges that together touch 4 distinct vertices instead of reusing the efficient `{2,4}` pair.
+
+5. **Pick the right hardness source.** (a) The sensor-covering problem is a **selection** problem (choosing the smallest subset of sensors/vertices to "touch" every corridor/edge) — this is structurally identical to vertex cover (or its generalization, set cover), so **vertex cover** is the natural first source to reduce from. (b) The delivery-route problem ("visit every warehouse exactly once") is explicitly an **ordering** problem — visiting things in a particular sequence without repeats is the defining shape of **Hamiltonian path**, making it the natural first source.
+
+6. **Identify the approximation ratio.** `log2(1000) ≈ 9.97`, so set cover's greedy algorithm could in the worst case be roughly **10x** worse than optimal at `n=1000`, compared to vertex cover's fixed worst case of **2x**, regardless of `n`. The key distinction: vertex cover's (and max-acyclic-subgraph's) approximation guarantee is a **constant factor** that never changes as the instance grows, while set cover's `Θ(log n)` guarantee **does degrade (slowly) as `n` grows** — so set cover's "closeness to optimal" promise gets weaker, not stronger, on bigger instances, even though the algorithm itself is still provably bounded (never arbitrarily bad, unlike a problem with no known approximation guarantee at all, such as maximum clique).

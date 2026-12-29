@@ -1,0 +1,27 @@
+---
+title: "Chapter 11 — Exercises — Answers"
+tags: [book-notes, kafka, exercises]
+---
+
+# Chapter 11 — Exercises — Answers
+
+Source chapter: [[Chapter 11 - Operating Kafka]]
+Exercises: [[Chapter 11 - Exercises]]
+
+### 1. New broker, no disk relief
+Per 11.1.1, a newly added broker only receives partitions for *newly created* topics automatically — existing partitions on the original three brokers are never moved automatically. The team skipped the manual redistribution step: they needed to run the **partition reassignment tool** (`kafka-reassign-partitions.sh`), first generating a new distribution plan across all four brokers (including the new one) for the existing topics, then executing that plan. Until that runs, the new broker sits nearly empty while the original three keep all their old data.
+
+### 2. Decommissioning broker 2 safely
+Per 11.1.2, the ordered steps are: (1) **reassign partition leadership away from broker 2** — manually craft a reassignment JSON that excludes broker 2 from every partition's replica list it currently appears in (the tool does not auto-generate this plan for removal scenarios), then execute and verify it completes; (2) **shut down broker 2 gracefully** only after step 1 is fully verified — leadership and replicas must already be migrated off, otherwise you risk under-replicated partitions during the window when broker 2's replicas are gone but not yet replaced; (3) **clean up metadata** — remove broker 2 from the controller quorum (or ZooKeeper in legacy mode) and update every client's `bootstrap.servers` to drop its address. Doing step 2 before step 1 is exactly the "just shut it down" naive approach the book warns against.
+
+### 3. Backwards acks/ISR pairing
+Per 11.3.2's framing, payment processing is a textbook **durability-focused** use case (data correctness is critical, downtime is acceptable) while log collection is a textbook **availability-focused** use case (staying online matters more than losing a little data). `acks=1`/`min.insync.replicas=1` on payments means a single broker acknowledging a write is enough to call it "done" — if that broker fails before replication catches up, a payment record can be silently lost. Meanwhile `acks=all`/`min.insync.replicas=3` on log collection forces every write to wait for three replicas to confirm, adding latency and availability risk (any ISR shrinkage below 3 blocks writes) for data where losing some log lines is tolerable. The settings should be swapped: payments should use `acks=all` with a higher `min.insync.replicas`; log collection can safely use `acks=1` or `0` with a lower `min.insync.replicas`.
+
+### 4. Throughput-tuned consumer vs. urgent-message SLA
+This is the throughput-vs-latency tension from 11.3.1 directly: `fetch.min.bytes` and `fetch.max.wait.ms` set high mean the broker deliberately waits to accumulate a bigger batch before responding to a fetch request — great for overall throughput, but it adds exactly the kind of delay that breaks a sub-200ms SLA for any message that needs to move *now*. The first thing to change isn't a global setting — it's recognizing that "urgent" and "bulk" messages shouldn't share the same consumer configuration. Route urgent messages to a separate topic/consumer group tuned per Table 11.1's latency column (`fetch.min.bytes` low, `fetch.max.wait.ms` low, smaller `max.poll.records`), while leaving the bulk-throughput consumer's settings as-is for everything else.
+
+### 5. Two-data-center DR with zero data loss tolerance
+Per 11.4.1, only two architectures need two data centers (stretched clusters need at least three, for KRaft quorum majority): **active-passive** and **active-active**. Both replicate **asynchronously** between the two sites, which means both have **RPO > 0** by default — some data loss is possible on an unplanned failover, which directly conflicts with "no data loss on the financial ledger topic." Given the two-data-center constraint, active-passive is the better starting fit (simpler operationally, explicit failover direction), but it does *not* deliver RPO = 0 on its own. To compensate, the ledger topic specifically should use the most durability-biased settings from Table 11.2 (`acks=all`, high `min.insync.replicas`, `unclean.leader.election.enable=false`) and the replication mechanism between sites should be monitored closely enough that any unreplicated window is known and bounded — accepting that true RPO = 0 across data centers is only guaranteed by a three-data-center stretched cluster.
+
+### 6. Missing metric category for silently dropped payment events
+Zero under-replicated partitions and healthy consumer lag are both **Kafka-specific infrastructure metrics** (11.2.2) — they tell you the pipeline mechanics are healthy, not that the *business outcome* is correct. The 3% of missing payment-confirmation events is a **business metric** problem (11.2.1): something like a message-quality indicator (dropped/delayed/duplicated message counts) or an enrichment/correlation success rate. These require custom instrumentation the book notes isn't available out of the box — e.g., adding an interceptor or application-level counter that tracks "payment-confirmation events produced" vs. "payment-confirmation events successfully consumed/processed downstream," or monitoring a dead-letter topic if one exists for this pipeline, since DLT writes are exactly the kind of failure that infrastructure-level metrics won't surface.

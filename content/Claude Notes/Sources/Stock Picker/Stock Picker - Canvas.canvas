@@ -1,0 +1,1335 @@
+{
+ "nodes": [
+  {
+   "id": "group-chapters",
+   "type": "group",
+   "x": -200,
+   "y": -200,
+   "width": 1600,
+   "height": 6140,
+   "label": "Chapters at a glance"
+  },
+  {
+   "id": "gist-0",
+   "type": "text",
+   "x": -120,
+   "y": -100,
+   "width": 440,
+   "height": 330,
+   "text": "**Introduction \u2014 What Is Chasing You**\n\nCassel's cod-and-catfish parable: comfort produces mushy, flavorless performance; a credible, moderate pressure (fear, ambition, grief, legacy) keeps you 'fresh.' He names the specific catfish that chased him across his life: proving doubters wrong, fear of employment, anger at being disrespected, fear of failing his family, grief over losing both mothers, and the pull toward legacy/mentorship.",
+   "color": "4"
+  },
+  {
+   "id": "file-0",
+   "type": "file",
+   "x": -120,
+   "y": 250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Introduction - What Is Chasing You.md"
+  },
+  {
+   "id": "gist-1",
+   "type": "text",
+   "x": 380,
+   "y": -100,
+   "width": 440,
+   "height": 330,
+   "text": "**Preface \u2014 Preface**\n\nMaps the book's four sections onto the catfish idea: Making (Ch1-8, formation), Evolution (Ch9-17, craft & microcap edge), Reflections (Ch18-24, psychology), Skills (Ch25-35, repeatable frameworks). States the book's purpose plainly: 'an invest like YOU book,' not an invest-like-me manual.",
+   "color": "4"
+  },
+  {
+   "id": "file-1",
+   "type": "file",
+   "x": 380,
+   "y": 250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Preface.md"
+  },
+  {
+   "id": "gist-2",
+   "type": "text",
+   "x": 880,
+   "y": -100,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 1 \u2014 My Journey**\n\n$20k->$120k->$8k teenage dot-com boom-bust proved luck, not skill. The crash pushed his portfolio into microcap range by accident; a fake-business-card trip to meet a CEO produced his first real 10-bagger. Mentor Skip taught management communication. Built capital 2002-2009 via a Villanova MBA assistantship + consulting, then quit to go full-time at the 2009 GFC bottom.",
+   "color": "4"
+  },
+  {
+   "id": "file-2",
+   "type": "file",
+   "x": 880,
+   "y": 250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 1 - My Journey.md"
+  },
+  {
+   "id": "gist-3",
+   "type": "text",
+   "x": -120,
+   "y": 360,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 2 \u2014 The Things That Shape You**\n\nLancaster County, PA upbringing among Amish-adjacent, conservative-Brethren, small-business culture. Formative moments: his dad's calm after the family business burned down, parents tithing through lean years, a 35-year marriage, and his own choice at 15 to turn down the family business -- each directly teaching risk-taking, commitment, resilience, and conviction.",
+   "color": "4"
+  },
+  {
+   "id": "file-3",
+   "type": "file",
+   "x": -120,
+   "y": 710,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 2 - The Things That Shape You.md"
+  },
+  {
+   "id": "gist-4",
+   "type": "text",
+   "x": 380,
+   "y": 360,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 3 \u2014 All Great Companies Started as Small Companies**\n\nThe data-backed microcap edge: size decile and liquidity quartile (Tables 3.1/3.2) predict excess returns because institutions are structurally locked out. The 87% Jenga stat. Proven on his first real trade: XM Satellite Radio, $1.78/share after meeting CEO Hugh Panero in person, sold around $15.",
+   "color": "4"
+  },
+  {
+   "id": "file-4",
+   "type": "file",
+   "x": 380,
+   "y": 710,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 3 - All Great Companies Started as Small Companies.md"
+  },
+  {
+   "id": "gist-5",
+   "type": "text",
+   "x": 880,
+   "y": 360,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 4 \u2014 Talking to Management**\n\nManagement conversations are Cassel's single most important diligence activity -- not for insider info (usually worthless/untrue), but to build relationship and pattern-recognition that lets him hold winners longer and sell losers faster than filings-only investors.",
+   "color": "4"
+  },
+  {
+   "id": "file-5",
+   "type": "file",
+   "x": 880,
+   "y": 710,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 4 - Talking to Management.md"
+  },
+  {
+   "id": "gist-6",
+   "type": "text",
+   "x": -120,
+   "y": 820,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 5 \u2014 Mentors**\n\nA real mentor is reciprocal, not an aspirational figure admired from afar. Cassel earned Skip's attention with a 30-day unsolicited deep-dive, then absorbed craps-table-taught lessons: press your bets, winning attracts winners, know when to walk away, skin in the game. Closes with two hard rules for choosing whose advice to take.",
+   "color": "4"
+  },
+  {
+   "id": "file-6",
+   "type": "file",
+   "x": -120,
+   "y": 1170,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 5 - Mentors.md"
+  },
+  {
+   "id": "gist-7",
+   "type": "text",
+   "x": 380,
+   "y": 820,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 6 \u2014 Grow Yourself**\n\nYou must grow yourself ahead of your portfolio -- humility after wins, deliberate structured practice (not passive years-in-market), nine concrete repeatable steps -- or your own ego, not the market, eventually destroys your results. Book's own Figure 6.1 (emotional cycle of investing) embedded.",
+   "color": "4"
+  },
+  {
+   "id": "file-7",
+   "type": "file",
+   "x": 380,
+   "y": 1170,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 6 - Grow Yourself.md"
+  },
+  {
+   "id": "gist-8",
+   "type": "text",
+   "x": 880,
+   "y": 820,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 7 \u2014 Life Is Too Short to Diversify**\n\nA concentrated book (3-4 stocks 2001-2010, 10-15 today) traced to Napoleon Hill, Buffett/Graham's own rule-breaking concentration bets (GEICO), and Bessembinder's data that nearly all market wealth creation comes from a tiny handful of stocks. Concentration isn't reckless if paired with genuinely high diligence.",
+   "color": "4"
+  },
+  {
+   "id": "file-8",
+   "type": "file",
+   "x": 880,
+   "y": 1170,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 7 - Life Is Too Short to Diversify.md"
+  },
+  {
+   "id": "gist-9",
+   "type": "text",
+   "x": -120,
+   "y": 1280,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 8 \u2014 Building Your Network**\n\nA durable reputation (and the network it attracts) compounds the same way capital does: slowly, publicly, non-transactionally, over decades, by being right, being generous, and showing up before anyone else.",
+   "color": "4"
+  },
+  {
+   "id": "file-9",
+   "type": "file",
+   "x": -120,
+   "y": 1630,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 8 - Building Your Network.md"
+  },
+  {
+   "id": "gist-10",
+   "type": "text",
+   "x": 380,
+   "y": 1280,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 9 \u2014 Story Stocks**\n\n2001-2005: pure narrative investing across 75 zero-revenue companies, including a fraud (Sky Way Communications) that ended in an SEC case and a cocaine-smuggling jet. Four survival lessons distilled: visit in person, stay close to management, invest in simple stories, fear dilution above all.",
+   "color": "4"
+  },
+  {
+   "id": "file-10",
+   "type": "file",
+   "x": 380,
+   "y": 1630,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 9 - Story Stocks.md"
+  },
+  {
+   "id": "gist-11",
+   "type": "text",
+   "x": 880,
+   "y": 1280,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 10 \u2014 Discovery**\n\nThe Lassonde Curve: junior-mining perception rises on discovery, sags on 'now prove it' reality, re-rates only on de-risked fundamentals. Produced his best trade ever: Gold Resource Corp, $1 to $30, via John Swallow's companies. Book's own Figure 10.1 (mining lifecycle) embedded.",
+   "color": "4"
+  },
+  {
+   "id": "file-11",
+   "type": "file",
+   "x": 880,
+   "y": 1630,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 10 - Discovery.md"
+  },
+  {
+   "id": "gist-12",
+   "type": "text",
+   "x": -120,
+   "y": 1740,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 11 \u2014 Lightning in a Bottle**\n\nFramework: lightning in a bottle = scarcity + tailwinds. A disastrous hurricane trade (Charys Holdings), a scarcity-only fad (Quepasa), and the formative sustainable win (ZAGG, ~1000% in 12 months riding the iPhone boom) -- which gave him the confidence to finally go full-time in 2009.",
+   "color": "4"
+  },
+  {
+   "id": "file-12",
+   "type": "file",
+   "x": -120,
+   "y": 2090,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 11 - Lightning in a Bottle.md"
+  },
+  {
+   "id": "gist-13",
+   "type": "text",
+   "x": 380,
+   "y": 1740,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 12 \u2014 Becoming a Full-Time Private Investor**\n\nFull-time investing is 'the pinnacle of financial achievement' because it answers to no one -- but only works with a 'productive distraction' (his own: founding MicroCapClub in 2011) to stop overthinking a concentrated portfolio. Crystallized meeting 'Doug,' who grew $100k to $60M while quietly keeping an unrelated day job.",
+   "color": "4"
+  },
+  {
+   "id": "file-13",
+   "type": "file",
+   "x": 380,
+   "y": 2090,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 12 - Becoming a Full-Time Private Investor.md"
+  },
+  {
+   "id": "gist-14",
+   "type": "text",
+   "x": 880,
+   "y": 1740,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 13 \u2014 How Much Capital Do You Need to Become a Full-Time Private Investor**\n\nNo universal number. Cassel's own answer: low-cost rural living, $2,000/month fixed costs, zero debt, and a self-imposed survival rule (18 months' cash plus surviving a 50% drawdown without changing strategy -- $2 million for him). Survival, not expected return, is the real sizing variable.",
+   "color": "4"
+  },
+  {
+   "id": "file-14",
+   "type": "file",
+   "x": 880,
+   "y": 2090,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 13 - How Much Capital Do You Need to Become a Full-Time Private Investor.md"
+  },
+  {
+   "id": "gist-15",
+   "type": "text",
+   "x": -120,
+   "y": 2200,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 14 \u2014 Can I Still Do This**\n\nEvery serious investor hits a losing streak that forces this question. Cassel's came 2010-2013: a European gaming-cards fraud turned a $1.3M gain into an $800k loss in two days. Recovery came not from doubling conviction but from de-concentrating, changing analytical style, and finding a new winner (BioSyent).",
+   "color": "4"
+  },
+  {
+   "id": "file-15",
+   "type": "file",
+   "x": -120,
+   "y": 2550,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 14 - Can I Still Do This.md"
+  },
+  {
+   "id": "gist-16",
+   "type": "text",
+   "x": 380,
+   "y": 2200,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 15 \u2014 Survival**\n\nSurvival, not growth or returns, is the single most important trait of an exceptional business -- most companies (even Fortune 500 giants) die young from failing to stay both innovative and financially conservative. Cassel's four-part investor survival guide mirrors this at the portfolio level.",
+   "color": "4"
+  },
+  {
+   "id": "file-16",
+   "type": "file",
+   "x": 380,
+   "y": 2550,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 15 - Survival.md"
+  },
+  {
+   "id": "gist-17",
+   "type": "text",
+   "x": 880,
+   "y": 2200,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 16 \u2014 What Is an Intelligent Fanatic**\n\nMunger's term: a founder/CEO with unconventional ideas, fanatical drive, large ownership, a 10-year horizon, and the ability to build an owner-minded culture. The single most important thing Cassel looks for in a small company, because at small scale, leadership often IS the moat.",
+   "color": "4"
+  },
+  {
+   "id": "file-17",
+   "type": "file",
+   "x": 880,
+   "y": 2550,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 16 - What Is an Intelligent Fanatic.md"
+  },
+  {
+   "id": "gist-18",
+   "type": "text",
+   "x": -120,
+   "y": 2660,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 17 \u2014 How Do You Find Intelligent Fanatics Early**\n\nThe John Hammond talent-scout model (who found Billie Holiday and Bob Dylan before anyone else): build pattern recognition through years of immersion, then apply five lessons -- bet on leaders with real skin in the game, favor leaders who turn constraints into advantages, verify culture through employees not CEOs, check who surrounds the leader.",
+   "color": "4"
+  },
+  {
+   "id": "file-18",
+   "type": "file",
+   "x": -120,
+   "y": 3010,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 17 - How Do You Find Intelligent Fanatics Early.md"
+  },
+  {
+   "id": "gist-19",
+   "type": "text",
+   "x": 380,
+   "y": 2660,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 18 \u2014 Judas Goat**\n\nDon't blindly follow other investors into stocks you haven't done your own work on (don't be a sheep). If you build a public following, communicate with discipline -- tie opinions to business performance, stay quiet when right, talk about your losers -- so you never become the Judas goat luring followers up the ramp for your own reward.",
+   "color": "4"
+  },
+  {
+   "id": "file-19",
+   "type": "file",
+   "x": 380,
+   "y": 3010,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 18 - Judas Goat.md"
+  },
+  {
+   "id": "gist-20",
+   "type": "text",
+   "x": 880,
+   "y": 2660,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 19 \u2014 No One to Blame**\n\nStock picking is an individual sport with no one to hide behind. Blaming other investors, the market, management, or a lack of ideas only protects your ego while blocking the self-reflection that would actually make you better. Includes Cassel's account of losing his mother in a 2013 car accident with no explanation ever found.",
+   "color": "4"
+  },
+  {
+   "id": "file-20",
+   "type": "file",
+   "x": 880,
+   "y": 3010,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 19 - No One to Blame.md"
+  },
+  {
+   "id": "gist-21",
+   "type": "text",
+   "x": -120,
+   "y": 3120,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 20 \u2014 Comparison Is the Enemy**\n\nComparing yourself to other investors -- the way Steve Stricker derailed a decade comparing his driving distance to Tiger Woods -- is toxic in a pursuit with no finish line. Cassel competes only against his past self and the S&P 500's 10-year return, a discipline kept even after launching his own fund (IFCM, 2018) without publicizing performance.",
+   "color": "4"
+  },
+  {
+   "id": "file-21",
+   "type": "file",
+   "x": -120,
+   "y": 3470,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 20 - Comparison Is the Enemy.md"
+  },
+  {
+   "id": "gist-22",
+   "type": "text",
+   "x": 380,
+   "y": 3120,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 21 \u2014 Going the Distance**\n\nInvesting careers end two ways: stepping away at the peak (Seinfeld, Barry Sanders, Peter Lynch) or grinding through years of decline to a late comeback (Bill Miller, Robert Auer, Albert Pujols). Going the distance means choosing deliberately between the two, rather than drifting until the choice is made for you.",
+   "color": "4"
+  },
+  {
+   "id": "file-22",
+   "type": "file",
+   "x": 380,
+   "y": 3470,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 21 - Going the Distance.md"
+  },
+  {
+   "id": "gist-23",
+   "type": "text",
+   "x": 880,
+   "y": 3120,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 22 \u2014 Unbreakable**\n\nDrawdowns (market-wide and single-stock) are a recurring cost of doing business, not a rare outlier -- 10%+ corrections hit in 37 of the last 75 years. Surviving 'unbreakable' means holding just enough cash to act rather than hide, and training yourself to buy pain when the cause is non-business-related.",
+   "color": "4"
+  },
+  {
+   "id": "file-23",
+   "type": "file",
+   "x": 880,
+   "y": 3470,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 22 - Unbreakable.md"
+  },
+  {
+   "id": "gist-24",
+   "type": "text",
+   "x": -120,
+   "y": 3580,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 23 \u2014 We Are All Fighting the Same Battles**\n\nEven Buffett talked his book in 1951. Even perfect knowledge of future macro events (2022 rate hikes, Russia-Ukraine, China's GDP) would only get you two of five trades right. The gap between saying 'I'm a long-term investor' and behaving like one is the same battle every stock picker fights, constantly.",
+   "color": "4"
+  },
+  {
+   "id": "file-24",
+   "type": "file",
+   "x": -120,
+   "y": 3930,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 23 - We Are All Fighting the Same Battles.md"
+  },
+  {
+   "id": "gist-25",
+   "type": "text",
+   "x": 380,
+   "y": 3580,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 24 \u2014 Self-Confidence**\n\nDurable self-confidence lets a stock picker act instinctively instead of hesitating under loss and battle scars -- but Cassel's closing line insists confidence only holds up under stress if it's built on actual skill, not just an early lucky win.",
+   "color": "4"
+  },
+  {
+   "id": "file-25",
+   "type": "file",
+   "x": 380,
+   "y": 3930,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 24 - Self-Confidence.md"
+  },
+  {
+   "id": "gist-26",
+   "type": "text",
+   "x": 880,
+   "y": 3580,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 25 \u2014 The Skills**\n\nUsing BJJ coach John Danaher's framework (be good at all core skills, best in the world at one or two), Cassel opens Section 4 by naming the five universal, teachable skills of stock picking: Identifying, Analyzing, Buying, Selling, Holding -- each to get its own chapter from here.",
+   "color": "4"
+  },
+  {
+   "id": "file-26",
+   "type": "file",
+   "x": 880,
+   "y": 3930,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 25 - The Skills.md"
+  },
+  {
+   "id": "gist-27",
+   "type": "text",
+   "x": -120,
+   "y": 4040,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 26 \u2014 Identifying - Finding Ideas Before Others**\n\nOpens with Robert Ballard's 1985 discovery of the Titanic (a byproduct of an unrelated classified Navy mission after 72 years of failed searches) as the model: three active idea-generation paths (brute force, screens, research) plus two passive ones (networking, relationships). The common thread across great pickers: relentless, consistently applied curiosity.",
+   "color": "4"
+  },
+  {
+   "id": "file-27",
+   "type": "file",
+   "x": -120,
+   "y": 4390,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 26 - Identifying - Finding Ideas Before Others.md"
+  },
+  {
+   "id": "gist-28",
+   "type": "text",
+   "x": 380,
+   "y": 4040,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 27 \u2014 Identifying - Active Patience**\n\nActive patience -- 'knowing what you're looking for and doing nothing until you find it' -- built in three sequential, multi-year stages: developing temperament, finding your principles, committing to your principles. Mastery turns you into an art collector who buys rarely, sells almost never, and waits with total confidence.",
+   "color": "4"
+  },
+  {
+   "id": "file-28",
+   "type": "file",
+   "x": 380,
+   "y": 4390,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 27 - Identifying - Active Patience.md"
+  },
+  {
+   "id": "gist-29",
+   "type": "text",
+   "x": 880,
+   "y": 4040,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 28 \u2014 Analyzing - Due Diligence**\n\nMost individual investors research for minutes before trading (2025 NYU Stern study); real edge lives in qualitative, below-the-surface diligence -- talking to management, competitors, independent experts, and getting physically on the ground. Illustrated by special-forces officer Pete Blaber's Afghanistan reconnaissance, where on-the-ground human sources beat a trillion dollars of satellite intel.",
+   "color": "4"
+  },
+  {
+   "id": "file-29",
+   "type": "file",
+   "x": 880,
+   "y": 4390,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 28 - Analyzing - Due Diligence.md"
+  },
+  {
+   "id": "gist-30",
+   "type": "text",
+   "x": -120,
+   "y": 4500,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 29 \u2014 Analyzing - Valuation**\n\nAnchored on Berkshire's 1972 See's Candies purchase (~10x earnings vs. 25x, which would've cut the 35-year IRR from 20% to 12%): entry price always matters, even for wonderful businesses. Concrete microcap 10-bagger test: ~25% organic growth, profitable/near-profitable, no financing need, trading at the low end of its industry's typical multiple range.",
+   "color": "4"
+  },
+  {
+   "id": "file-30",
+   "type": "file",
+   "x": -120,
+   "y": 4850,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 29 - Analyzing - Valuation.md"
+  },
+  {
+   "id": "gist-31",
+   "type": "text",
+   "x": 380,
+   "y": 4500,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 30 \u2014 Buying - The Best Time to Buy**\n\nUsing a roller-coaster as the governing image: buy before the first 'discovery move' (when a growth catalyst first appears in results and almost no one owns it), or after the post-hype crash. MicroCapClub data: median 12-month drawdown after a 2x/3x/4x/5x run is 58%/68%/75%/85%.",
+   "color": "4"
+  },
+  {
+   "id": "file-31",
+   "type": "file",
+   "x": 380,
+   "y": 4850,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 30 - Buying - The Best Time to Buy.md"
+  },
+  {
+   "id": "gist-32",
+   "type": "text",
+   "x": 880,
+   "y": 4500,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 31 \u2014 Buying - Sizing Your Conviction**\n\nPosition sizing should be earned, not forced: start small (2-8% at cost today, vs. 20-30% earlier in his career), let execution grow a position into a core holding, average up as conviction/execution prove out, and only average down into businesses that are accelerating, profitable, sustainably growing, and not highly levered -- never into losers.",
+   "color": "4"
+  },
+  {
+   "id": "file-32",
+   "type": "file",
+   "x": 880,
+   "y": 4850,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 31 - Buying - Sizing Your Conviction.md"
+  },
+  {
+   "id": "gist-33",
+   "type": "text",
+   "x": -120,
+   "y": 4960,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 32 \u2014 Selling - Limiting Losses and Capturing Gains**\n\n'Buy and hold forever' is a myth even for Buffett (60% of his 1980-2016 Berkshire holdings sold within a year). Most microcaps should be rented, not owned. Four sell triggers to act on immediately: extreme overvaluation, a better opportunity than your weakest holding, a thesis that cracks or stalls, or untrustworthy management.",
+   "color": "4"
+  },
+  {
+   "id": "file-33",
+   "type": "file",
+   "x": -120,
+   "y": 5310,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 32 - Selling - Limiting Losses and Capturing Gains.md"
+  },
+  {
+   "id": "gist-34",
+   "type": "text",
+   "x": 380,
+   "y": 4960,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 33 \u2014 Holding - Maintenance Due Diligence**\n\nHolding through a decade-long monster-stock journey (Hansen Natural's 11 silent years before becoming Monster Beverage, XPEL's 100x) requires 'productive paranoia' -- eyes-wide-open monitoring that separates short-term price noise from long-term business math. Only the ~1% of holdings per Cassel's 90-9-1 rule justify that level of patience.",
+   "color": "4"
+  },
+  {
+   "id": "file-34",
+   "type": "file",
+   "x": 380,
+   "y": 5310,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 33 - Holding - Maintenance Due Diligence.md"
+  },
+  {
+   "id": "gist-35",
+   "type": "text",
+   "x": 880,
+   "y": 4960,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 34 \u2014 Good to Great to GOAT**\n\nThree objective tiers vs. the S&P 500 (SPIVA/Alpha Architect data): Good (10-year beat, ~10% of managers), Great (20-year beat, ~2.7%), GOAT (20-year at 20%+ CAGR, ~0.01%). The differentiator at each tier is behavior, not talent -- mastering all five skills, evolving your circle of competence, or innovating on one skill for decades.",
+   "color": "4"
+  },
+  {
+   "id": "file-35",
+   "type": "file",
+   "x": 880,
+   "y": 5310,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 34 - Good to Great to GOAT.md"
+  },
+  {
+   "id": "gist-36",
+   "type": "text",
+   "x": -120,
+   "y": 5420,
+   "width": 440,
+   "height": 330,
+   "text": "**Ch. 35 \u2014 The Secret to Compounding**\n\nThe closing argument: compounding (in a portfolio, a marriage, a parent-child relationship, a career) is never produced by thinking about or longing for the future result -- only by maintaining a high standard of action TODAY, repeated without interruption. The mechanism doesn't distinguish between a portfolio and a life.",
+   "color": "4"
+  },
+  {
+   "id": "file-36",
+   "type": "file",
+   "x": -120,
+   "y": 5770,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Chapter 35 - The Secret to Compounding.md"
+  },
+  {
+   "id": "group-guides",
+   "type": "group",
+   "x": -200,
+   "y": 6040,
+   "width": 1500,
+   "height": 450,
+   "label": "Guides & Trackers"
+  },
+  {
+   "id": "guide-moc",
+   "type": "file",
+   "x": -120,
+   "y": 6140,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Stock Picker - MOC.md",
+   "color": "1"
+  },
+  {
+   "id": "guide-cheat",
+   "type": "file",
+   "x": 380,
+   "y": 6140,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Stock Picker - Cheat Sheet.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-flashcards",
+   "type": "file",
+   "x": 880,
+   "y": 6140,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Flashcards/Stock Picker - Flashcards.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-links",
+   "type": "file",
+   "x": -120,
+   "y": 6250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Stock Picker - Links.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-watchlist",
+   "type": "file",
+   "x": 380,
+   "y": 6250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Examples/Watchlist - Stock Picker Framework.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-dd",
+   "type": "file",
+   "x": 880,
+   "y": 6250,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Examples/Due Diligence Checklist.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-val",
+   "type": "file",
+   "x": -120,
+   "y": 6360,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Examples/Valuation Worksheet.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-sell",
+   "type": "file",
+   "x": 380,
+   "y": 6360,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Examples/Sell Discipline Checklist.md",
+   "color": "6"
+  },
+  {
+   "id": "guide-maint",
+   "type": "file",
+   "x": 880,
+   "y": 6360,
+   "width": 440,
+   "height": 60,
+   "file": "Claude Notes/Sources/Stock Picker/Examples/Maintenance Due Diligence Schedule.md",
+   "color": "6"
+  }
+ ],
+ "edges": [
+  {
+   "id": "edge-gistfile-0",
+   "fromNode": "gist-0",
+   "fromSide": "bottom",
+   "toNode": "file-0",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-1",
+   "fromNode": "gist-1",
+   "fromSide": "bottom",
+   "toNode": "file-1",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-1",
+   "fromNode": "gist-0",
+   "fromSide": "right",
+   "toNode": "gist-1",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-2",
+   "fromNode": "gist-2",
+   "fromSide": "bottom",
+   "toNode": "file-2",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-2",
+   "fromNode": "gist-1",
+   "fromSide": "right",
+   "toNode": "gist-2",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-3",
+   "fromNode": "gist-3",
+   "fromSide": "bottom",
+   "toNode": "file-3",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-3",
+   "fromNode": "gist-2",
+   "fromSide": "bottom",
+   "toNode": "gist-3",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-4",
+   "fromNode": "gist-4",
+   "fromSide": "bottom",
+   "toNode": "file-4",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-4",
+   "fromNode": "gist-3",
+   "fromSide": "right",
+   "toNode": "gist-4",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-5",
+   "fromNode": "gist-5",
+   "fromSide": "bottom",
+   "toNode": "file-5",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-5",
+   "fromNode": "gist-4",
+   "fromSide": "right",
+   "toNode": "gist-5",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-6",
+   "fromNode": "gist-6",
+   "fromSide": "bottom",
+   "toNode": "file-6",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-6",
+   "fromNode": "gist-5",
+   "fromSide": "bottom",
+   "toNode": "gist-6",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-7",
+   "fromNode": "gist-7",
+   "fromSide": "bottom",
+   "toNode": "file-7",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-7",
+   "fromNode": "gist-6",
+   "fromSide": "right",
+   "toNode": "gist-7",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-8",
+   "fromNode": "gist-8",
+   "fromSide": "bottom",
+   "toNode": "file-8",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-8",
+   "fromNode": "gist-7",
+   "fromSide": "right",
+   "toNode": "gist-8",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-9",
+   "fromNode": "gist-9",
+   "fromSide": "bottom",
+   "toNode": "file-9",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-9",
+   "fromNode": "gist-8",
+   "fromSide": "bottom",
+   "toNode": "gist-9",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-10",
+   "fromNode": "gist-10",
+   "fromSide": "bottom",
+   "toNode": "file-10",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-10",
+   "fromNode": "gist-9",
+   "fromSide": "right",
+   "toNode": "gist-10",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-11",
+   "fromNode": "gist-11",
+   "fromSide": "bottom",
+   "toNode": "file-11",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-11",
+   "fromNode": "gist-10",
+   "fromSide": "right",
+   "toNode": "gist-11",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-12",
+   "fromNode": "gist-12",
+   "fromSide": "bottom",
+   "toNode": "file-12",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-12",
+   "fromNode": "gist-11",
+   "fromSide": "bottom",
+   "toNode": "gist-12",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-13",
+   "fromNode": "gist-13",
+   "fromSide": "bottom",
+   "toNode": "file-13",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-13",
+   "fromNode": "gist-12",
+   "fromSide": "right",
+   "toNode": "gist-13",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-14",
+   "fromNode": "gist-14",
+   "fromSide": "bottom",
+   "toNode": "file-14",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-14",
+   "fromNode": "gist-13",
+   "fromSide": "right",
+   "toNode": "gist-14",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-15",
+   "fromNode": "gist-15",
+   "fromSide": "bottom",
+   "toNode": "file-15",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-15",
+   "fromNode": "gist-14",
+   "fromSide": "bottom",
+   "toNode": "gist-15",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-16",
+   "fromNode": "gist-16",
+   "fromSide": "bottom",
+   "toNode": "file-16",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-16",
+   "fromNode": "gist-15",
+   "fromSide": "right",
+   "toNode": "gist-16",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-17",
+   "fromNode": "gist-17",
+   "fromSide": "bottom",
+   "toNode": "file-17",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-17",
+   "fromNode": "gist-16",
+   "fromSide": "right",
+   "toNode": "gist-17",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-18",
+   "fromNode": "gist-18",
+   "fromSide": "bottom",
+   "toNode": "file-18",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-18",
+   "fromNode": "gist-17",
+   "fromSide": "bottom",
+   "toNode": "gist-18",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-19",
+   "fromNode": "gist-19",
+   "fromSide": "bottom",
+   "toNode": "file-19",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-19",
+   "fromNode": "gist-18",
+   "fromSide": "right",
+   "toNode": "gist-19",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-20",
+   "fromNode": "gist-20",
+   "fromSide": "bottom",
+   "toNode": "file-20",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-20",
+   "fromNode": "gist-19",
+   "fromSide": "right",
+   "toNode": "gist-20",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-21",
+   "fromNode": "gist-21",
+   "fromSide": "bottom",
+   "toNode": "file-21",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-21",
+   "fromNode": "gist-20",
+   "fromSide": "bottom",
+   "toNode": "gist-21",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-22",
+   "fromNode": "gist-22",
+   "fromSide": "bottom",
+   "toNode": "file-22",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-22",
+   "fromNode": "gist-21",
+   "fromSide": "right",
+   "toNode": "gist-22",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-23",
+   "fromNode": "gist-23",
+   "fromSide": "bottom",
+   "toNode": "file-23",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-23",
+   "fromNode": "gist-22",
+   "fromSide": "right",
+   "toNode": "gist-23",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-24",
+   "fromNode": "gist-24",
+   "fromSide": "bottom",
+   "toNode": "file-24",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-24",
+   "fromNode": "gist-23",
+   "fromSide": "bottom",
+   "toNode": "gist-24",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-25",
+   "fromNode": "gist-25",
+   "fromSide": "bottom",
+   "toNode": "file-25",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-25",
+   "fromNode": "gist-24",
+   "fromSide": "right",
+   "toNode": "gist-25",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-26",
+   "fromNode": "gist-26",
+   "fromSide": "bottom",
+   "toNode": "file-26",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-26",
+   "fromNode": "gist-25",
+   "fromSide": "right",
+   "toNode": "gist-26",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-27",
+   "fromNode": "gist-27",
+   "fromSide": "bottom",
+   "toNode": "file-27",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-27",
+   "fromNode": "gist-26",
+   "fromSide": "bottom",
+   "toNode": "gist-27",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-28",
+   "fromNode": "gist-28",
+   "fromSide": "bottom",
+   "toNode": "file-28",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-28",
+   "fromNode": "gist-27",
+   "fromSide": "right",
+   "toNode": "gist-28",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-29",
+   "fromNode": "gist-29",
+   "fromSide": "bottom",
+   "toNode": "file-29",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-29",
+   "fromNode": "gist-28",
+   "fromSide": "right",
+   "toNode": "gist-29",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-30",
+   "fromNode": "gist-30",
+   "fromSide": "bottom",
+   "toNode": "file-30",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-30",
+   "fromNode": "gist-29",
+   "fromSide": "bottom",
+   "toNode": "gist-30",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-31",
+   "fromNode": "gist-31",
+   "fromSide": "bottom",
+   "toNode": "file-31",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-31",
+   "fromNode": "gist-30",
+   "fromSide": "right",
+   "toNode": "gist-31",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-32",
+   "fromNode": "gist-32",
+   "fromSide": "bottom",
+   "toNode": "file-32",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-32",
+   "fromNode": "gist-31",
+   "fromSide": "right",
+   "toNode": "gist-32",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-33",
+   "fromNode": "gist-33",
+   "fromSide": "bottom",
+   "toNode": "file-33",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-33",
+   "fromNode": "gist-32",
+   "fromSide": "bottom",
+   "toNode": "gist-33",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-gistfile-34",
+   "fromNode": "gist-34",
+   "fromSide": "bottom",
+   "toNode": "file-34",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-34",
+   "fromNode": "gist-33",
+   "fromSide": "right",
+   "toNode": "gist-34",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-35",
+   "fromNode": "gist-35",
+   "fromSide": "bottom",
+   "toNode": "file-35",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-35",
+   "fromNode": "gist-34",
+   "fromSide": "right",
+   "toNode": "gist-35",
+   "toSide": "left"
+  },
+  {
+   "id": "edge-gistfile-36",
+   "fromNode": "gist-36",
+   "fromSide": "bottom",
+   "toNode": "file-36",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-seq-36",
+   "fromNode": "gist-35",
+   "fromSide": "bottom",
+   "toNode": "gist-36",
+   "toSide": "top"
+  },
+  {
+   "id": "edge-moc-to-first",
+   "fromNode": "guide-moc",
+   "fromSide": "top",
+   "toNode": "gist-0",
+   "toSide": "bottom"
+  }
+ ]
+}

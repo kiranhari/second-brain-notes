@@ -1,0 +1,19 @@
+---
+title: "Chapter 5.2 — Exercises — Answers"
+tags: [book-notes, algorithms, exercises, answers]
+---
+
+# Chapter 5.2 — Exercises — Answers
+Questions: [[Chapter 5.2 - Exercises]]
+
+1. **Draw a trie.** The root has children for `n`, `i`, `t`, `f`, `a`, `g`, `p`, `c`, `o` (first letters seen); e.g. the `t`-subtree branches again on the second character into `h` (for `th`) and `i` (for `ti`) and `o` (for `to`); `th` further carries a value (since `th` itself is a key) and is also a prefix of nothing else here, while `to` likewise holds a value directly at its 2-character node since `to` is itself one of the listed keys, inserted twice (second insertion simply resets the same value).
+
+2. **Draw a TST.** The TST roots at the first key inserted, `no` — so the very first node has char `n`; subsequent keys starting with earlier/later first letters than `n` branch left/right at the root before ever reaching a `mid` link, whereas `is`, inserted second, could land as a left or right child of the root's `n`-node depending on `i` vs `n`. The key structural difference from the trie: the TST never allocates a full R-size array at any node — each branch exists only for character values actually present, built one BST node at a time.
+
+3. **Null value vs. null link.** A null **value** means "a key passes through or ends near here, but this exact path isn't itself a complete stored key" — the node still exists and might have children. A null **link** means "no key in the table continues this way at all" — nothing exists past this point. If `get()` treated a null value as equivalent to a null link, it would incorrectly report a miss for every prefix-sharing situation even when continuing deeper might find a real value (though in `get()`'s actual logic this distinction is naturally respected because `get` only inspects `x.val` after fully consuming the key, not partway through); conversely, treating a null link as if it just meant "null value, keep going" would cause a `NullPointerException` trying to recurse into a nonexistent child node.
+
+4. **Space estimate.** By Proposition I, links range between `RN` and `RNw`. With no shared prefixes (every first character different), the trie is a "flat fan" — each of the 500,000 keys needs its own full chain of 12 nodes at R=36 links each in the worst case (no shared prefixes means essentially no savings from shared structure): `RNw = 36 × 500,000 × 12 = 216,000,000` links. The best-case lower bound `RN = 36 × 500,000 = 18,000,000` links applies only if all keys shared a long common prefix, which contradicts this question's "no shared prefixes" assumption — so the realistic estimate here is close to the upper bound, ~216 million links.
+
+5. **TST vs. trie tradeoff.** TST, for two reasons central to this section: (1) Unicode means R is enormous (65,536), making an R-way trie's `(8R+56)N`-to-`Nw` space cost prohibitive per the book's own table; (2) product names are not uniformly random, likely having skewed, structured character distributions (brand prefixes, common words) that TSTs adapt to automatically without any special tuning, exactly as the book's CA-license-plate and phone-book analogies describe.
+
+6. **Longest prefix trace.** Starting at root, follow `s`→`h`→`e` — at the `she` node (value=0, non-null), remember `length=3`. Continue to `l` (no value, length stays 3), `t`? — wait, tracing `shelters`: after `she`, next chars are `l`,`t`,`e`,`r`,`s` — the trie (per the book's own worked figure for `"shelters"` on p.740) has no further path matching `l` beyond `she`'s existing `shells`/`shell` branch's own continuation, and the search terminates at a null link partway through `shelters`'s remaining characters. The remembered `length` stays at `3` (from the `she` match), so `longestPrefixOf("shelters")` returns `"she"` — exactly matching the book's own stated result for this example.

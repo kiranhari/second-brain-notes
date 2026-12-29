@@ -1,0 +1,822 @@
+{
+  "nodes": [
+    {
+      "id": "group-chapters",
+      "type": "group",
+      "x": -40,
+      "y": -80,
+      "width": 1960,
+      "height": 2560,
+      "label": "Chapters at a glance",
+      "color": "4"
+    },
+    {
+      "id": "card-intro",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "text": "**Introduction \u2014 Who James Clear Is and How to Use This Workbook**\n\nJames Clear turned a near-fatal injury into a decade of small habits that made him a college honors graduate, habits expert, then author.\n\n- Workbook structure: Summary, Lessons, Issues, Goals, Action Steps, Checklist per chapter.\n- Revisit your answers every 4-8 weeks to see real progress.\n- Personal recovery story is motivating, not proof the workbook format itself works.",
+      "color": "6"
+    },
+    {
+      "id": "link-intro",
+      "type": "file",
+      "x": 0,
+      "y": 290,
+      "width": 440,
+      "height": 60,
+      "file": "Introduction.md"
+    },
+    {
+      "id": "card-ch1",
+      "type": "text",
+      "x": 480,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 1: The Surprising Power of Atomic Habits**\n\nTiny 1% improvements compound into large results, and systems (not goals) are what sustain them.\n\n- 1% daily for a year compounds to ~37% better.\n- Valley of Disappointment: no visible result yet, where most people quit.\n- Plateau of Latent Potential: where compounding finally becomes visible.\n- 4 reasons systems beat goals (shared goals, temporary wins, happiness, long-term progress).",
+      "color": "6"
+    },
+    {
+      "id": "link-ch1",
+      "type": "file",
+      "x": 480,
+      "y": 290,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 1 - The Surprising Power of Atomic Habits.md"
+    },
+    {
+      "id": "card-ch2",
+      "type": "text",
+      "x": 960,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 2: How Your Habits Shape Your Identity**\n\nHabits are 'votes' for the identity you believe you have; identity-based change outlasts outcome-based change.\n\n- Three levels of change: outcomes \u2192 processes \u2192 identity.\n- Two-step method: decide who you want to be, then gather small evidence for it.\n- Identity change is a double-edged sword \u2014 it can entrench limiting beliefs too.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch2",
+      "type": "file",
+      "x": 960,
+      "y": 290,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 2 - How Your Habits Shape Your Identity (and Vice Versa).md"
+    },
+    {
+      "id": "card-ch3",
+      "type": "text",
+      "x": 1440,
+      "y": 0,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 3: How to Build Better Habits in 4 Simple Steps**\n\nEvery habit runs on a cue-craving-response-reward loop; the Four Laws each target one stage of it.\n\n- Four Laws: make it obvious, attractive, easy, satisfying.\n- Inverse Four Laws break a bad habit: invisible, unattractive, difficult, unsatisfying.\n- You crave the state change a habit produces, not the habit itself.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch3",
+      "type": "file",
+      "x": 1440,
+      "y": 290,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 3 - How to Build Better Habits in 4 Simple Steps.md"
+    },
+    {
+      "id": "card-ch4",
+      "type": "text",
+      "x": 0,
+      "y": 420,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 4: The Man Who Didn't Look Right**\n\nYou must become aware of a habit and its cue before you can deliberately change it.\n\n- Pointing-and-Calling: name a cue out loud to raise it to conscious awareness.\n- Habits Scorecard: list daily habits, tag good/bad/neutral \u2014 observe only, don't judge yet.\n- Opens Part Two: Make It Obvious.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch4",
+      "type": "file",
+      "x": 0,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 4 - The Man Who Didn't Look Right.md"
+    },
+    {
+      "id": "card-ch5",
+      "type": "text",
+      "x": 480,
+      "y": 420,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 5: The Best Way to Start a New Habit**\n\nSpecific when/where plans and stacking onto existing habits reliably beat vague intentions.\n\n- Implementation intention: 'I will [Behavior] on [Date] at [Time] in [Place].'\n- Habit stacking: 'After I [Current habit], I will [New habit].'\n- 91% of planners exercised weekly vs. 35-38% without a specific plan.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch5",
+      "type": "file",
+      "x": 480,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 5 - The Best Way to Start a New Habit.md"
+    },
+    {
+      "id": "card-ch6",
+      "type": "text",
+      "x": 960,
+      "y": 420,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 6: Motivation is Overrated**\n\nBehavior is a function of the person in their environment \u2014 redesign the space, not just your willpower.\n\n- Sight is the strongest catalyst of behavior.\n- One space, one use: mixing contexts (e.g. eating at your desk) blurs habit cues.\n- Good environments expose positive cues and conceal negative ones.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch6",
+      "type": "file",
+      "x": 960,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 6 - Motivation is Overrated; Environment Often Matters More.md"
+    },
+    {
+      "id": "card-ch7",
+      "type": "text",
+      "x": 1440,
+      "y": 420,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 7: The Secret of Self-Control**\n\nDisciplined people have engineered fewer bad-habit triggers into their lives \u2014 they aren't better at resisting temptation.\n\n- Vietnam heroin study: ~9 in 10 soldiers shed addiction once removed from the triggering environment.\n- Cue-induced wanting can persist long after a habit stops.\n- Closes Part Two; Part Three (Make It Attractive) begins at Ch.8.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch7",
+      "type": "file",
+      "x": 1440,
+      "y": 710,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 7 - The Secret of Self-Control.md"
+    },
+    {
+      "id": "card-ch8",
+      "type": "text",
+      "x": 0,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 8: How to Make a Habit Irresistible**\n\nAnticipation of a reward, not the reward itself, is the real driver of habitual action.\n\n- Supernormal stimulus: an exaggerated cue that triggers a stronger-than-natural response.\n- Temptation bundling: pair a needed action with a wanted one (Premack's Principle).\n- Combined formula: stack the need, then bundle the want onto it.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch8",
+      "type": "file",
+      "x": 0,
+      "y": 1130,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 8 - How to Make a Habit Irresistible.md"
+    },
+    {
+      "id": "card-ch9",
+      "type": "text",
+      "x": 480,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 9: Family and Friends in Shaping Your Habits**\n\nWe imitate the close, the many, and the powerful \u2014 habits spread socially before they spread individually.\n\n- Asch conformity: people agree with a unanimous majority even against their own senses.\n- Shared identity with a group amplifies a habit's attractiveness.\n- Actionable strategy: join or build a culture whose norm already matches your goal.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch9",
+      "type": "file",
+      "x": 480,
+      "y": 1130,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 9 - The Role of Family and Friends in Shaping Your Habits.md"
+    },
+    {
+      "id": "card-ch10",
+      "type": "text",
+      "x": 960,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 10: Find and Fix the Causes of Bad Habits**\n\nA craving expresses a deep, stable underlying motive \u2014 only the habits used to satisfy it change over time.\n\n- Cue \u2192 brain predicts outcome \u2192 feeling \u2192 action.\n- Reframe 'have to' as 'get to' to make a hard habit feel like opportunity.\n- Ask: is this the only way to satisfy this motive? List good-habit alternatives.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch10",
+      "type": "file",
+      "x": 960,
+      "y": 1130,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 10 - How to Find and Fix the Causes of Your Bad Habits.md"
+    },
+    {
+      "id": "card-ch11",
+      "type": "text",
+      "x": 1440,
+      "y": 840,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 11: Walk Slowly, but Never Backward**\n\nRepetition, not time elapsed or perfection, is what actually builds automaticity.\n\n- Motion (planning) feels like progress but produces no result; action does.\n- Automaticity: a behavior runs with little conscious effort after enough repetitions.\n- Opens Part Four: Make It Easy.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch11",
+      "type": "file",
+      "x": 1440,
+      "y": 1130,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 11 - Walk Slowly, but Never Backward.md"
+    },
+    {
+      "id": "card-ch12",
+      "type": "text",
+      "x": 0,
+      "y": 1260,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 12: The Law of Least Effort**\n\nGiven two similarly attractive options, people default to whichever takes less effort \u2014 so design your environment accordingly.\n\n- We form habits for their results, not the habits themselves.\n- Remove friction from good habits (lay out clothes the night before).\n- Add friction to bad habits (keep your phone out of reach while working).",
+      "color": "6"
+    },
+    {
+      "id": "link-ch12",
+      "type": "file",
+      "x": 0,
+      "y": 1550,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 12 - The Law of Least Effort.md"
+    },
+    {
+      "id": "card-ch13",
+      "type": "text",
+      "x": 480,
+      "y": 1260,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 13: The Two-Minute Rule**\n\nShrink any new habit to a version that takes under two minutes, and let that be the real habit you're building.\n\n- Gateway habit: 'tie my running shoes' instead of 'run 3 miles.'\n- The two minutes is really about reinforcing identity, not just starting small.\n- Habit shaping: raise difficulty in graduated phases once each stage is mastered.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch13",
+      "type": "file",
+      "x": 480,
+      "y": 1550,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 13 - How to Stop Procrastinating by Using the Two-Minute Rule.md"
+    },
+    {
+      "id": "card-ch14",
+      "type": "text",
+      "x": 960,
+      "y": 1260,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 14: Make Good Habits Inevitable**\n\nCommitment devices and one-time actions lock in good behavior before temptation has a chance to intervene.\n\n- Commitment device: a present choice that compels good behavior and restrains bad behavior later.\n- One-time action: a single upfront effort needing no ongoing maintenance (buying a good mattress).\n- Closes Part Four; Part Five (Make It Satisfying) begins at Ch.15.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch14",
+      "type": "file",
+      "x": 960,
+      "y": 1550,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 14 - How to Make Good Habits Inevitable and Bad Habits Impossible.md"
+    },
+    {
+      "id": "card-ch15",
+      "type": "text",
+      "x": 1440,
+      "y": 1260,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 15: The Cardinal Rule of Behavior Change**\n\nWe repeat what's immediately rewarded and avoid what's immediately punished \u2014 so reward completion, not just intention.\n\n- Bad habits: instant reward, delayed cost. Good habits: often the reverse.\n- The reinforcement chosen must support your desired identity, not undercut it.\n- Incentives start a habit; identity is what sustains it.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch15",
+      "type": "file",
+      "x": 1440,
+      "y": 1550,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 15 - The Cardinal Rule of Behavior Change.md"
+    },
+    {
+      "id": "card-ch16",
+      "type": "text",
+      "x": 0,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 16: Stick with Good Habits Every Day**\n\nA simple visual habit tracker is simultaneously obvious, attractive, and satisfying.\n\n- Most basic tracker: a calendar crossed off each day you follow through.\n- Never miss twice \u2014 resume immediately after any single missed day.\n- Automate tracking, limit it to critical habits, and record it right after the habit.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch16",
+      "type": "file",
+      "x": 0,
+      "y": 1970,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 16 - How to Stick with Good Habits Every Day.md"
+    },
+    {
+      "id": "card-ch17",
+      "type": "text",
+      "x": 480,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 17: Accountability Partners**\n\nA habit contract with a witnessed penalty makes the cost of skipping a habit immediate and real.\n\n- Without a painful consequence, bad behavior tends to get ignored.\n- Habit contract: a stated commitment plus a calibrated penalty, witnessed by a partner.\n- Even an informal accountability partner (no formal contract) still helps.\n- Closes Part Five; Part Six (Advanced Tactics) begins at Ch.18.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch17",
+      "type": "file",
+      "x": 480,
+      "y": 1970,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 17 - How an Accountability Partner Can Change Everything.md"
+    },
+    {
+      "id": "card-ch18",
+      "type": "text",
+      "x": 960,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 18: The Truth About Talent**\n\nGenes determine which arena a trait helps in, not whether effort matters \u2014 use them as a diagnostic, not an excuse.\n\n- Explore broadly, then exploit (stick with) whatever already works ~80-90% of the time.\n- Four questions to find your strengths: what's fun-but-work-to-others, flow, relative outperformance, what comes naturally.\n- When you can't out-skill others, specialize into a narrower niche.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch18",
+      "type": "file",
+      "x": 960,
+      "y": 1970,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 18 - The Truth About Talent.md"
+    },
+    {
+      "id": "card-ch19",
+      "type": "text",
+      "x": 1440,
+      "y": 1680,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 19: The Goldilocks Rule**\n\nPeak motivation sits right at the edge of your current ability \u2014 and boredom, not failure, is the real long-term threat.\n\n- Flow: full engagement from working at just-manageable difficulty.\n- Variable reward (novelty/surprise) keeps a habit interesting.\n- Mastery itself erodes novelty, which is why even successful habits need refreshing.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch19",
+      "type": "file",
+      "x": 1440,
+      "y": 1970,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 19 - The Goldilocks Rule.md"
+    },
+    {
+      "id": "card-ch20",
+      "type": "text",
+      "x": 0,
+      "y": 2100,
+      "width": 440,
+      "height": 280,
+      "text": "**Chapter 20: The Downside of Creating Good Habits**\n\nMastery breeds mechanical execution and defensiveness against feedback precisely where review matters most.\n\n- Pair habits with deliberate practice to keep improving past automaticity.\n- Reflect with: what went well, what could've been better, what did I learn.\n- Anchor identity to durable traits, not a single role, to stay open to honest feedback.",
+      "color": "6"
+    },
+    {
+      "id": "link-ch20",
+      "type": "file",
+      "x": 0,
+      "y": 2390,
+      "width": 440,
+      "height": 60,
+      "file": "Chapter 20 - The Downside of Creating Good Habits.md"
+    },
+    {
+      "id": "card-conclusion",
+      "type": "text",
+      "x": 480,
+      "y": 2100,
+      "width": 440,
+      "height": 280,
+      "text": "**Conclusion: The Secret to Results That Last**\n\nThe Four Laws recap, and a reminder that habit change is a never-ending process, not a finish line.\n\n- Four Laws: obvious, attractive, easy, satisfying \u2014 invert each to break a bad habit.\n- When habit change fails, the problem is in the system, not the person.",
+      "color": "6"
+    },
+    {
+      "id": "link-conclusion",
+      "type": "file",
+      "x": 480,
+      "y": 2390,
+      "width": 440,
+      "height": 60,
+      "file": "Conclusion - The Secret to Results That Last.md"
+    },
+    {
+      "id": "card-bonus",
+      "type": "text",
+      "x": 960,
+      "y": 2100,
+      "width": 440,
+      "height": 280,
+      "text": "**Bonus: Little Lessons from the Four Laws**\n\nA mechanism-level recap: awareness precedes craving, feeling precedes thinking, and satisfaction tracks the expectation/reward gap.\n\n- Actions reveal true motivation more honestly than stated intentions.\n- Self-control isn't inherently rewarding \u2014 it only ignores a craving, never satisfies it.\n- This is the final unit in the source.",
+      "color": "6"
+    },
+    {
+      "id": "link-bonus",
+      "type": "file",
+      "x": 960,
+      "y": 2390,
+      "width": 440,
+      "height": 60,
+      "file": "Bonus Chapter - Little Lessons from the Four Laws.md"
+    },
+    {
+      "id": "group-guides",
+      "type": "group",
+      "x": -40,
+      "y": 2560,
+      "width": 1920,
+      "height": 160,
+      "label": "Guides & Trackers",
+      "color": "5"
+    },
+    {
+      "id": "guide-moc",
+      "type": "file",
+      "x": -40,
+      "y": 2610,
+      "width": 440,
+      "height": 90,
+      "file": "Atomic Habits Workbook - MOC.md",
+      "color": "1"
+    },
+    {
+      "id": "guide-cheatsheet",
+      "type": "file",
+      "x": 440,
+      "y": 2610,
+      "width": 440,
+      "height": 90,
+      "file": "Atomic Habits Workbook - Cheat Sheet.md"
+    },
+    {
+      "id": "guide-flashcards",
+      "type": "file",
+      "x": 920,
+      "y": 2610,
+      "width": 440,
+      "height": 90,
+      "file": "Flashcards/Atomic Habits Workbook - Flashcards.md"
+    },
+    {
+      "id": "guide-links",
+      "type": "file",
+      "x": 1400,
+      "y": 2610,
+      "width": 440,
+      "height": 90,
+      "file": "Atomic Habits Workbook - Links.md"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-intro-link",
+      "fromNode": "card-intro",
+      "toNode": "link-intro",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch1-link",
+      "fromNode": "card-ch1",
+      "toNode": "link-ch1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-intro-card-ch1",
+      "fromNode": "card-intro",
+      "toNode": "card-ch1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch2-link",
+      "fromNode": "card-ch2",
+      "toNode": "link-ch2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch1-card-ch2",
+      "fromNode": "card-ch1",
+      "toNode": "card-ch2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch3-link",
+      "fromNode": "card-ch3",
+      "toNode": "link-ch3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch2-card-ch3",
+      "fromNode": "card-ch2",
+      "toNode": "card-ch3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch4-link",
+      "fromNode": "card-ch4",
+      "toNode": "link-ch4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch3-card-ch4",
+      "fromNode": "card-ch3",
+      "toNode": "card-ch4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch5-link",
+      "fromNode": "card-ch5",
+      "toNode": "link-ch5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch4-card-ch5",
+      "fromNode": "card-ch4",
+      "toNode": "card-ch5",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch6-link",
+      "fromNode": "card-ch6",
+      "toNode": "link-ch6",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch5-card-ch6",
+      "fromNode": "card-ch5",
+      "toNode": "card-ch6",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch7-link",
+      "fromNode": "card-ch7",
+      "toNode": "link-ch7",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch6-card-ch7",
+      "fromNode": "card-ch6",
+      "toNode": "card-ch7",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch8-link",
+      "fromNode": "card-ch8",
+      "toNode": "link-ch8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch7-card-ch8",
+      "fromNode": "card-ch7",
+      "toNode": "card-ch8",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch9-link",
+      "fromNode": "card-ch9",
+      "toNode": "link-ch9",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch8-card-ch9",
+      "fromNode": "card-ch8",
+      "toNode": "card-ch9",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch10-link",
+      "fromNode": "card-ch10",
+      "toNode": "link-ch10",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch9-card-ch10",
+      "fromNode": "card-ch9",
+      "toNode": "card-ch10",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch11-link",
+      "fromNode": "card-ch11",
+      "toNode": "link-ch11",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch10-card-ch11",
+      "fromNode": "card-ch10",
+      "toNode": "card-ch11",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch12-link",
+      "fromNode": "card-ch12",
+      "toNode": "link-ch12",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch11-card-ch12",
+      "fromNode": "card-ch11",
+      "toNode": "card-ch12",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch13-link",
+      "fromNode": "card-ch13",
+      "toNode": "link-ch13",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch12-card-ch13",
+      "fromNode": "card-ch12",
+      "toNode": "card-ch13",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch14-link",
+      "fromNode": "card-ch14",
+      "toNode": "link-ch14",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch13-card-ch14",
+      "fromNode": "card-ch13",
+      "toNode": "card-ch14",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch15-link",
+      "fromNode": "card-ch15",
+      "toNode": "link-ch15",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch14-card-ch15",
+      "fromNode": "card-ch14",
+      "toNode": "card-ch15",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch16-link",
+      "fromNode": "card-ch16",
+      "toNode": "link-ch16",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch15-card-ch16",
+      "fromNode": "card-ch15",
+      "toNode": "card-ch16",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-ch17-link",
+      "fromNode": "card-ch17",
+      "toNode": "link-ch17",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch16-card-ch17",
+      "fromNode": "card-ch16",
+      "toNode": "card-ch17",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch18-link",
+      "fromNode": "card-ch18",
+      "toNode": "link-ch18",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch17-card-ch18",
+      "fromNode": "card-ch17",
+      "toNode": "card-ch18",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch19-link",
+      "fromNode": "card-ch19",
+      "toNode": "link-ch19",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch18-card-ch19",
+      "fromNode": "card-ch18",
+      "toNode": "card-ch19",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-ch20-link",
+      "fromNode": "card-ch20",
+      "toNode": "link-ch20",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch19-card-ch20",
+      "fromNode": "card-ch19",
+      "toNode": "card-ch20",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-conclusion-link",
+      "fromNode": "card-conclusion",
+      "toNode": "link-conclusion",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-ch20-card-conclusion",
+      "fromNode": "card-ch20",
+      "toNode": "card-conclusion",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-bonus-link",
+      "fromNode": "card-bonus",
+      "toNode": "link-bonus",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-card-conclusion-card-bonus",
+      "fromNode": "card-conclusion",
+      "toNode": "card-bonus",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge-moc-intro",
+      "fromNode": "guide-moc",
+      "toNode": "card-intro",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+ "nodes": [
+  {
+   "id": "8a073f4a41dc44a1",
+   "type": "group",
+   "x": 30,
+   "y": 60,
+   "width": 2420,
+   "height": 1984,
+   "label": "Chapters at a glance"
+  },
+  {
+   "id": "4c8190d383784678",
+   "type": "text",
+   "x": 60,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 1 — Introduction**\n\nDistributed systems trade one easy-to-reason-about computer for many unreliable ones, purely to buy scale, fault tolerance, or isolation; MapReduce hides that complexity behind Map/Reduce.\n\n- Scalable speedup is bounded by whatever shared resource isn't multiplied (DB, switch)\n- Availability (keeps serving) vs. recoverability (pauses, resumes correctly)\n- Strong consistency = ask everyone; weak = risk staleness for speed\n- Shuffle is the one genuinely networked step in MapReduce\n- ELI5: 1000 friends shout word-sightings (Map); sorters pile them by word (Shuffle); one friend counts each pile (Reduce)",
+   "color": "4"
+  },
+  {
+   "id": "0d862aee27754ab2",
+   "type": "file",
+   "x": 60,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 1 - Introduction.md"
+  },
+  {
+   "id": "e6e2ce2105d04d9a",
+   "type": "text",
+   "x": 540,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 2 — RPC and Threads**\n\nGo gives cheap threads (goroutines), but any two goroutines touching shared memory without a lock creates a race that often passes tests silently.\n\n- Race = unsynchronized shared access with >=1 writer; only -race or discipline catches it\n- Closure-over-loop-variable bug is the most common Lab 1 bug\n- Channels: synchronous, mutex-protected message pipes, an alternative to locks\n- Three crawler designs: serial -> locks -> channels, never mix both on same state\n- Buggy racy code usually still 'works' in testing - that proves nothing"
+  },
+  {
+   "id": "e01fbfeab68245fd",
+   "type": "file",
+   "x": 540,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 2 - RPC and Threads.md"
+  },
+  {
+   "id": "7c7f8ab9528f40c1",
+   "type": "text",
+   "x": 1020,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 3 — GFS**\n\nSingle master + dumb chunkservers + primary/lease writes buy huge cheap storage by giving up strong consistency.\n\n- Lease: time-bounded write authority - 'can't detect failure, only time it out'\n- Version numbers distinguish stale replicas after reassignment\n- Record append tolerates duplicates/padding instead of paying for exactly-once\n- Two deliberately-bad replication examples show 'just keep two copies' != fault tolerance\n- Split brain risk is the recurring GFS danger, resurfacing in every later leader design"
+  },
+  {
+   "id": "898fb24410234111",
+   "type": "file",
+   "x": 1020,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 3 - GFS.md"
+  },
+  {
+   "id": "3457bd51c9a54434",
+   "type": "text",
+   "x": 1500,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 4 — Primary-Backup Replication**\n\nVMware FT replicates a whole VM at the instruction level, forwarding only non-deterministic inputs and withholding output until the backup acks.\n\n- Output rule: never expose an effect until its cause is durably replicated - reused everywhere later\n- Bounce buffer pins interrupt timing so replay stays deterministic\n- Test-and-set split-brain fix admittedly just relocates the single point of failure\n- Fixed properly later by Raft (Lab 2+)\n- Non-determinism catalogue (inputs, odd instructions, multi-core interleaving) is a general hidden-assumption checklist"
+  },
+  {
+   "id": "7ac6abf304d5490f",
+   "type": "file",
+   "x": 1500,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 4 - Primary-Backup Replication.md"
+  },
+  {
+   "id": "77c419a9f81c4475",
+   "type": "text",
+   "x": 1980,
+   "y": 140,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 5 — Go, Threads, and Raft**\n\nNearly every Raft lab bug comes from holding a lock across a blocking RPC, or failing to re-check term/role after reacquiring a lock.\n\n- 'Locks protect invariants, not variables' - reframes debugging entirely\n- Bug 1: lock held across RPC risks deadlock/serialization\n- Bug 2: stale term/role after reacquiring a lock released around a call\n- Always re-check a condition in a for-loop around cond.Wait()\n- Course rule: always Broadcast, never just Signal"
+  },
+  {
+   "id": "8c92e2547f774675",
+   "type": "file",
+   "x": 1980,
+   "y": 516,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 5 - Go, Threads, and Raft.md"
+  },
+  {
+   "id": "e565741cc0cc4cfa",
+   "type": "text",
+   "x": 60,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 6 — Fault Tolerance Raft (1)**\n\nRaft fixes split-brain by requiring majority approval for every decision, so no two decisions can ever disagree.\n\n- Majority overlap: any two majorities of 2F+1 servers share >=1 server\n- Term = span with at most one leader, used to detect stale leadership\n- Commit = entry replicated to a majority of logs\n- Piggybacked commit index rides the next AppendEntries - no separate RPC\n- Lecture deliberately ends on an unresolved log-divergence cliffhanger, resolved in L7"
+  },
+  {
+   "id": "3bd8968c6fa8458d",
+   "type": "file",
+   "x": 60,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 6 - Fault Tolerance Raft (1).md"
+  },
+  {
+   "id": "b0d0262298d04d19",
+   "type": "text",
+   "x": 540,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 7 — Fault Tolerance Raft (2)**\n\nA new leader forces follower logs identical via nextIndex backtracking; election rules guarantee it already has every committed entry.\n\n- nextIndex backtracking: probe backward until logs agree, then overwrite the rest\n- Commit-own-term-only rule avoids the Figure 8 danger of miscounting an old entry as committed\n- 'Longest log wins' is a rejected strawman - the real rule is subtler\n- Snapshotting (InstallSnapshot RPC) bounds log growth - admitted by the lecturer as genuinely messy\n- Sets up linearizability as the formal correctness definition, carried into L8"
+  },
+  {
+   "id": "c22d250e221b45e7",
+   "type": "file",
+   "x": 540,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 7 - Fault Tolerance Raft (2).md"
+  },
+  {
+   "id": "cd8240a042a14d42",
+   "type": "text",
+   "x": 1020,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 8 — Zookeeper**\n\nZooKeeper deliberately drops linearizable reads to scale throughput, keeping just enough ordering for clients to rebuild stronger guarantees.\n\n- Zab is 'almost identical to Raft' under the hood\n- Linearizable writes + FIFO client order + ordered watches is the actual guarantee\n- zxid is the monotonic ID clients use to bound staleness; sync() forces freshness\n- Watches are the primitive client 'recipes' (locks, leader election) are built from\n- Giving up a guarantee on purpose is legitimate design, not failure"
+  },
+  {
+   "id": "2b97fc2cbaac4796",
+   "type": "file",
+   "x": 1020,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 8 - Zookeeper.md"
+  },
+  {
+   "id": "a1e509f3713041bd",
+   "type": "text",
+   "x": 1500,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 9 — More Replication, CRAQ**\n\nChain replication gets strong consistency via a head-to-tail pipeline; CRAQ lets any node answer reads via dirty/clean version tagging.\n\n- Commit = reaching the tail, not a majority vote - structurally simpler than Raft\n- CRAQ: dirty/clean tags let any replica serve reads, not just the tail\n- Trade: needs an external configuration manager (often Raft/Paxos/ZooKeeper) for chain membership\n- Honest about two weaknesses: single-slow-node intolerance and unresolved 'gray failure'\n- Contrasts directly with both Raft's majority voting and ZooKeeper's stale-read tradeoff"
+  },
+  {
+   "id": "58c4e1e1bdb745ab",
+   "type": "file",
+   "x": 1500,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 9 - More Replication, CRAQ.md"
+  },
+  {
+   "id": "abf60f9f08ea440d",
+   "type": "text",
+   "x": 1980,
+   "y": 626,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 10 — Cloud Replicated DB, Aurora**\n\nAurora gets 35x the throughput of mirrored MySQL-on-EBS by shipping only small redo-log records to a quorum of storage replicas.\n\n- The bottleneck was network bytes, not server count - 6 replicas beat 4 because what's shipped shrank\n- N/W/R quorum (6/4/3): R+W>N guarantees any read overlaps the latest write\n- Storage servers hold an old snapshot + pending log, applying lazily on demand\n- DB reads skip quorum entirely by tracking each server's log frontier directly\n- Protection Groups (~10GB shards) enable ~100x parallel re-replication after a failure"
+  },
+  {
+   "id": "2fd32a995de44a27",
+   "type": "file",
+   "x": 1980,
+   "y": 1002,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 10 - Cloud Replicated DB, Aurora.md"
+  },
+  {
+   "id": "8da30d94a8824d23",
+   "type": "text",
+   "x": 60,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 11 — Cache Consistency Frangipani**\n\nOne distributed lock service does cache coherence, atomicity, and crash recovery all at once via a shared-storage write-ahead log.\n\n- No-cache-without-lock invariant ties caching and coherence to the same lock\n- Holding all locks until done = atomicity, for free from the same primitive\n- Log lives in shared storage (Petal), not local disk, so another node can replay it\n- Version numbers skip stale replay - the same idea as JPA @Version/ETags\n- Good design != lasting influence: Frangipani's niche was overtaken by DB-style and GFS-style systems"
+  },
+  {
+   "id": "6a794e2890c54b9f",
+   "type": "file",
+   "x": 60,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 11 - Cache Consistency Frangipani.md"
+  },
+  {
+   "id": "13a8b9dbe6054d04",
+   "type": "text",
+   "x": 540,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 12 — Distributed Transactions**\n\n2PL gives serializable isolation; 2PC gives atomic commit across shards - but 2PC's 'yes' voter can block forever if the coordinator crashes.\n\n- 2PC phases: prepare (durable vote) then commit/abort\n- Blocking window is structurally unsafe in both directions, not a mere bug\n- 2PC vs. Raft: 2PC needs every participant to act; Raft needs only a majority - different problems\n- Durable-log-before-promise is reused verbatim inside Raft itself\n- Motivates replicating the coordinator itself - exactly what Spanner does next"
+  },
+  {
+   "id": "61c98fbf70a249b7",
+   "type": "file",
+   "x": 540,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 12 - Distributed Transactions.md"
+  },
+  {
+   "id": "d0a7e39172ea49a4",
+   "type": "text",
+   "x": 1020,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 13 — Spanner**\n\nSpanner gets real ACID transactions globally by running 2PC over Paxos-replicated participants and using TrueTime plus commit-wait for external consistency.\n\n- Fixes L12's 2PC-blocking problem by Paxos-replicating the coordinator - 'a really big deal'\n- Snapshot isolation alone gives serializability even with bad clocks\n- TrueTime returns an honest [earliest,latest] interval instead of one clock value\n- Commit-wait: delay commit until earliest>timestamp, proving 'happened before now'\n- CockroachDB is named as this design's real-world lineage"
+  },
+  {
+   "id": "d00b3d91574a4657",
+   "type": "file",
+   "x": 1020,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 13 - Spanner.md"
+  },
+  {
+   "id": "7a0420e14a634733",
+   "type": "text",
+   "x": 1500,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 14 — Optimistic Concurrency Control**\n\nFaRM gets ~100x Spanner's speed via one-sided RDMA, which removes remote CPU involvement entirely and forces optimistic concurrency control.\n\n- One-sided RDMA has zero remote software involvement, so remote locking isn't available\n- OCC: read without locking, buffer writes, validate a packed version+lock word via CAS at commit\n- Lock phase never blocks on conflict - it just rejects and aborts\n- Version-number+lock-bit packed word reused in JPA/Kubernetes/DynamoDB-style patterns\n- OCC's 'works best with few conflicts' caveat is real - validated by Google Omega/Borg contention evidence"
+  },
+  {
+   "id": "e498e957c12f400b",
+   "type": "file",
+   "x": 1500,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 14 - Optimistic Concurrency Control.md"
+  },
+  {
+   "id": "576824e365dd4b3e",
+   "type": "text",
+   "x": 1980,
+   "y": 1112,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 15 — Big Data Spark**\n\nSpark replaces MapReduce's rigid two-stage model with RDDs built lazily via a lineage graph, keeping iterative work in memory.\n\n- Lineage graph (DAG) is built before anything runs - laziness is the core idea\n- Narrow transformations (per-partition) are cheap to recompute; wide ones (need a shuffle) are expensive\n- Failure recovery = recompute only the lost partitions from lineage, not from scratch\n- cache()/persist() materialize output instead of discarding it between stages\n- Lecturer's own candid uncertainty about cache() vs. HDFS checkpointing was later confirmed correct"
+  },
+  {
+   "id": "2fee4df027ff4d87",
+   "type": "file",
+   "x": 1980,
+   "y": 1488,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 15 - Big Data Spark.md"
+  },
+  {
+   "id": "e8d4c397aef8489a",
+   "type": "text",
+   "x": 60,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 16 — Cache Consistency Memcached**\n\nFacebook's dumb, database-agnostic lookaside cache gives huge capacity gains, but its ignorance forces hand-built leases and gutter servers afterward.\n\n- Invalidate (delete) on write, never update - delete is idempotent and order-independent\n- Lease: token to the first misser, collapsing a thundering herd into one DB query\n- Gutter servers absorb load when a real memcached server fails\n- Regional pools share capacity for unpopular keys across clusters\n- Complexity comes from assembling independently-designed pieces, not co-designing cache+DB"
+  },
+  {
+   "id": "7a96a51b7e3a4821",
+   "type": "file",
+   "x": 60,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 16 - Cache Consistency Memcached.md"
+  },
+  {
+   "id": "6c0c97a12c97478b",
+   "type": "text",
+   "x": 540,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 17 — COPS Causal Consistency**\n\nCOPS gets purely-local reads and writes everywhere by having clients carry an explicit dependency context with every write.\n\n- Causal+ = causal ordering plus deterministic last-writer-wins (Lamport clocks) for real conflicts\n- Remote shards delay revealing a write until its dependencies are locally visible\n- Ordering info travels with the data instead of making clients block - same move as Raft's piggybacked commit index\n- Cascading dependency waits are a hidden, easy-to-underestimate cost\n- The ACL/photo-list counterexample proves causal consistency has a real expressiveness ceiling"
+  },
+  {
+   "id": "b338c31ea72a4673",
+   "type": "file",
+   "x": 540,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 17 - COPS Causal Consistency.md"
+  },
+  {
+   "id": "0202d09a3a7143ef",
+   "type": "text",
+   "x": 1020,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 18 — Fork Consistency Certificate Transparency**\n\nCertificate Transparency can't stop a lying CA/log, but forces any lie to leave unforgeable, detectable evidence via an append-only Merkle tree.\n\n- Signed Tree Head (STH) is a non-repudiable commitment to one specific log history\n- Fork consistency: once forked, a client stays pinned to that fork - never silently switched back\n- Gossip between parties comparing STHs is the only way a fork is ever actually detected\n- Detection-only, not prevention - and real CT deployments don't gossip much yet\n- Previews Bitcoin (L19) as reusing this same equivocation/fork/gossip pattern"
+  },
+  {
+   "id": "bc610b75e8e54b09",
+   "type": "file",
+   "x": 1020,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 18 - Fork Consistency Certificate Transparency.md"
+  },
+  {
+   "id": "dc32b56010a445b5",
+   "type": "text",
+   "x": 1500,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 19 — Bitcoin**\n\nBitcoin solves Raft's consensus problem for open, anonymous, possibly-malicious membership by substituting majority-of-CPU-time for majority-of-known-servers.\n\n- Proof of work: find a nonce giving the block hash N leading zero bits - a scarce resource standing in for a vote\n- Longest-chain rule gives probabilistic convergence, not Raft's mathematical certainty - don't conflate the two\n- Confirmations turn 'probably final' into 'economically infeasible to reverse'\n- 51% attack: majority hashpower can out-race the honest chain\n- Lecturer's own live worry: a few largest mining pools might already be near a combinable majority"
+  },
+  {
+   "id": "5286d5012f284b35",
+   "type": "file",
+   "x": 1500,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 19 - Bitcoin.md"
+  },
+  {
+   "id": "c4546bb9113b45cb",
+   "type": "text",
+   "x": 1980,
+   "y": 1598,
+   "width": 440,
+   "height": 360,
+   "text": "**Lecture 20 — Blockstack**\n\nBlockstack decouples who agrees on order (piggybacked on real Bitcoin transactions) from where data lives (user-owned off-chain storage).\n\n- Zooko's triangle: unique/global, human-readable, and decentralized naming are hard to get all three at once\n- First-come-first-served on-chain registration resolves naming conflicts Bitcoin-style\n- Gaia is Blockstack's off-chain storage network; zone records point to the real data location\n- Secret-validation problem: no trusted referee for private cross-party data (e.g. sealed bids) - a real ceiling\n- Lecturer's own honest verdict: harder to program against, doesn't displace mainstream web architecture today"
+  },
+  {
+   "id": "db2478e957da401a",
+   "type": "file",
+   "x": 1980,
+   "y": 1974,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Lecture 20 - Blockstack.md"
+  },
+  {
+   "id": "a01b5746daf640de",
+   "type": "file",
+   "x": 60,
+   "y": 2164,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/MIT 6.824 Distributed Systems - MOC.md",
+   "color": "1"
+  },
+  {
+   "id": "b66d47e758954e86",
+   "type": "file",
+   "x": 540,
+   "y": 2164,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/MIT 6.824 Distributed Systems - Cheat Sheet.md"
+  },
+  {
+   "id": "dc22579eea134433",
+   "type": "file",
+   "x": 1020,
+   "y": 2164,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/Flashcards/MIT 6.824 Distributed Systems - Flashcards.md"
+  },
+  {
+   "id": "8b72b4ee401449b0",
+   "type": "file",
+   "x": 1500,
+   "y": 2164,
+   "width": 440,
+   "height": 50,
+   "file": "Claude Notes/Sources/MIT 6.824 Distributed Systems/MIT 6.824 Distributed Systems - Links.md"
+  },
+  {
+   "id": "037043f69b894642",
+   "type": "group",
+   "x": 30,
+   "y": 2104,
+   "width": 2400,
+   "height": 140,
+   "label": "Guides & Trackers"
+  }
+ ],
+ "edges": [
+  {
+   "id": "3b3be8319f6e47f3",
+   "fromNode": "4c8190d383784678",
+   "fromSide": "bottom",
+   "toNode": "0d862aee27754ab2",
+   "toSide": "top"
+  },
+  {
+   "id": "5007953d024b46c2",
+   "fromNode": "e6e2ce2105d04d9a",
+   "fromSide": "bottom",
+   "toNode": "e01fbfeab68245fd",
+   "toSide": "top"
+  },
+  {
+   "id": "b427b98f0de04a18",
+   "fromNode": "7c7f8ab9528f40c1",
+   "fromSide": "bottom",
+   "toNode": "898fb24410234111",
+   "toSide": "top"
+  },
+  {
+   "id": "2582e0c771ef47a5",
+   "fromNode": "3457bd51c9a54434",
+   "fromSide": "bottom",
+   "toNode": "7ac6abf304d5490f",
+   "toSide": "top"
+  },
+  {
+   "id": "6a0e7d714f704848",
+   "fromNode": "77c419a9f81c4475",
+   "fromSide": "bottom",
+   "toNode": "8c92e2547f774675",
+   "toSide": "top"
+  },
+  {
+   "id": "c60a346161f34384",
+   "fromNode": "e565741cc0cc4cfa",
+   "fromSide": "bottom",
+   "toNode": "3bd8968c6fa8458d",
+   "toSide": "top"
+  },
+  {
+   "id": "97f5549650be4dcb",
+   "fromNode": "b0d0262298d04d19",
+   "fromSide": "bottom",
+   "toNode": "c22d250e221b45e7",
+   "toSide": "top"
+  },
+  {
+   "id": "831aeb58bd294311",
+   "fromNode": "cd8240a042a14d42",
+   "fromSide": "bottom",
+   "toNode": "2b97fc2cbaac4796",
+   "toSide": "top"
+  },
+  {
+   "id": "6ed1334e72e9465e",
+   "fromNode": "a1e509f3713041bd",
+   "fromSide": "bottom",
+   "toNode": "58c4e1e1bdb745ab",
+   "toSide": "top"
+  },
+  {
+   "id": "1b8d4f01e643498b",
+   "fromNode": "abf60f9f08ea440d",
+   "fromSide": "bottom",
+   "toNode": "2fd32a995de44a27",
+   "toSide": "top"
+  },
+  {
+   "id": "c5c3e32753644134",
+   "fromNode": "8da30d94a8824d23",
+   "fromSide": "bottom",
+   "toNode": "6a794e2890c54b9f",
+   "toSide": "top"
+  },
+  {
+   "id": "76704ba8fcaf4b79",
+   "fromNode": "13a8b9dbe6054d04",
+   "fromSide": "bottom",
+   "toNode": "61c98fbf70a249b7",
+   "toSide": "top"
+  },
+  {
+   "id": "8f9d814a830c4f35",
+   "fromNode": "d0a7e39172ea49a4",
+   "fromSide": "bottom",
+   "toNode": "d00b3d91574a4657",
+   "toSide": "top"
+  },
+  {
+   "id": "21aed8d64a044f26",
+   "fromNode": "7a0420e14a634733",
+   "fromSide": "bottom",
+   "toNode": "e498e957c12f400b",
+   "toSide": "top"
+  },
+  {
+   "id": "2c5deaf46912440e",
+   "fromNode": "576824e365dd4b3e",
+   "fromSide": "bottom",
+   "toNode": "2fee4df027ff4d87",
+   "toSide": "top"
+  },
+  {
+   "id": "638f925fb21c4b78",
+   "fromNode": "e8d4c397aef8489a",
+   "fromSide": "bottom",
+   "toNode": "7a96a51b7e3a4821",
+   "toSide": "top"
+  },
+  {
+   "id": "99eca3d076e141a3",
+   "fromNode": "6c0c97a12c97478b",
+   "fromSide": "bottom",
+   "toNode": "b338c31ea72a4673",
+   "toSide": "top"
+  },
+  {
+   "id": "e20b5bc723064f27",
+   "fromNode": "0202d09a3a7143ef",
+   "fromSide": "bottom",
+   "toNode": "bc610b75e8e54b09",
+   "toSide": "top"
+  },
+  {
+   "id": "acb3cceb4df44d82",
+   "fromNode": "dc32b56010a445b5",
+   "fromSide": "bottom",
+   "toNode": "5286d5012f284b35",
+   "toSide": "top"
+  },
+  {
+   "id": "81f3fcfc265c4f40",
+   "fromNode": "c4546bb9113b45cb",
+   "fromSide": "bottom",
+   "toNode": "db2478e957da401a",
+   "toSide": "top"
+  },
+  {
+   "id": "dfc07b5236d74f38",
+   "fromNode": "4c8190d383784678",
+   "fromSide": "right",
+   "toNode": "e6e2ce2105d04d9a",
+   "toSide": "left"
+  },
+  {
+   "id": "4235468007ef4b43",
+   "fromNode": "e6e2ce2105d04d9a",
+   "fromSide": "right",
+   "toNode": "7c7f8ab9528f40c1",
+   "toSide": "left"
+  },
+  {
+   "id": "ff2d7a6103ea4cc2",
+   "fromNode": "7c7f8ab9528f40c1",
+   "fromSide": "right",
+   "toNode": "3457bd51c9a54434",
+   "toSide": "left"
+  },
+  {
+   "id": "f92fcfa85f7b4918",
+   "fromNode": "3457bd51c9a54434",
+   "fromSide": "right",
+   "toNode": "77c419a9f81c4475",
+   "toSide": "left"
+  },
+  {
+   "id": "e4376ecfae4c4a71",
+   "fromNode": "77c419a9f81c4475",
+   "fromSide": "bottom",
+   "toNode": "e565741cc0cc4cfa",
+   "toSide": "top"
+  },
+  {
+   "id": "1ca94fee60194b16",
+   "fromNode": "e565741cc0cc4cfa",
+   "fromSide": "right",
+   "toNode": "b0d0262298d04d19",
+   "toSide": "left"
+  },
+  {
+   "id": "7490d1ee39764d62",
+   "fromNode": "b0d0262298d04d19",
+   "fromSide": "right",
+   "toNode": "cd8240a042a14d42",
+   "toSide": "left"
+  },
+  {
+   "id": "ac486cd30e914163",
+   "fromNode": "cd8240a042a14d42",
+   "fromSide": "right",
+   "toNode": "a1e509f3713041bd",
+   "toSide": "left"
+  },
+  {
+   "id": "20c1fe3018d64873",
+   "fromNode": "a1e509f3713041bd",
+   "fromSide": "right",
+   "toNode": "abf60f9f08ea440d",
+   "toSide": "left"
+  },
+  {
+   "id": "a4f2427c287b4365",
+   "fromNode": "abf60f9f08ea440d",
+   "fromSide": "bottom",
+   "toNode": "8da30d94a8824d23",
+   "toSide": "top"
+  },
+  {
+   "id": "ae247fd3a8764005",
+   "fromNode": "8da30d94a8824d23",
+   "fromSide": "right",
+   "toNode": "13a8b9dbe6054d04",
+   "toSide": "left"
+  },
+  {
+   "id": "7732ee13cbe64509",
+   "fromNode": "13a8b9dbe6054d04",
+   "fromSide": "right",
+   "toNode": "d0a7e39172ea49a4",
+   "toSide": "left"
+  },
+  {
+   "id": "5eb92df97cbe474e",
+   "fromNode": "d0a7e39172ea49a4",
+   "fromSide": "right",
+   "toNode": "7a0420e14a634733",
+   "toSide": "left"
+  },
+  {
+   "id": "03247eee66ec413e",
+   "fromNode": "7a0420e14a634733",
+   "fromSide": "right",
+   "toNode": "576824e365dd4b3e",
+   "toSide": "left"
+  },
+  {
+   "id": "47e74556925a4d0d",
+   "fromNode": "576824e365dd4b3e",
+   "fromSide": "bottom",
+   "toNode": "e8d4c397aef8489a",
+   "toSide": "top"
+  },
+  {
+   "id": "4e2d6c85904e4367",
+   "fromNode": "e8d4c397aef8489a",
+   "fromSide": "right",
+   "toNode": "6c0c97a12c97478b",
+   "toSide": "left"
+  },
+  {
+   "id": "a9f5a7d3d37549eb",
+   "fromNode": "6c0c97a12c97478b",
+   "fromSide": "right",
+   "toNode": "0202d09a3a7143ef",
+   "toSide": "left"
+  },
+  {
+   "id": "32f442cc23d24ed8",
+   "fromNode": "0202d09a3a7143ef",
+   "fromSide": "right",
+   "toNode": "dc32b56010a445b5",
+   "toSide": "left"
+  },
+  {
+   "id": "4ce0ed4d4f3b4b96",
+   "fromNode": "dc32b56010a445b5",
+   "fromSide": "right",
+   "toNode": "c4546bb9113b45cb",
+   "toSide": "left"
+  },
+  {
+   "id": "63fdd25f0ab245a4",
+   "fromNode": "a01b5746daf640de",
+   "fromSide": "top",
+   "toNode": "4c8190d383784678",
+   "toSide": "left"
+  }
+ ]
+}
